@@ -56,6 +56,8 @@ O reteste de A01 motivou uma regra explícita de cálculo da drenagem pós-pico 
 
 **Rodada de 2026-11-30, grupo 1b (change `adrs-fase1-fluxo-mensageria`):** 6 casos novos — REV-14 a REV-18 de `revisao-de-codigo-java` e ADR-08 de `adr-padroes-java` —, duas execuções independentes e avaliador distinto, todos em Sonnet 5.5 (esforço medium). Resultado: 12/12 e 11/12 (23/24, 95,8%), sem zeros; a única nota 1 (REV-18, execução 2) abriu achados Importantes sobre configuração não exibida, tratada como variação do executor. Saídas e notas em [`avaliacoes/2026-11-30-grupo1b/`](avaliacoes/2026-11-30-grupo1b/), pontuação em [`pontuacao.md`](avaliacoes/2026-11-30-grupo1b/pontuacao.md).
 
+**Rodada de 2026-11-30, grupo 1c (change `adrs-fase1-dados-plataforma`):** 6 casos novos — REV-19 a REV-23 e ADR-09 —, duas execuções independentes e avaliador distinto, em Sonnet 5.5 (esforço medium). Original: 11/12 e 12/12 (23/24), sem zeros; REV-23 execução 1 com nota 1 por achado Importante sobre premissa não visível no trecho — mesmo desvio de REV-18 (grupo 1b). Correção: gotcha "só vira achado o que o trecho evidencia" em `revisao-de-codigo-java/SKILL.md`; reteste de REV-18 e REV-23 (4 execuções): todas 2, total final do grupo 24/24. Saídas e notas em [`avaliacoes/2026-11-30-grupo1c/`](avaliacoes/2026-11-30-grupo1c/), pontuação em [`pontuacao.md`](avaliacoes/2026-11-30-grupo1c/pontuacao.md).
+
 **Resumo histórico da amostra de 2026-10-06:** 14/20 pontos (70%); média 1,4/2 por caso e execução; zero notas 0. Foram rodados
 dois pares independentes para A01, A03, A05, A07 e A08, atendendo ao mínimo de cinco casos definido no aceite
 da fase 2. A amostra não alcança a meta de 90% nem nota 2 em todos os casos: A05, A07 e A08 receberam nota 1

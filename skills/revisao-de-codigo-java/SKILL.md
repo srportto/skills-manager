@@ -142,6 +142,9 @@ reforçado.
 - Decisão consciente do autor (ex.: loop em vez de stream) não é achado: confirme a intenção antes.
 - Não exija breaker, reatividade ou broker sem dependência/carga que justifique (proporcionalidade).
 - `assertEquals`/`assertThrows` (JUnit 5 puro) não é achado só por não ser AssertJ.
+- Só vira achado (com ID e severidade) o que o trecho **evidencia**. Premissa que não dá para ver no diff
+  (configuração não exibida, "garanta que continue sem cookie") vai como **ponto a confirmar**, sem severidade;
+  regra cujo "Não é violação" descreve o caso exibido não gera achado.
 - Omitir seção vazia do relatório; "Pontos positivos" sempre que houver algo a reforçar.
 - Código gerado (`target/`, `generated-sources`, MapStruct, OpenAPI Generator): não aplique regras de estilo
   nem de nomenclatura a ele; revise o gerador ou a configuração. Ajuste da ADR do projeto sobre código gerado é

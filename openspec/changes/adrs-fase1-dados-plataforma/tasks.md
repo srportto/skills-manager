@@ -32,4 +32,5 @@
   - 2026-11-30: `mvn -f validation/java/pom.xml verify` verde, `Tests run: 50, Failures: 0, Errors: 0, Skipped: 0`, BUILD SUCCESS.
   - 4.3: grep nos evals existentes não achou dependência de `DAD`/`SEG`/`AWS` como "pendente no catálogo" nem de `OBS-CRD-01`/`JVM-PRB-01`; nenhum ajuste necessário.
 - [x] 5.2 Commits no padrão `tipo(escopo): resumo` (sem o rename `tangodown-out/`; incluir arquivos novos)
-- [ ] 5.3 Rodar `/exj:av` nos casos novos (4.1, 4.2) em Sonnet 5.5 medium e registrar o placar
+- [x] 5.3 Rodar `/exj:av` nos casos novos (4.1, 4.2) em Sonnet 5.5 medium e registrar o placar
+  - 2026-11-30: REV-19 a REV-23 e ADR-09 em Sonnet 5.5 medium: 23/24 original (REV-23-1 = 1); gotcha "só vira achado o que o trecho evidencia" em `revisao-de-codigo-java/SKILL.md`; reteste REV-18 e REV-23 = 4×2; total final 24/24. Detalhe em `docs/catalogo/avaliacoes/2026-11-30-grupo1c/pontuacao.md`.
