@@ -60,6 +60,8 @@ O reteste de A01 motivou uma regra explícita de cálculo da drenagem pós-pico 
 
 **Rodada de 2026-11-30, configuração (change `fase2-configuracao-segredos`):** 12 casos — 6 da skill nova `configuracao-java` (CFGS-01 a CFGS-06; cada execução numa única sessão), REV-24 a REV-27, ADR-10 e ADR-01 (eval atualizado) —, duas execuções independentes e avaliador distinto, em Sonnet 5.5 (esforço medium). Original: 23/24 por execução (46/48), sem zeros; CFGS-02 com nota 1 nas duas por falta de forma de verificar na skill. Correção: bloco "Como verificar" em `configuracao-java/references/perfis-placeholders.md`; reteste 2 e 2, total final 48/48. Saídas e notas em [`avaliacoes/2026-11-30-cfg/`](avaliacoes/2026-11-30-cfg/), pontuação em [`pontuacao.md`](avaliacoes/2026-11-30-cfg/pontuacao.md).
 
+**Rodada de 2026-11-30, carga (change `fase2-carga-performance`):** 7 casos — TST-03 e TST-04 de `testes-sistemas-java`, REV-28 a REV-30, ADR-11 e ADR-01 (eval atualizado) —, duas execuções independentes (casos de um mesmo papel agrupados por sessão) e avaliador distinto, em Sonnet 5.5 (esforço medium): 14/14 e 14/14 (28/28), sem retestes. Observação de processo: a sessão ADR da execução 1 gerou as saídas por script que lê as tabelas do catálogo. Saídas e notas em [`avaliacoes/2026-11-30-crg/`](avaliacoes/2026-11-30-crg/), pontuação em [`pontuacao.md`](avaliacoes/2026-11-30-crg/pontuacao.md).
+
 **Resumo histórico da amostra de 2026-10-06:** 14/20 pontos (70%); média 1,4/2 por caso e execução; zero notas 0. Foram rodados
 dois pares independentes para A01, A03, A05, A07 e A08, atendendo ao mínimo de cinco casos definido no aceite
 da fase 2. A amostra não alcança a meta de 90% nem nota 2 em todos os casos: A05, A07 e A08 receberam nota 1

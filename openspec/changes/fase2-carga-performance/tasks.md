@@ -24,4 +24,5 @@
 - [x] 4.4 Rodar `mvn -f validation/java/pom.xml verify` e registrar o resultado aqui
   - 2026-11-30: `mvn -f validation/java/pom.xml verify` BUILD SUCCESS, 50 testes, 0 falhas, 0 erros, 0 ignorados (RED confirmado antes na 1.2: 50 testes, 1 falha por IDs CRG sem definição)
 - [x] 4.5 Commits no padrão `tipo(escopo): resumo` (incluir arquivos novos; sem o rename `tangodown-out/`)
-- [ ] 4.6 Rodar `/exj:av` nos casos novos e afetados em Sonnet 5.5 medium e registrar o placar
+- [x] 4.6 Rodar `/exj:av` nos casos novos e afetados em Sonnet 5.5 medium e registrar o placar
+  - 2026-11-30: TST-03/04, REV-28 a REV-30, ADR-11 e ADR-01 em Sonnet 5.5 medium: 28/28. Detalhe em `docs/catalogo/avaliacoes/2026-11-30-crg/pontuacao.md`.
