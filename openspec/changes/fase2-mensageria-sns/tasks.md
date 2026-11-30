@@ -26,4 +26,5 @@
   - Eval 1 de `adr-padroes-java` (Kafka, sem SNS): expectativa estendida para não citar `MSG-SNS` com número (curinga permitido), cobrindo o cenário "Serviço só com Kafka" da spec.
   - `arquiteto-cloud`: a menção à reference ficou no item IAM de "Foco", não na tabela de resolução, porque `mensageria-sqs-kafka` não está no frontmatter `skills` do agent e nenhuma tabela de agent cita skill fora dele.
 - [x] 4.5 Commits no padrão `tipo(escopo): resumo` (incluir arquivos novos; sem o rename `tangodown-out/`)
-- [ ] 4.6 Rodar `/exj:av` nos casos novos e afetados em Sonnet 5.5 medium e registrar o placar
+- [x] 4.6 Rodar `/exj:av` nos casos novos e afetados em Sonnet 5.5 medium e registrar o placar
+  - Resultado (2026-11-30): 24/24 (12/12 por execução), sem zeros nem retestes; pontuação em `docs/catalogo/avaliacoes/2026-11-30-sns/pontuacao.md`
