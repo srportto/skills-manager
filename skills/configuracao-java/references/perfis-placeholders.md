@@ -80,6 +80,12 @@ spring:
 Credencial de teste no base é `CFG-LOC-01` (Crítico quando é credencial). Emulador: ver "AWS local" em
 [convenções](../../../docs/catalogo/convencoes.md).
 
+**Como verificar:**
+- `grep -nE 'localhost|127\.0\.0\.1|:4566|access-key: test' src/main/resources/application.yml` não encontra nada
+  (endpoint e credencial do emulador só em `application-local.yml`).
+- Teste de contexto com o perfil de produção (ou sem perfil `local`) confere que
+  `spring.cloud.aws.sqs.endpoint` não está definido; com `local`, que aponta para o emulador.
+
 ## application-test.yml
 
 Valores de teste (banco em memória, relógio fixo, portas aleatórias) ficam em `application-test.yml` ou em

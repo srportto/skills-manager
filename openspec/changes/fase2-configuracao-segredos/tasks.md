@@ -39,4 +39,5 @@
 - [x] 5.4 Rodar `mvn -f validation/java/pom.xml verify` e registrar o resultado aqui
   - 2026-11-30: `mvn -f validation/java/pom.xml verify` — `Tests run: 50, Failures: 0, Errors: 0, Skipped: 0`, BUILD SUCCESS.
 - [x] 5.5 Commits no padrão `tipo(escopo): resumo` (incluir arquivos novos; sem o rename `tangodown-out/`)
-- [ ] 5.6 Rodar `/exj:av` nos casos novos (skill nova, 5.1, 5.2) em Sonnet 5.5 medium e registrar o placar
+- [x] 5.6 Rodar `/exj:av` nos casos novos (skill nova, 5.1, 5.2) em Sonnet 5.5 medium e registrar o placar
+  - 2026-11-30: 12 casos × 2 em Sonnet 5.5 medium: 46/48 original (CFGS-02 = 1/1, sem prova); "Como verificar" em `perfis-placeholders.md`; reteste 2/2 → 48/48. Detalhe em `docs/catalogo/avaliacoes/2026-11-30-cfg/pontuacao.md`.
