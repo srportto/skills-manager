@@ -24,4 +24,5 @@
   - Resultado (2026-11-30): `mvn -f validation/java/pom.xml verify` verde, 50 testes, 0 falhas, BUILD SUCCESS
   - Ajuste na revisão: HPA sem `maxReplicas` é inválido no Kubernetes; `CUS-ESC-01` passou a detectar KEDA sem `maxReplicaCount` (default 100) e teto sem conta contra o downstream; eval 32 da revisão e eval 3 do `cloud-architect` ajustados.
 - [x] 4.5 Commits no padrão `tipo(escopo): resumo` (incluir arquivos novos; sem o rename `tangodown-out/`)
-- [ ] 4.6 Rodar `/exj:av` nos casos novos e afetados em Sonnet 5.5 medium e registrar o placar
+- [x] 4.6 Rodar `/exj:av` nos casos novos e afetados em Sonnet 5.5 medium e registrar o placar
+  - Resultado (2026-11-30): 24/24 (12/12 por execução), sem zeros nem retestes; pontuação em `docs/catalogo/avaliacoes/2026-11-30-cus/pontuacao.md`
