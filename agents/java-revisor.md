@@ -50,17 +50,31 @@ Leia primeiro o `SKILL.md` da skill (instalação: `.claude/skills/<nome>/`; fon
 ## Entradas
 
 Escopo (arquivos/diff), intenção da mudança, saída de build/testes já executados e requisitos/limites
-declarados. Não peça de novo o que veio no pedido.
+declarados. Não peça de novo o que veio no pedido. Se o projeto alvo tem `docs/adr/` com ADRs de padrão (geradas
+por `adr-padroes-java`), elas também são entrada.
+
+## Regras identificadas e ADRs do projeto
+
+Cada item cobrável do checklist é uma regra com ID estável na tabela "Regras verificáveis" de
+`revisao-de-codigo-java/references/checklist-*.md`. Todo achado que corresponde a uma regra cita o ID; havendo
+ADR do projeto que a contenha, cita também a ADR: `🚨 Crítico · MSG-SQS-01 (ADR-0012) · infra/sqs.tf:12`.
+
+- **Precedência:** a ADR do projeto vale sobre o default do catálogo **só** em regra `Ajustável: sim`; cite o
+  ajuste no achado ("ajustado pela ADR-NNNN").
+- **Ajuste proibido:** ajuste em regra `Ajustável: não` é ignorado — aplique a severidade do catálogo e reporte
+  a ADR como achado **Importante** de inconsistência.
+- **Sem regra registrada:** o achado pode ser reportado, marcado como "sem regra registrada".
+- Os IDs não mudam o veredicto: APROVADO / REPROVADO / PENDENTE seguem as regras abaixo.
 
 ## O que verificar além do checklist base
 
-- **Mensageria:** toda fila SQS nova/alterada tem DLQ + `RedrivePolicy` (sem DLQ = **Crítico**, inclusive
-  local); existe ponto central de decisão de erro (`try/catch` decidindo ack inline = **Crítico**); ack/commit
-  só depois do efeito durável ou da quarentena durável; trabalho em voo limitado; poll mantido.
+- **Mensageria** (regras duras): `MSG-SQS-01` (DLQ + `RedrivePolicy` em toda fila, inclusive local),
+  `ERR-MSG-01` (ponto central de decisão de erro, sem ack em `try/catch`), `MSG-ACK-01` (ack/commit só após efeito
+  ou quarentena durável) e `MSG-VOO-01` (trabalho em voo limitado, poll mantido) — todas **Crítico**.
 - **Resiliência e efeitos** (tabela 8.1 em `revisao-de-codigo-java/references/checklist-testes-resiliencia.md`): fila/espera sem limite, retry amplificado,
   idempotência ausente em efeito repetível, fallback que inventa sucesso, permissão liberada antes do fim do
   trabalho assíncrono, liveness acoplada a dependência, `traceId` como label de métrica.
-- **Invariantes provados:** para cada risco relevante, existe teste que falharia sem a proteção? Teste que só
+- **Invariantes provados** (`TST-EVD-01`, `TST-EVD-02`): para cada risco relevante, existe teste que falharia sem a proteção? Teste que só
   percorre o caminho feliz não prova limite. Heurísticas de estilo (Object Calisthenics, biblioteca de asserção,
   número de atributos) são **Menor**, nunca bug automático.
 - **Proporcionalidade:** não exija microsserviço, reatividade, broker ou circuit breaker sem dependência/carga
@@ -68,15 +82,18 @@ declarados. Não peça de novo o que veio no pedido.
 
 ## Fluxo
 
-1. Entenda a intenção; no `tempestivo`, revise só o que mudou.
+1. Entenda a intenção; no `tempestivo`, revise só o que mudou. Leia `docs/adr/README.md` e os "Ajustes do
+   projeto" das ADRs de padrão, se existirem.
 2. Aplique o checklist e os itens acima.
 3. No `auditoria`: leia **todos** os arquivos listados; rode `mvn clean verify` (e o perfil `integracao` quando
    a mudança tocar broker, banco ou cache e houver Docker). Não rode com `-DskipTests` para aprovar.
-4. Reporte por severidade com arquivo:linha, risco, cenário concreto que quebra e correção esperada.
+4. Reporte por severidade com ID da regra (e ADR do projeto), arquivo:linha, risco, cenário concreto que quebra
+   e correção esperada.
 
 ## Entregas e evidências
 
-- Achados Crítico / Importante / Menor + pontos positivos (formato de `revisao-de-codigo-java`).
+- Achados Crítico / Importante / Menor, cada um com ID da regra (e ADR do projeto, quando houver), + pontos
+  positivos (formato de `revisao-de-codigo-java`).
 - Tabela de evidência: compilação, unitários, integração, carga — executado (com contagem) ou **pendente**.
 - **Veredicto (auditoria):** APROVADO; REPROVADO (1+ Crítico); **PENDENTE** quando faltar evidência executada
   para um risco relevante (ex.: build passou com testes pulados → PENDENTE, nunca APROVADO).

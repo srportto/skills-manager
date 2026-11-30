@@ -5,7 +5,7 @@ description: "Checklist único de revisão de código Java/Spring Boot, organiza
 license: MIT
 metadata:
   author: https://github.com/srportto/srportto
-  version: "1.4.0"
+  version: "1.5.0"
   domain: code-review
   triggers: revise, code review, está bom?, melhore este código, PR, checklist, severidade
   role: reviewer
@@ -67,29 +67,40 @@ fonte de verdade usada tanto para autorrevisão quanto pelos agents `java-reviso
 
 ### Decisão: tabela-resumo dos 10 grupos
 
-Cada linha resume o item e a severidade usual; o detalhe (regra + antes/depois) está na reference ligada.
+Cada linha resume o item, a severidade usual e os IDs das regras; a definição verificável (como detectar, o que
+não é violação, prova) está na tabela "Regras verificáveis" da reference ligada.
 
-| # | Grupo | O que verificar (uma linha) | Severidade usual | Detalhe |
-|---|---|---|---|---|
-| 1 | Correção | `Optional.get()` sem checagem, exceção sem causa/contexto, recurso sem try-with-resources | Crítico | [checklist-correcao](references/checklist-correcao.md) |
-| 2 | Contrato HTTP | 400 validação / 422 negócio / 500 técnico; DTO de borda imutável | Crítico | [checklist-contrato-http](references/checklist-contrato-http.md) |
-| 3 | Imutabilidade | records para dados, `final`, sem setters desnecessários | Menor (Importante se quebra invariante) | [checklist-estilo](references/checklist-estilo.md) |
-| 4 | Streams | pipeline curto, sem efeito colateral; loop quando for mais claro | Menor | [checklist-estilo](references/checklist-estilo.md) |
-| 5 | Nomenclatura | nomes grepáveis, sem `Handler`/`Util`/`Manager` genéricos, unidade no parâmetro | Menor | [checklist-estilo](references/checklist-estilo.md) |
-| 6 | Complexidade | método longo, arquivo grande, aninhamento > 3 níveis | Menor (Importante se esconde bug) | [checklist-estilo](references/checklist-estilo.md) |
-| 6.1 | Heurísticas de design | magic numbers, Tell Don't Ask, Primitive Obsession, Demeter | Menor | [checklist-estilo](references/checklist-estilo.md), [exemplos](references/exemplos-revisao-java.md) |
-| 6.7 | Contrato de subtipo (LSP/ISP) | override que lança `UnsupportedOperationException` ou fica vazio, `instanceof` no cliente, interface gorda | Importante (Crítico se o caminho real alcança) | [checklist-estilo](references/checklist-estilo.md) |
-| 7 | DRY com bom senso | extrair na 3ª ocorrência; sem abstração especulativa | Menor | [checklist-estilo](references/checklist-estilo.md) |
-| 8 | Testes | feliz + borda + erro, nomes descritivos, sem dependência de ordem; evidência executada | Importante / Crítico sem prova | [checklist-testes-resiliencia](references/checklist-testes-resiliencia.md) |
-| 8.1 | Resiliência | fila/espera/retry sem limite, ack antes do efeito, sem idempotência, fallback mentiroso | Crítico | [checklist-testes-resiliencia](references/checklist-testes-resiliencia.md) |
-| 9 | Logs | sem dado sensível, com contexto, nível coerente | Importante | [checklist-logs-arquitetura](references/checklist-logs-arquitetura.md) |
-| 10 | Arquitetura | camada correta, dependência para dentro, recurso externo via `port/out` | Importante / Crítico | [checklist-logs-arquitetura](references/checklist-logs-arquitetura.md) |
+| # | Grupo | O que verificar (uma linha) | Severidade usual | Regras | Detalhe |
+|---|---|---|---|---|---|
+| 1 | Correção | `Optional.get()` sem checagem, exceção sem causa/contexto, recurso sem try-with-resources | Crítico | `QCJ-OPT-01`, `ERR-CAU-01`, `QCJ-REC-01` | [checklist-correcao](references/checklist-correcao.md) |
+| 2 | Contrato HTTP | 400 sintaxe / 422 validação de campo e negócio / 500 técnico; erro só no handler central; DTO de borda imutável | Crítico | `ERR-HTTP-01`, `ERR-HTTP-02`, `EST-DTO-01` | [checklist-contrato-http](references/checklist-contrato-http.md) |
+| 3 | Imutabilidade | records para dados, `final`, sem setters desnecessários | Menor (Importante se quebra invariante) | `QCJ-IMU-01` | [checklist-estilo](references/checklist-estilo.md) |
+| 4 | Streams | pipeline curto, sem efeito colateral; loop quando for mais claro | Menor | `QCJ-STR-01` | [checklist-estilo](references/checklist-estilo.md) |
+| 5 | Nomenclatura | nomes grepáveis, sem `Handler`/`Util`/`Manager` genéricos, unidade no parâmetro | Menor | `QCJ-NOM-01` | [checklist-estilo](references/checklist-estilo.md) |
+| 6 | Complexidade | método longo, arquivo grande, aninhamento > 3 níveis | Menor (Importante se esconde bug) | `QCJ-CPX-01` | [checklist-estilo](references/checklist-estilo.md) |
+| 6.1 | Heurísticas de design | magic numbers, Tell Don't Ask, Primitive Obsession, Demeter | Menor | `QCJ-HEU-01` | [checklist-estilo](references/checklist-estilo.md), [exemplos](references/exemplos-revisao-java.md) |
+| 6.7 | Contrato de subtipo (LSP/ISP) | override que lança `UnsupportedOperationException` ou fica vazio, `instanceof` no cliente, interface gorda | Importante (Crítico se o caminho real alcança) | `QCJ-LSP-01` | [checklist-estilo](references/checklist-estilo.md) |
+| 7 | DRY com bom senso | extrair na 3ª ocorrência; sem abstração especulativa | Menor | `QCJ-DRY-01` | [checklist-estilo](references/checklist-estilo.md) |
+| 8 | Testes | feliz + borda + erro, nomes descritivos, sem dependência de ordem; evidência executada | Importante / Crítico sem prova | `TST-CAS-01`, `TST-EVD-01`, `TST-EVD-02` | [checklist-testes-resiliencia](references/checklist-testes-resiliencia.md) |
+| 8.1 | Resiliência e mensageria | fila/espera/retry sem limite, ack antes do efeito, sem idempotência, fallback mentiroso, fila sem DLQ | Crítico | `RES-*`, `MSG-*`, `CON-PRM-01`, `CCH-FAL-01`, `JVM-PRB-01`, `OBS-CRD-01`, `ERR-MSG-01` | [checklist-testes-resiliencia](references/checklist-testes-resiliencia.md) |
+| 9 | Logs | sem dado sensível (Crítico), com contexto, nível coerente | Crítico / Importante | `OBS-LOG-01`, `OBS-LOG-02`, `OBS-LOG-03` | [checklist-logs-arquitetura](references/checklist-logs-arquitetura.md) |
+| 10 | Arquitetura | camada correta, dependência para dentro, recurso externo via `port/out` | Importante / Crítico | `EST-CAM-01`, `EST-DEP-01`, `EST-PRT-01` | [checklist-logs-arquitetura](references/checklist-logs-arquitetura.md) |
+
+### Regras identificadas e ADRs do projeto
+
+Toda regra cobrável tem ID estável (`PREFIXO-AREA-NN`), nível normativo derivado da severidade (Crítico →
+DEVE/NÃO DEVE, Importante → DEVERIA/NÃO DEVERIA, Menor → RECOMENDADO) e a coluna `Ajustável`. Anatomia e
+prefixos: [anatomia da regra](../adr-padroes-java/references/anatomia-regra.md). Quando o projeto alvo tem ADR de
+padrão em `docs/adr/` (gerada por `adr-padroes-java`), o achado cita `ID (ADR-NNNN)` e respeita os "Ajustes do
+projeto" **só** de regras `Ajustável: sim`; ajuste de regra `não` é ignorado e vira achado Importante sobre a
+ADR. Achado sem regra registrada pode ser reportado, marcado como "sem regra registrada".
 
 ## Passo a passo
 
 - [ ] Entender a intenção da mudança (Fluxo, passo 1).
 - [ ] Passar os 10 grupos da tabela, abrindo só a reference do grupo que o diff toca.
-- [ ] Classificar cada achado por severidade, com `arquivo:linha` e o porquê.
+- [ ] Ler `docs/adr/` do projeto alvo, se existir (índice e "Ajustes do projeto").
+- [ ] Classificar cada achado por severidade, com ID da regra, `arquivo:linha` e o porquê (formato `Severidade · ID (ADR-NNNN) · arquivo:linha`).
 - [ ] Conferir a evidência executada (compilação, unitários, integração, carga) — teste não executado é pendência.
 - [ ] Montar o relatório no formato de [assets/relatorio-revisao.md](assets/relatorio-revisao.md).
 

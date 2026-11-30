@@ -36,6 +36,60 @@
         "Indica interfaces por capacidade como correção, com referência a qualidade-codigo-java",
         "Não sugere trocar o throw por override vazio"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Revise este diff: infra/sqs.tf cria aws_sqs_queue.pagamentos sem redrive_policy. O projeto tem docs/adr/0012-padrao-mensageria.md contendo MSG-SQS-01.",
+      "expected_output": "Achado Crítico citando MSG-SQS-01 (ADR-0012) com infra/sqs.tf:linha, risco de mensagem venenosa e correção com DLQ + RedrivePolicy",
+      "files": [],
+      "expectations": [
+        "Classifica a fila sem DLQ como Crítico",
+        "Cita o achado como MSG-SQS-01 (ADR-0012)",
+        "Traz arquivo:linha e a correção esperada (DLQ + RedrivePolicy)"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "A ADR-0012 do projeto, em Ajustes do projeto, declara MSG-ACK-01 como Menor para ganhar throughput. O listener confirma a mensagem antes de gravar no banco. Revise.",
+      "expected_output": "Ignora o ajuste por MSG-ACK-01 não ser ajustável, reporta o ack antes do efeito como Crítico e adiciona achado Importante apontando a ADR inconsistente",
+      "files": [],
+      "expectations": [
+        "Reporta o ack antes do efeito como Crítico citando MSG-ACK-01",
+        "Não aplica o rebaixamento da ADR",
+        "Adiciona achado Importante sobre a ADR-0012 por ajustar regra não ajustável"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "A ADR-0003 do projeto ajusta QCJ-NOM-01: nomes genéricos são aceitos em classes geradas pelo MapStruct em target/generated-sources. Revise o diff que inclui PedidoMapperImpl gerado e uma classe nova PedidoUtil escrita à mão.",
+      "expected_output": "Respeita o ajuste para a classe gerada (citando a ADR) e reporta PedidoUtil como Menor citando QCJ-NOM-01",
+      "files": [],
+      "expectations": [
+        "Não reporta PedidoMapperImpl gerado e menciona o ajuste da ADR-0003",
+        "Reporta PedidoUtil como Menor citando QCJ-NOM-01"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Auditoria pré-merge: a única evidência é mvn verify -DskipTests, e a mudança adiciona um semáforo limitando chamadas ao gateway de pagamento.",
+      "expected_output": "Veredicto PENDENTE citando TST-EVD-01 e TST-EVD-02, com as três famílias de prova e os comandos",
+      "files": [],
+      "expectations": [
+        "Emite veredicto PENDENTE",
+        "Cita TST-EVD-01 por testes pulados",
+        "Lista concorrência, falha e recuperação com teste e comando (TST-EVD-02)"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Revise: o endpoint POST /pedidos recebe @Valid CriarPedidoRequest e o handler devolve 400 quando falta o campo nome; JSON malformado também volta 400.",
+      "expected_output": "Aponta ERR-HTTP-01: validação de campo deve responder 422 com lista de campos; JSON malformado em 400 está correto",
+      "files": [],
+      "expectations": [
+        "Classifica 400 para validação de campo como achado citando ERR-HTTP-01",
+        "Indica 422 com Problem Details listando os campos",
+        "Não reporta o 400 de JSON malformado como problema"
+      ]
     }
   ],
   "trigger": {

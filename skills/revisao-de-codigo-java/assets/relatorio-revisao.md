@@ -11,7 +11,7 @@ skill `qualidade-codigo-java`, garantindo leitura uniforme entre autor e revisor
 // (trecho original contendo o code smell)
 ```
 
-**[🚨 Violação e Explicação]:**
+**[🚨 Violação e Explicação]:** `<ID da regra>` (`ADR-NNNN` do projeto, quando houver)
 - qual principio foi quebrado (Refactoring Guru, Object Calisthenics, Clean Code for AI)
 - impacto tecnico/financeiro (custo de janela de contexto do LLM, manutencao, etc.)
 
@@ -28,13 +28,14 @@ estrutura):
 ## Revisão de Código: <componente/PR>
 
 ### Crítico
-- **<título curto>** (`Arquivo.java:42`) — descrição do problema e por que bloqueia o merge.
+- **<título curto>** · `MSG-SQS-01` (ADR-0012) · `Arquivo.java:42` — descrição do problema e por que bloqueia o merge.
 
 ### Importante
-- **<título curto>** (`Arquivo.java:17`) — descrição e sugestão objetiva de correção.
+- **<título curto>** · `<ID>` · `Arquivo.java:17` — descrição e sugestão objetiva de correção.
 
 ### Menor
-- **<título curto>** (`Arquivo.java:5`) — descrição (estilo/nomenclatura/preferência).
+- **<título curto>** · `<ID>` · `Arquivo.java:5` — descrição (estilo/nomenclatura/preferência).
+- **<título curto>** · sem regra registrada · `Arquivo.java:9` — achado fora do registro de regras.
 
 ### Pontos positivos
 - <prática correta observada, para reforçar>
@@ -50,6 +51,9 @@ estrutura):
 ### Veredicto (modo auditoria)
 APROVADO | REPROVADO (há Crítico) | **PENDENTE** (falta evidência executada para um risco relevante)
 ````
+
+O ID vem da tabela "Regras verificáveis" do checklist; o número da ADR, do índice `docs/adr/README.md` do
+projeto alvo. Ajuste aplicado de uma ADR do projeto é citado no achado ("ajustado pela ADR-NNNN").
 
 Omita uma seção inteira se não houver achados nela (não escreva "nenhum encontrado") — exceto
 "Pontos positivos", que deve sempre trazer ao menos um item quando algo no código merece ser

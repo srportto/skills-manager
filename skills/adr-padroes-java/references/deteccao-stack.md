@@ -1,0 +1,62 @@
+# Detecção de stack e seleção de regras
+
+Leia este arquivo ao decidir quais ADRs gerar para um projeto alvo e quais regras entram em cada uma.
+
+## Fontes lidas no projeto alvo
+
+| Fonte | O que extrair |
+|---|---|
+| `pom.xml` / `build.gradle(.kts)` | dependências (`groupId:artifactId`), perfis (`integracao`, `carga`), plugins |
+| `src/main/resources/application*.yml` / `.properties` | broker, datasource, cache, health groups |
+| `Dockerfile`, `k8s/`, `helm/`, manifests | runtime em container, probes |
+| `infra/`, `*.tf`, `template.yaml`, CDK | recursos AWS (SQS, SNS, DynamoDB, log groups) |
+| `docs/adr/` | ADRs existentes (maior número, ajustes já registrados) |
+
+Não presuma tecnologia que não aparece nas fontes; na dúvida, registre a hipótese no Contexto da ADR.
+
+## Gatilho por ADR
+
+| ADR | Gerada quando | Sinais típicos |
+|---|---|---|
+| 01 `QCJ`, 03 `EST`, 12 `OBS`, 13 `SEG`, 14 `TST` | sempre (projeto Java) | — |
+| 02 `CFG` | sempre | `application*.yml`, `spring-cloud-aws-starter-parameter-store` |
+| 04 `ERR` | web **ou** mensageria | `spring-boot-starter-web`/`webmvc`/`webflux`; dependências de mensageria |
+| 05 `MSG` | mensageria | `spring-kafka`, `kafka-clients`, `spring-cloud-aws-starter-sqs`, `software.amazon.awssdk:sqs`/`sns` |
+| 06 `CCH` | cache | `spring-boot-starter-data-redis`, `spring-boot-starter-cache`, Caffeine |
+| 07 `RES` | dependência remota, fila ou executor | cliente HTTP, `resilience4j`, `@Async`, broker |
+| 08 `CON` | concorrência explícita | `ExecutorService`, `@Async`, `CompletableFuture`, virtual threads habilitadas |
+| 09 `JVM` | container | `Dockerfile`, manifests Kubernetes |
+| 10 `DAD` | persistência | `spring-boot-starter-data-jpa`, `jdbc`, driver PostgreSQL/MySQL, `software.amazon.awssdk:dynamodb` |
+| 11 `AWS`, 16 `CUS` | AWS | SDK AWS, Spring Cloud AWS, IaC AWS |
+| 15 `CRG` | serviço exposto | web ou consumidor de mensageria |
+
+ADR sem gatilho entra no índice como **não aplicável**, com o motivo ("sem dependência de cache").
+
+## Filtro de regras dentro da ADR
+
+Dentro de uma ADR aplicável, a regra entra só se a tecnologia dela existe no alvo:
+
+| Área da regra | Exige |
+|---|---|
+| `MSG-SQS-*` | SQS |
+| `MSG-KAF-*` | Kafka |
+| `MSG-SNS-*` | SNS |
+| `MSG-ACK-*`, `MSG-VOO-*`, `ERR-MSG-*` | qualquer broker consumido pela aplicação |
+| `ERR-HTTP-*`, `EST-DTO-*` | camada web |
+| `CCH-*` | cache |
+| `JVM-PRB-*` | health checks expostos (Actuator) ou probes declaradas |
+| `OBS-CRD-*` | métricas (Micrometer/Actuator) |
+| demais | sempre que a ADR for aplicável |
+
+## Regras disponíveis
+
+Colete as regras das tabelas "Regras verificáveis" das skills do catálogo (fonte: `skills/<skill>/references/`;
+instalado: `.claude/skills/<skill>/references/`). Hoje o registro está em `revisao-de-codigo-java`
+(`checklist-*.md`). Prefixo sem nenhuma regra definida = ADR **pendente no catálogo**: não gere a ADR e
+registre no índice; nunca escreva regra que não exista no registro.
+
+## Conformidade atual
+
+Para cada regra incluída, procure o sinal de "Como detectar" no código e na IaC do alvo e liste os
+**indícios** com `arquivo:linha`, descartando o que casa com "Não é violação". Indício não é veredicto: a seção
+termina remetendo ao `java-revisor` (modo `auditoria`).

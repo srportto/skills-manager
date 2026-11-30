@@ -2,9 +2,19 @@
 
 Leia este arquivo ao revisar tratamento de `Optional`, exceções (causa e contexto) e fechamento de recursos. Itens deste grupo costumam ser **Crítico** quando causam bug real ou vazamento; o "como aplicar" detalhado está em [excecoes](../../qualidade-codigo-java/references/excecoes.md) e [imutabilidade, Optional e streams](../../qualidade-codigo-java/references/imutabilidade-optional-streams.md).
 
+## Regras verificáveis
+
+Anatomia e esquema de ID: [anatomia da regra](../../adr-padroes-java/references/anatomia-regra.md).
+
+| ID | Regra | Nível | Severidade | Ajustável | Como detectar | Não é violação | Prova |
+|---|---|---|---|---|---|---|---|
+| `QCJ-OPT-01` | `Optional` é consumido com `orElse`/`orElseThrow`/`map`, nunca com `get()` sem checagem | DEVE | Crítico | não | `.get()` sobre `Optional` sem `isPresent()`/`isEmpty()` no mesmo fluxo | `get()` de `Map`/`List`; `get()` logo após `isPresent()` | Teste do caminho de ausência (ex.: busca por id inexistente) |
+| `ERR-CAU-01` | Exceção relançada preserva a causa e diz o que estava sendo feito, com id da operação | DEVE | Crítico | não | `catch (X e)` que lança `new ...(e.getMessage())` ou sem passar `e`; mensagem sem identificador | Exceção de negócio nova sem causa técnica (regra violada, não falha capturada) | Teste que verifica `getCause()` da exceção relançada |
+| `QCJ-REC-01` | Recurso `AutoCloseable` aberto no método é fechado com try-with-resources | DEVE | Crítico | não | `new FileInputStream`/`getConnection()`/`openStream()` fora de `try (...)`; `close()` manual | Recurso gerenciado pelo container (bean, `JdbcTemplate`, cliente injetado) | Teste em que a operação lança e o recurso é verificado fechado |
+
 ### 1. Correção
 
-**Null-safety** — métodos `find*` retornam `Optional`; nunca chame `Optional.get()` sem verificar
+**Null-safety (`QCJ-OPT-01`)** — métodos `find*` retornam `Optional`; nunca chame `Optional.get()` sem verificar
 presença:
 
 **[❌ Código Não Aderente]:**
@@ -28,7 +38,7 @@ public Produto buscarPorId(Long id) {
 }
 ```
 
-**Exceções com contexto** — preserve a causa original e diga o que estava sendo feito:
+**Exceções com contexto (`ERR-CAU-01`)** — preserve a causa original e diga o que estava sendo feito:
 
 **[❌ Código Não Aderente]:**
 ```java
@@ -53,7 +63,7 @@ try {
 }
 ```
 
-**Recursos com try-with-resources** — `close()` manual não executa se o código anterior lançar:
+**Recursos com try-with-resources (`QCJ-REC-01`)** — `close()` manual não executa se o código anterior lançar:
 
 **[❌ Código Não Aderente]:**
 ```java

@@ -1,0 +1,173 @@
+package br.com.srportto.catalogo;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+/**
+ * Garante a anatomia das regras verificáveis citadas em code review (skill adr-padroes-java,
+ * references/anatomia-regra.md): ID bem formado e único, colunas fixas, nível coerente com a severidade
+ * e nenhuma citação de ID sem definição.
+ */
+class RegrasVerificaveisTest {
+
+    /** Prefixos dos 16 assuntos de ADR de padrão (mapa da skill adr-padroes-java). */
+    static final Set<String> PREFIXOS = Set.of("QCJ", "CFG", "EST", "ERR", "MSG", "CCH", "RES", "CON", "JVM",
+            "DAD", "AWS", "OBS", "SEG", "TST", "CRG", "CUS");
+
+    /** Cabeçalho obrigatório de toda tabela "Regras verificáveis". */
+    static final List<String> COLUNAS = List.of("ID", "Regra", "Nível", "Severidade", "Ajustável", "Como detectar",
+            "Não é violação", "Prova");
+
+    /** Registro inicial da fase 0 (design da change fundacao-adrs-padrao-java, D4). */
+    private static final List<String> REGISTRO_INICIAL = List.of(
+            "QCJ-OPT-01", "ERR-CAU-01", "QCJ-REC-01",
+            "ERR-HTTP-01", "ERR-HTTP-02", "EST-DTO-01",
+            "QCJ-IMU-01", "QCJ-STR-01", "QCJ-NOM-01", "QCJ-CPX-01", "QCJ-HEU-01", "QCJ-LSP-01", "QCJ-DRY-01",
+            "TST-CAS-01", "TST-EVD-01", "TST-EVD-02",
+            "RES-FIL-01", "RES-ESP-01", "RES-RTY-01", "MSG-ACK-01", "RES-IDP-01", "RES-FBK-01", "CON-PRM-01",
+            "CCH-FAL-01", "RES-LIM-01", "JVM-PRB-01", "OBS-CRD-01", "MSG-SQS-01", "ERR-MSG-01", "MSG-VOO-01",
+            "OBS-LOG-01", "OBS-LOG-02", "OBS-LOG-03", "EST-CAM-01", "EST-DEP-01", "EST-PRT-01");
+
+    /** Qualquer token com forma de ID; o prefixo é conferido à parte para apontar prefixo desconhecido. */
+    private static final Pattern FORMA_ID = Pattern.compile("\\b([A-Z]{3})-([A-Z0-9]{2,4})-(\\d{2})\\b");
+    private static final Pattern ID_CITADO = Pattern.compile(
+            "\\b(?:" + String.join("|", PREFIXOS) + ")-[A-Z0-9]{2,4}-\\d{2}\\b");
+    private static final Pattern CELULA_ID = Pattern.compile("^`([A-Z]{3}-[A-Z0-9]{2,4}-\\d{2})`$");
+    private static final Pattern SEPARADOR_CELULA = Pattern.compile("(?<!\\\\)\\|");
+
+    record Definicao(String id, String arquivo, List<String> celulas) {}
+
+    @DisplayName("RegrasVerificaveis: tabelas seguem as colunas fixas e cada linha define um ID válido")
+    @Test void tabelasDevemSeguirAnatomia() {
+        var erros = new ArrayList<String>();
+        definicoes(erros);
+        assertTrue(erros.isEmpty(), () -> String.join("\n", erros));
+    }
+
+    @DisplayName("RegrasVerificaveis: IDs são únicos e usam prefixo registrado")
+    @Test void idsDevemSerUnicosComPrefixoRegistrado() {
+        var erros = new ArrayList<String>();
+        var vistos = new LinkedHashMap<String, String>();
+        for (Definicao d : definicoes(new ArrayList<>())) {
+            var forma = FORMA_ID.matcher(d.id());
+            if (!forma.matches() || !PREFIXOS.contains(forma.group(1))) {
+                erros.add(d.arquivo() + " → prefixo não registrado: " + d.id());
+            }
+            String anterior = vistos.putIfAbsent(d.id(), d.arquivo());
+            if (anterior != null) erros.add("ID duplicado " + d.id() + ": " + anterior + " e " + d.arquivo());
+        }
+        assertTrue(erros.isEmpty(), () -> String.join("\n", erros));
+    }
+
+    @DisplayName("RegrasVerificaveis: nível normativo deriva da severidade base e ajustável é sim ou não")
+    @Test void nivelDeveDerivarDaSeveridade() {
+        var erros = new ArrayList<String>();
+        for (Definicao d : definicoes(new ArrayList<>())) {
+            String nivel = limpar(d.celulas().get(2));
+            String severidade = limpar(d.celulas().get(3));
+            String ajustavel = limpar(d.celulas().get(4));
+            Set<String> permitidos = severidade.startsWith("Crítico") ? Set.of("DEVE", "NÃO DEVE")
+                    : severidade.startsWith("Importante") ? Set.of("DEVERIA", "NÃO DEVERIA")
+                    : severidade.startsWith("Menor") ? Set.of("RECOMENDADO")
+                    : Set.of();
+            if (permitidos.isEmpty()) erros.add(d.id() + " → severidade base inválida: " + severidade);
+            else if (!permitidos.contains(nivel)) erros.add(d.id() + " → nível '" + nivel + "' incoerente com " + severidade);
+            if (!Set.of("sim", "não").contains(ajustavel)) erros.add(d.id() + " → ajustável inválido: " + ajustavel);
+            for (int i = 5; i < COLUNAS.size(); i++) {
+                if (limpar(d.celulas().get(i)).isEmpty()) erros.add(d.id() + " → coluna vazia: " + COLUNAS.get(i));
+            }
+        }
+        assertTrue(erros.isEmpty(), () -> String.join("\n", erros));
+    }
+
+    @DisplayName("RegrasVerificaveis: todo ID citado tem definição e o registro inicial está completo")
+    @Test void citacoesDevemTerDefinicao() {
+        Set<String> definidos = new HashSet<>();
+        definicoes(new ArrayList<>()).forEach(d -> definidos.add(d.id()));
+        var erros = new ArrayList<String>();
+        for (String id : REGISTRO_INICIAL) {
+            if (!definidos.contains(id)) erros.add("registro inicial sem definição: " + id);
+        }
+        for (Path arquivo : arquivosVarridos()) {
+            var m = ID_CITADO.matcher(Catalogo.ler(arquivo));
+            while (m.find()) {
+                if (!definidos.contains(m.group())) erros.add(Catalogo.relativo(arquivo) + " → ID órfão: " + m.group());
+            }
+        }
+        assertTrue(erros.isEmpty(), () -> String.join("\n", erros));
+    }
+
+    /** Markdown da trilha mais os comandos (o README já está na trilha). */
+    static List<Path> arquivosVarridos() {
+        var arquivos = new ArrayList<>(Catalogo.markdownDaTrilha());
+        try (Stream<Path> comandos = Files.walk(Catalogo.RAIZ.resolve("commands"))) {
+            comandos.filter(p -> p.toString().endsWith(".md")).sorted().forEach(arquivos::add);
+        } catch (IOException erro) {
+            throw new UncheckedIOException(erro);
+        }
+        return arquivos;
+    }
+
+    /**
+     * Lê as tabelas cujo cabeçalho começa por "| ID | Regra |" sob um título que contém "Regras verificáveis"
+     * (fora de blocos de código). Tabelas-resumo sob outros títulos (ex.: a Decisão de uma ADR) só citam IDs.
+     * Cabeçalho com colunas diferentes de {@link #COLUNAS} e linha sem ID na primeira célula vão para {@code erros}.
+     */
+    static List<Definicao> definicoes(List<String> erros) {
+        var definicoes = new ArrayList<Definicao>();
+        for (Path arquivo : arquivosVarridos()) {
+            String relativo = Catalogo.relativo(arquivo);
+            List<String> linhas = Catalogo.semBlocos(Catalogo.ler(arquivo)).lines().toList();
+            boolean secaoDeRegras = false;
+            for (int i = 0; i < linhas.size(); i++) {
+                if (linhas.get(i).startsWith("#")) secaoDeRegras = linhas.get(i).contains("Regras verificáveis");
+                if (!secaoDeRegras) continue;
+                List<String> cabecalho = celulas(linhas.get(i));
+                if (cabecalho.size() < 2 || !cabecalho.get(0).equals("ID") || !cabecalho.get(1).equals("Regra")) continue;
+                if (!cabecalho.equals(COLUNAS)) {
+                    erros.add(relativo + " → cabeçalho fora da anatomia: " + cabecalho);
+                    continue;
+                }
+                int j = i + 2; // pula a linha separadora |---|
+                for (; j < linhas.size() && linhas.get(j).trim().startsWith("|"); j++) {
+                    List<String> celulas = celulas(linhas.get(j));
+                    var id = CELULA_ID.matcher(celulas.isEmpty() ? "" : celulas.get(0));
+                    if (celulas.size() != COLUNAS.size() || !id.matches()) {
+                        erros.add(relativo + " → linha de regra malformada: " + linhas.get(j));
+                        continue;
+                    }
+                    definicoes.add(new Definicao(id.group(1), relativo, celulas));
+                }
+                i = j - 1; // a linha j (fim da tabela) pode ser um título: o laço precisa reavaliá-la
+            }
+        }
+        return definicoes;
+    }
+
+    private static List<String> celulas(String linha) {
+        String t = linha.trim();
+        if (!t.startsWith("|") || !t.endsWith("|")) return List.of();
+        String[] partes = SEPARADOR_CELULA.split(t.substring(1, t.length() - 1), -1);
+        var celulas = new ArrayList<String>();
+        for (String parte : partes) celulas.add(parte.trim());
+        return celulas;
+    }
+
+    /** Remove ênfase Markdown para comparar o valor da célula. */
+    private static String limpar(String celula) {
+        return celula.replace("**", "").trim();
+    }
+}

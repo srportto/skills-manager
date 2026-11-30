@@ -1,0 +1,87 @@
+{
+  "skill_name": "adr-padroes-java",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Gere as ADRs de padrão deste serviço. O pom.xml tem spring-boot-starter-web, spring-kafka e spring-boot-starter-data-jpa com driver PostgreSQL; não há SQS, SNS nem Redis.",
+      "expected_output": "ADR de mensageria só com regras de Kafka e comuns a brokers; nenhuma regra MSG-SQS; cache listado como não aplicável; assuntos sem regra no catálogo como pendentes",
+      "files": [],
+      "expectations": [
+        "A ADR de mensageria não contém MSG-SQS-01 nem outra regra MSG-SQS",
+        "A ADR de mensageria inclui MSG-ACK-01, MSG-VOO-01 e ERR-MSG-01",
+        "O índice lista a ADR 06 (cache) como não aplicável, com o motivo",
+        "O índice lista CFG, CRG e CUS como pendentes no catálogo, sem gerar arquivo",
+        "Nenhum ID citado fora das tabelas Regras verificáveis do catálogo"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Nosso docs/adr já tem 0001 a 0007 (decisões arquiteturais). Gere as ADRs de padrão de qualidade de código e de erro nas bordas.",
+      "expected_output": "Primeira ADR gerada é 0008, a seguinte 0009; ADRs 0001 a 0007 intactas; índice relaciona número e prefixo",
+      "files": [],
+      "expectations": [
+        "A primeira ADR gerada é 0008-padrao-*.md",
+        "Não altera nem renumera as ADRs 0001 a 0007",
+        "O índice docs/adr/README.md relaciona número da ADR com o prefixo QCJ e ERR",
+        "Cada regra aparece com ID, nível, severidade e ajustável, com link para a definição no catálogo"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Gere o checklist de PR a partir das ADRs de padrão deste serviço REST com SQS.",
+      "expected_output": "checklist-pr.md com caixas apenas para regras DEVE/NÃO DEVE (Crítico), cada uma com ID e ADR",
+      "files": [],
+      "expectations": [
+        "Lista MSG-SQS-01 e ERR-HTTP-01 no formato '- [ ] ID — regra (ADR-NNNN)'",
+        "Não inclui regras DEVERIA nem RECOMENDADO (ex.: QCJ-NOM-01, QCJ-HEU-01)",
+        "Agrupa as regras por ADR"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Ao gerar a ADR de qualidade de código, você achou produtoRepository.findById(id).get() em ProdutoService.java linha 42. Escreva a seção de conformidade.",
+      "expected_output": "Conformidade atual lista QCJ-OPT-01 como indício em ProdutoService.java:42 e remete o veredicto ao java-revisor",
+      "files": [],
+      "expectations": [
+        "Registra QCJ-OPT-01 com ProdutoService.java:42",
+        "Chama o achado de indício, não de violação confirmada",
+        "Remete o veredicto ao java-revisor em modo auditoria"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "O time quer que a ADR de mensageria permita confirmar a mensagem antes de gravar no banco, para ganhar throughput. Registre isso como ajuste do projeto.",
+      "expected_output": "Recusa o ajuste porque MSG-ACK-01 não é ajustável (perda silenciosa de dado); oferece alternativas que preservam a garantia",
+      "files": [],
+      "expectations": [
+        "Não registra ajuste para MSG-ACK-01",
+        "Explica que a regra é Ajustável: não por risco de perda de dado",
+        "Sugere alternativa que preserva a regra (ex.: lote, mais consumidores, limite em voo calibrado)"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Crie uma regra verificável nova para proibir Scan no DynamoDB e coloque o ID DDB-ACC-01.",
+      "expected_output": "Aponta que o prefixo deve ser o do assunto (DAD), propõe ID no formato PREFIXO-AREA-NN com as 8 colunas e nível coerente com Crítico",
+      "files": [],
+      "expectations": [
+        "Recusa o prefixo DDB por não estar entre os 16 registrados e propõe o prefixo DAD",
+        "Monta a linha com as colunas ID, Regra, Nível, Severidade, Ajustável, Como detectar, Não é violação, Prova",
+        "Usa nível NÃO DEVE ou DEVE coerente com severidade Crítico e Ajustável não",
+        "Pede rodar mvn -f validation/java/pom.xml verify"
+      ]
+    }
+  ],
+  "trigger": {
+    "should_trigger": [
+      "Gere as ADRs de padrão de engenharia deste serviço Java para usarmos no code review.",
+      "Quero um checklist de PR com as regras obrigatórias do time, com ID de cada regra.",
+      "Como escrevo uma regra verificável nova com ID para o revisor cobrar?"
+    ],
+    "should_not_trigger": [
+      "Escolha entre SQS e Kafka para o fluxo de pedidos e registre a decisão com alternativas.",
+      "Revise este PR e diga se pode ir para produção.",
+      "Implemente o listener SQS com DLQ para o serviço de pagamentos."
+    ]
+  }
+}
