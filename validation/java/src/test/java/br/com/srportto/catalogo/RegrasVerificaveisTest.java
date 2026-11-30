@@ -49,6 +49,14 @@ class RegrasVerificaveisTest {
             "TST-SLP-01", "TST-INT-01", "TST-EVD-03", "TST-MCK-01", "TST-ARQ-01",
             "RES-PAG-01");
 
+    /** Fase 1, grupo 1b — fluxo e mensageria (design da change adrs-fase1-fluxo-mensageria, D2). */
+    private static final List<String> REGISTRO_FASE1_GRUPO1B = List.of(
+            "MSG-DSC-01", "MSG-KAF-01", "MSG-KAF-02", "MSG-KAF-03", "MSG-SQS-02", "MSG-OUT-01", "MSG-OUT-02",
+            "MSG-RPL-01",
+            "RES-DLN-01", "RES-INT-01", "RES-TMO-01", "RES-CBK-01", "RES-BLK-01", "RES-EVL-01", "RES-QTA-01",
+            "CON-VTH-01", "CON-TLS-01", "CON-SHD-01",
+            "CCH-TTL-01", "CCH-SER-01", "CCH-ENT-01", "CCH-STM-01", "CCH-SRC-01", "CCH-ENB-01");
+
     /** Único lugar onde uma regra pode ser definida (design D1 da change adrs-fase1-codigo-estrutura). */
     static final String REGISTRO = "skills/revisao-de-codigo-java/references/";
 
@@ -125,6 +133,9 @@ class RegrasVerificaveisTest {
         }
         for (String id : REGISTRO_FASE1_GRUPO1) {
             if (!definidos.contains(id)) erros.add("registro da fase 1 (grupo 1) sem definição: " + id);
+        }
+        for (String id : REGISTRO_FASE1_GRUPO1B) {
+            if (!definidos.contains(id)) erros.add("registro da fase 1 (grupo 1b) sem definição: " + id);
         }
         for (Path arquivo : arquivosVarridos()) {
             var m = ID_CITADO.matcher(Catalogo.ler(arquivo));

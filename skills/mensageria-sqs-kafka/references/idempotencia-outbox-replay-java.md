@@ -58,7 +58,7 @@ sequenceDiagram
 - **Ordem:** pela sequência de criação (coluna `seq`), nunca por UUID aleatório. Com vários relays concorrentes,
   ordem por agregado exige particionar o trabalho (ex.: `FOR UPDATE SKIP LOCKED` por agregado ou um relay por
   partição) — ou aceitar e documentar a desordem.
-- **Conexão:** não segure conexão do banco durante a publicação (I/O externo); selecione, solte, publique, marque.
+- **Conexão** (`MSG-OUT-02`)**:** não segure conexão do banco durante a publicação (I/O externo); selecione, solte, publique, marque.
 - **Limpeza:** apague/arquive publicados após retenção definida; a tabela não cresce sem limite.
 - **CDC** (Debezium lendo o WAL) é alternativa ao relay por polling, com operação própria.
 
@@ -89,7 +89,7 @@ e precisam de nome, timeout e reconciliação.
 | Retenção | Maior que a da fila/tópico de origem; dono definido |
 | Acesso | Dados de negócio/PII: acesso restrito e auditado |
 | Quarentena indisponível | Não confirmar a mensagem original |
-| Replay | Depois da correção da causa, **em taxa limitada**, com o destino saudável e idempotência garantida |
+| Replay (`MSG-RPL-01`) | Depois da correção da causa, **em taxa limitada**, com o destino saudável e idempotência garantida |
 | Ordem no replay | Mensagens de um agregado podem ter sido ultrapassadas; o consumidor precisa tolerar (versão/sequência) |
 
 Replay sem limite de taxa é um novo pico: o sistema recém-recuperado volta a cair. Implementação:

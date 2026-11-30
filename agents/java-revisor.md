@@ -30,7 +30,9 @@ Leia primeiro o `SKILL.md` da skill (instalação: `.claude/skills/<nome>/`; fon
 | Checklist base: correção, `Optional`, exceções, recursos | `revisao-de-codigo-java` | `references/checklist-correcao.md` |
 | Contrato HTTP, DTO | `revisao-de-codigo-java` | `references/checklist-contrato-http.md` |
 | Imutabilidade, streams, nomes, complexidade, DRY | `revisao-de-codigo-java` | `references/checklist-estilo.md` |
-| Resiliência, testes, evidência | `revisao-de-codigo-java` | `references/checklist-testes-resiliencia.md` |
+| Resiliência, concorrência, testes, evidência | `revisao-de-codigo-java` | `references/checklist-testes-resiliencia.md` |
+| Mensageria: ack/offset, DLQ, outbox, replay | `revisao-de-codigo-java` | `references/checklist-mensageria.md` |
+| Cache: TTL, serialização, stampede, queda | `revisao-de-codigo-java` | `references/checklist-cache.md` |
 | Logs e camadas no diff | `revisao-de-codigo-java` | `references/checklist-logs-arquitetura.md` |
 | Exemplos de achados e severidade | `revisao-de-codigo-java` | `references/exemplos-revisao-java.md` |
 | Camadas, DDD, fronteiras | `arquitetura-limpa-java` | `references/camadas-classicas.md`, `references/ddd-tatico.md`, `references/anti-padroes-e-gotchas.md` |
@@ -68,7 +70,7 @@ ADR do projeto que a contenha, cita também a ADR: `🚨 Crítico · MSG-SQS-01 
 
 ## O que verificar além do checklist base
 
-- **Mensageria** (regras duras): `MSG-SQS-01` (DLQ + `RedrivePolicy` em toda fila, inclusive local),
+- **Mensageria** (regras duras, tabela em `revisao-de-codigo-java/references/checklist-mensageria.md`): `MSG-SQS-01` (DLQ + `RedrivePolicy` em toda fila, inclusive local),
   `ERR-MSG-01` (ponto central de decisão de erro, sem ack em `try/catch`), `MSG-ACK-01` (ack/commit só após efeito
   ou quarentena durável) e `MSG-VOO-01` (trabalho em voo limitado, poll mantido) — todas **Crítico**.
 - **Resiliência e efeitos** (tabela 8.1 em `revisao-de-codigo-java/references/checklist-testes-resiliencia.md`): fila/espera sem limite, retry amplificado,

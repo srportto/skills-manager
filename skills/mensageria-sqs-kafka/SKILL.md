@@ -118,12 +118,12 @@ Detalhes e provas: [idempotência, outbox e replay](references/idempotencia-outb
 |---|---|---|
 | Fila SQS sem DLQ | Mensagem venenosa reentrega para sempre | [sqs-dlq-redrive.md](references/sqs-dlq-redrive.md) |
 | Ack/commit antes do efeito durável | Perda em queda | Confirmar só após efeito ou quarentena durável |
-| Descarte genérico de mensagem "inválida" | Dado de negócio some sem rastro | Quarentena durável e então confirmar |
+| Descarte genérico de mensagem "inválida" (`MSG-DSC-01`) | Dado de negócio some sem rastro | Quarentena durável e então confirmar |
 | Receber mais mensagens do que processa | Reentregas por visibility timeout, duplicatas | Limitar em voo; deixar backlog no broker |
 | Parar o `poll()` durante processamento longo | Rebalance, reprocessamento em cascata | `pause`/`resume` + poll contínuo; `max.poll.records` menor |
-| Commit automático com processamento assíncrono | Offset confirmado de trabalho não feito | Ack manual após conclusão |
+| Commit automático com processamento assíncrono (`MSG-KAF-01`) | Offset confirmado de trabalho não feito | Ack manual após conclusão |
 | Idempotência em memória em produção | Duplica após reinício ou em várias instâncias | Restrição única no banco, na transação do efeito |
-| `acks=all` com `min.insync.replicas=1` | Perda se o líder cair | `min.insync.replicas ≥ 2` com RF 3 |
+| `acks=all` com `min.insync.replicas=1` (`MSG-KAF-02`) | Perda se o líder cair | `min.insync.replicas ≥ 2` com RF 3 |
 | Retry sem limite por partição | Partição travada por uma mensagem | Tentativas limitadas → DLT |
 | Logar payload | PII no log | Logar ids (`monitoramento-java`, logs) |
 

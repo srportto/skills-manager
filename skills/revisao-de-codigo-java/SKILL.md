@@ -82,7 +82,9 @@ não é violação, prova) está na tabela "Regras verificáveis" da reference l
 | 6.7 | Contrato de subtipo (LSP/ISP) | override que lança `UnsupportedOperationException` ou fica vazio, `instanceof` no cliente, interface gorda | Importante (Crítico se o caminho real alcança) | `QCJ-LSP-01` | [checklist-estilo](references/checklist-estilo.md) |
 | 7 | DRY com bom senso | extrair na 3ª ocorrência; sem abstração especulativa | Menor | `QCJ-DRY-01` | [checklist-estilo](references/checklist-estilo.md) |
 | 8 | Testes | feliz + borda + erro, nomes descritivos, sem dependência de ordem; evidência executada; sem `Thread.sleep`; componente real; sem verde por falta de Docker; `@MockitoBean`; ArchUnit | Importante / Crítico sem prova | `TST-CAS-01`, `TST-EVD-01`, `TST-EVD-02`, `TST-EVD-03`, `TST-SLP-01`, `TST-INT-01`, `TST-MCK-01`, `TST-ARQ-01` | [checklist-testes-resiliencia](references/checklist-testes-resiliencia.md) |
-| 8.1 | Resiliência e mensageria | fila/espera/retry sem limite, ack antes do efeito, sem idempotência, fallback mentiroso, fila sem DLQ | Crítico | `RES-*`, `MSG-*`, `CON-PRM-01`, `CCH-FAL-01`, `JVM-PRB-01`, `OBS-CRD-01`, `ERR-MSG-01` | [checklist-testes-resiliencia](references/checklist-testes-resiliencia.md) |
+| 8.1 | Resiliência e concorrência | fila/espera/retry sem limite, sem idempotência, fallback mentiroso, deadline monotônico, interrupção, breaker, bulkhead por réplicas, event loop, quota distribuída, virtual threads, drenagem | Crítico | `RES-*`, `CON-*`, `JVM-PRB-01`, `OBS-CRD-01` | [checklist-testes-resiliencia](references/checklist-testes-resiliencia.md) |
+| 8.2 | Mensageria | ack antes do efeito, descarte sem quarentena, fila sem DLQ, voo ilimitado, commit Kafka, `acks`/ISR, chave, visibility, outbox, replay | Crítico | `MSG-*`, `ERR-MSG-01` | [checklist-mensageria](references/checklist-mensageria.md) |
+| 8.3 | Cache | queda do cache no banco, TTL, serialização, entidade no cache, stampede, cache como fonte de decisão, `@EnableCaching` | Crítico / Importante | `CCH-*` | [checklist-cache](references/checklist-cache.md) |
 | 9 | Logs | sem dado sensível (Crítico), com contexto, nível coerente | Crítico / Importante | `OBS-LOG-01`, `OBS-LOG-02`, `OBS-LOG-03` | [checklist-logs-arquitetura](references/checklist-logs-arquitetura.md) |
 | 10 | Arquitetura | camada correta, dependência para dentro, recurso externo via `port/out`, `@Transactional` no use case, papel das portas | Importante / Crítico | `EST-CAM-01`, `EST-DEP-01`, `EST-PRT-01`, `EST-TRX-01`, `EST-PRT-02` | [checklist-logs-arquitetura](references/checklist-logs-arquitetura.md) |
 
@@ -149,7 +151,9 @@ reforçado.
 | [checklist-correcao](references/checklist-correcao.md) | Grupo 1: `Optional`, exceções, try-with-resources |
 | [checklist-contrato-http](references/checklist-contrato-http.md) | Grupo 2: status por origem do erro, DTO de borda |
 | [checklist-estilo](references/checklist-estilo.md) | Grupos 3–7: imutabilidade, streams, nomes, complexidade, heurísticas, contrato de subtipo (LSP/ISP), DRY |
-| [checklist-testes-resiliencia](references/checklist-testes-resiliencia.md) | Grupo 8 e 8.1: testes, evidência executada, resiliência e limites |
+| [checklist-testes-resiliencia](references/checklist-testes-resiliencia.md) | Grupo 8 e 8.1: testes, evidência executada, resiliência, concorrência e limites |
+| [checklist-mensageria](references/checklist-mensageria.md) | Grupo 8.2: consumidor ou produtor SQS/Kafka — ack/offset, DLQ, outbox, replay |
+| [checklist-cache](references/checklist-cache.md) | Grupo 8.3: uso de cache — TTL, serialização, stampede, queda do cache |
 | [checklist-logs-arquitetura](references/checklist-logs-arquitetura.md) | Grupos 9–10: logs e camadas |
 | [exemplos-revisao-java](references/exemplos-revisao-java.md) | Magic numbers, tipagem, complexidade e Object Calisthenics com antes/depois |
 | [assets/relatorio-revisao.md](assets/relatorio-revisao.md) | Modelo do relatório final |

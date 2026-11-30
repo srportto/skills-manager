@@ -41,7 +41,11 @@ Dentro de uma ADR aplicável, a regra entra só se a tecnologia dela existe no a
 | `MSG-SQS-*` | SQS |
 | `MSG-KAF-*` | Kafka |
 | `MSG-SNS-*` | SNS |
-| `MSG-ACK-*`, `MSG-VOO-*`, `ERR-MSG-*` | qualquer broker consumido pela aplicação |
+| `MSG-ACK-*`, `MSG-VOO-*`, `MSG-DSC-*`, `MSG-RPL-*`, `ERR-MSG-*` | qualquer broker consumido pela aplicação |
+| `MSG-OUT-*` | broker publicado pela aplicação **e** banco |
+| `RES-EVL-*` | stack reativa (WebFlux, Reactor) |
+| `RES-QTA-*` | limitador distribuído (Redis/Valkey) |
+| `CON-VTH-*` | virtual threads habilitadas (`spring.threads.virtual.enabled`, `Executors.newVirtualThreadPerTaskExecutor`) |
 | `ERR-HTTP-*`, `ERR-VAL-*`, `EST-DTO-01`, `RES-PAG-*` | camada web |
 | `EST-DTO-02` | camada web **e** persistência JPA |
 | `EST-TRX-*` | persistência transacional (JPA/JDBC com `@Transactional`) |

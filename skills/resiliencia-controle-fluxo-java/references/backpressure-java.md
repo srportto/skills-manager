@@ -12,7 +12,7 @@ Backpressure é realimentação: o consumidor controla demanda ou sinaliza redu�
   2. **Nunca confirme offset de registro não concluído.** O commit é `offset + 1` do último registro concluído **em sequência** na partição; falha ou registro pendente antes dele segura o commit daquela partição.
   3. **Saturação no consumidor = `pause`, não exceção.** Sem capacidade, pause a partição e mantenha o registro não concluído pendente. Se descartar o que já foi lido, faça `seek` para o primeiro não concluído. Lançar `RejectedExecutionException` e seguir para o próximo `poll`/commit perde o registro. Durante a pausa, o `poll()` continua.
 
-Não execute JDBC ou sleep em event loop. Mover para executor não resolve sobrecarga se a fila desse executor for ilimitada. Não use onBackpressureBuffer sem capacidade, política de overflow e observação. limitRate regula pedidos upstream, não taxa temporal global.
+Não execute JDBC ou sleep em event loop (`RES-EVL-01`). Mover para executor não resolve sobrecarga se a fila desse executor for ilimitada. Não use onBackpressureBuffer sem capacidade, política de overflow e observação. limitRate regula pedidos upstream, não taxa temporal global.
 
 ## Exemplos e prova
 

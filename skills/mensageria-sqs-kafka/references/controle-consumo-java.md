@@ -56,7 +56,7 @@ síncrono no listener (ack após retorno) ou `AckMode.MANUAL` quando houver hand
 |---|---|---|
 | `MaxNumberOfMessages` (1–10) | Mensagens por `ReceiveMessage` | `min(10, capacidade livre)` |
 | `WaitTimeSeconds` (até 20) | Long polling | 10–20 s reduz chamadas vazias e custo |
-| `VisibilityTimeout` | Tempo invisível após receber | > tempo típico; renovar para casos longos |
+| `VisibilityTimeout` | Tempo invisível após receber | > tempo típico; renovar para casos longos (`MSG-SQS-02`) |
 | Mensagens em voo | Recebidas e não apagadas | Capacidade do downstream; o resto fica na fila |
 | `maxReceiveCount` (RedrivePolicy) | Tentativas antes da DLQ | Cada recebimento conta, inclusive expirados |
 

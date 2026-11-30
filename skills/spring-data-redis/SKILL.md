@@ -69,18 +69,18 @@ executada (teste ou IT contra Valkey), com a decisão sobre indisponibilidade do
 
 ## Gotchas (armadilhas)
 
-- Agent usa serialização Java para valores — sempre use JSON (`GenericJacksonJsonRedisSerializer`).
-- Agent cacheia entidades com campos JPA lazy — cacheie DTOs/responses, não entidades.
-- Agent não configura TTL — memória não é infinita; sempre defina expiração.
-- Agent esquece `@EnableCaching` — `@Cacheable` silenciosamente não faz nada sem ele.
+- Agent usa serialização Java para valores (`CCH-SER-01`) — sempre use JSON (`GenericJacksonJsonRedisSerializer`).
+- Agent cacheia entidades com campos JPA lazy (`CCH-ENT-01`) — cacheie DTOs/responses, não entidades.
+- Agent não configura TTL (`CCH-TTL-01`) — memória não é infinita; sempre defina expiração.
+- Agent esquece `@EnableCaching` (`CCH-ENB-01`) — `@Cacheable` silenciosamente não faz nada sem ele.
 - Agent cacheia valores `null` sem critério — por padrão use `.disableCachingNullValues()`; quando consultas a
   chaves inexistentes forem um vetor de carga (ex.: ids aleatórios), use **negative caching** explícito com TTL
   curto (marcador "ausente"), não `null` indistinto.
-- Agent trata o cache como fonte de verdade — cache é cópia; decisão de negócio crítica (saldo, estoque,
+- Agent trata o cache como fonte de verdade (`CCH-SRC-01`) — cache é cópia; decisão de negócio crítica (saldo, estoque,
   pagamento) consulta a fonte.
 - Agent deixa a queda do cache mandar todo o tráfego ao banco — limite a concorrência de recomputação
   ([CacheProtegido](../../examples/java/integracao/src/main/java/br/com/srportto/exemplos/CacheProtegido.java)).
-- Agent não protege chave quente — use `@Cacheable(sync = true)` para evitar stampede na expiração.
+- Agent não protege chave quente (`CCH-STM-01`) — use `@Cacheable(sync = true)` para evitar stampede na expiração.
 - Agent usa o mesmo TTL para tudo — adicione jitter para não expirar em onda sincronizada.
 - Agent usa `GenericJackson2JsonRedisSerializer` — API Jackson 2 deprecada; use
   `GenericJacksonJsonRedisSerializer` (Jackson 3, `tools.jackson`).

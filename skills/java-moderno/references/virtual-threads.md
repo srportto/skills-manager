@@ -26,13 +26,13 @@ espera o I/O, sem esgotar um pool fixo de threads do SO.
   trocar todo `synchronized` por `ReentrantLock` para evitar pinning não vale para Java 25. Pinning ainda
   ocorre em código nativo/FFM (JNI, upcalls) e em casos raros de inicialização de classe; detecte com o
   evento JFR `jdk.VirtualThreadPinned` em vez de presumir.
-- **Virtual threads não aumentam capacidade de recursos:** 10 conexões no banco continuam 10 conexões.
+- **Virtual threads não aumentam capacidade de recursos** (`CON-VTH-01`)**:** 10 conexões no banco continuam 10 conexões.
   Milhares de virtual threads esperando o pool só deslocam a fila para dentro da JVM. Limite a admissão
   (`Semaphore`/bulkhead por recurso), dê timeout à aquisição de conexão e rejeite o excedente — ver
   `resiliencia-controle-fluxo-java` ([isolamento e degradação](../../resiliencia-controle-fluxo-java/references/isolamento-degradacao-java.md)).
 - **Não faça pool de virtual threads:** crie uma por tarefa (`Executors.newVirtualThreadPerTaskExecutor()`);
   para limitar concorrência use semáforo, não um pool de tamanho fixo.
-- **`ThreadLocal` com muitas threads:** caches por thread (ex.: buffers grandes) multiplicam memória quando
+- **`ThreadLocal` com muitas threads** (`CON-TLS-01`)**:** caches por thread (ex.: buffers grandes) multiplicam memória quando
   há centenas de milhares de virtual threads; prefira objetos com escopo explícito.
 
 ```java

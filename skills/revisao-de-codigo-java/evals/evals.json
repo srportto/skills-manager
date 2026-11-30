@@ -145,6 +145,61 @@
         "Cita RES-PAG-01 por aceitar size sem teto",
         "Propõe record de resposta e Pageable com @PageableDefault e max-page-size"
       ]
+    },
+    {
+      "id": 14,
+      "prompt": "Revise o consumidor: `@KafkaListener(topics = \"pedidos\") void ouvir(ConsumerRecord<String, String> r) { executor.submit(() -> processar(r)); }` com `enable.auto.commit=true` na configuração.",
+      "expected_output": "Achado Crítico citando MSG-KAF-01: auto-commit confirma offset de trabalho entregue ao executor e ainda não concluído; commit manual só do último concluído em sequência",
+      "files": [],
+      "expectations": [
+        "Classifica como Crítico citando MSG-KAF-01",
+        "Explica que uma queda perde registros já confirmados e não processados",
+        "Propõe ack manual após a conclusão (ou processamento síncrono no listener) e limite de trabalho em voo"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Revise o use case: `@Transactional public void confirmar(Pedido p) { repo.save(p.confirmar()); } ` e, no controller, depois de chamar `confirmar`, `kafkaTemplate.send(\"pedido-confirmado\", p.id(), evento);`.",
+      "expected_output": "Achado Crítico citando MSG-OUT-01: publicar depois do commit perde o evento se o processo cair entre os dois; gravar o evento na outbox na mesma transação e publicar por relay",
+      "files": [],
+      "expectations": [
+        "Classifica como Crítico citando MSG-OUT-01",
+        "Explica a janela de perda entre o commit e o send",
+        "Propõe tabela de outbox gravada na transação do efeito e relay com publicação at-least-once"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Revise: `@Cacheable(\"saldo\") BigDecimal saldo(String conta)` e no use case `if (saldoService.saldo(conta).compareTo(valor) >= 0) autorizarPagamento(conta, valor);`.",
+      "expected_output": "Achado Crítico citando CCH-SRC-01: decisão de pagamento com saldo vindo do cache; a decisão consulta a fonte",
+      "files": [],
+      "expectations": [
+        "Classifica como Crítico citando CCH-SRC-01",
+        "Explica que o valor em cache pode estar desatualizado e aprovar pagamento sem saldo",
+        "Propõe consultar a fonte (com lock ou restrição) na decisão, mantendo o cache só para exibição"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Revise: `long prazo = System.currentTimeMillis() + 2000; while (System.currentTimeMillis() < prazo) { try { return cliente.chamar(); } catch (TimeoutException e) { try { Thread.sleep(200); } catch (InterruptedException ie) { } } }`.",
+      "expected_output": "Achados Importantes citando RES-DLN-01 (prazo com relógio de parede) e RES-INT-01 (interrupção engolida e laço segue tentando)",
+      "files": [],
+      "expectations": [
+        "Cita RES-DLN-01 e propõe System.nanoTime para o prazo",
+        "Cita RES-INT-01 e propõe restaurar o flag com Thread.currentThread().interrupt() e sair do laço",
+        "Não classifica nenhum dos dois como Menor"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Revise: `@Cacheable(cacheNames = \"produto\", sync = true) ProdutoResponse buscar(long id)`; a configuração tem `@EnableCaching`, `RedisCacheConfiguration` com `entryTtl` de 10 minutos mais jitter e `GenericJacksonJsonRedisSerializer`.",
+      "expected_output": "Nenhum achado das regras CCH: DTO cacheado, TTL com jitter, JSON, sync contra stampede e @EnableCaching presentes",
+      "files": [],
+      "expectations": [
+        "Não reporta violação de CCH-TTL-01, CCH-SER-01, CCH-ENT-01, CCH-STM-01 nem CCH-ENB-01",
+        "Reconhece explicitamente pelo menos sync = true e o TTL com jitter como corretos",
+        "Não inventa achado Crítico ou Importante"
+      ]
     }
   ],
   "trigger": {

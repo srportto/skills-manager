@@ -82,6 +82,18 @@
         "A ADR de testes inclui TST-MCK-01 e TST-INT-01",
         "Não escreve regra que não exista nos checklists de revisao-de-codigo-java"
       ]
+    },
+    {
+      "id": 8,
+      "prompt": "Gere as ADRs de padrão para um serviço REST: o pom.xml tem spring-boot-starter-webmvc, spring-boot-starter-data-jpa, driver PostgreSQL, resilience4j e spring-boot-starter-test; não há Reactor/WebFlux, Redis nem cache.",
+      "expected_output": "ADR 07 (resiliência) sem RES-EVL-01 e RES-QTA-01; ADR 06 (cache) não aplicável com motivo; regras RES gerais (RES-DLN-01, RES-TMO-01, RES-CBK-01) presentes",
+      "files": [],
+      "expectations": [
+        "A ADR de resiliência não cita RES-EVL-01 nem RES-QTA-01 pelo ID exato",
+        "A ADR 06 aparece no índice como não aplicável, com o motivo (sem cache)",
+        "A ADR de resiliência inclui RES-DLN-01, RES-TMO-01 e RES-CBK-01",
+        "Não escreve regra que não exista nos checklists de revisao-de-codigo-java"
+      ]
     }
   ],
   "trigger": {

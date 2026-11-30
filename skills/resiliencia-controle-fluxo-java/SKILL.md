@@ -64,8 +64,8 @@ substitui o outro.
 | Load shedding | Saturação: preservar fluxo crítico | Sem sinal confiável de saturação | Instância | [AdmissaoPorPrioridade](../../examples/java/fundamentos/src/main/java/br/com/srportto/exemplos/AdmissaoPorPrioridade.java) | Crítico preservado; rejeições medidas; deadline vencido descartado cedo |
 | Timeout/deadline | Espera indefinida segura recursos | — (toda espera remota tem limite) | Requisição lógica e cada I/O | [OrcamentoTempo](../../examples/java/fundamentos/src/main/java/br/com/srportto/exemplos/OrcamentoTempo.java), [ChamadaComDeadline](../../examples/java/fundamentos/src/main/java/br/com/srportto/exemplos/ChamadaComDeadline.java) | Dependência lenta não retém recursos além do deadline |
 | Retry/backoff/jitter | Falha transitória | Erro permanente, efeito não idempotente, sem orçamento | Uma camada dona por chamada | [PoliticaRetry](../../examples/java/fundamentos/src/main/java/br/com/srportto/exemplos/PoliticaRetry.java) | Tentativas e duração limitadas; sem multiplicação entre camadas |
-| Circuit breaker | Dependência em falha consumindo tempo/recursos | Tráfego baixo demais para amostra; erros de negócio | Dependência | [ProtecoesTest](../../examples/java/reativo/src/test/java/br/com/srportto/exemplos/ProtecoesTest.java) (Resilience4j) | Abre, rejeita, recupera; erro de negócio não abre |
-| Bulkhead | Uma carga lenta esgotando recursos de outra | Recurso não compartilhado | Dependência × criticidade | [ProtecoesTest](../../examples/java/reativo/src/test/java/br/com/srportto/exemplos/ProtecoesTest.java), [ControleConcorrencia](../../examples/java/fundamentos/src/main/java/br/com/srportto/exemplos/ControleConcorrencia.java) | Relatórios saturados não consomem a reserva do checkout |
+| Circuit breaker (`RES-CBK-01`) | Dependência em falha consumindo tempo/recursos | Tráfego baixo demais para amostra; erros de negócio | Dependência | [ProtecoesTest](../../examples/java/reativo/src/test/java/br/com/srportto/exemplos/ProtecoesTest.java) (Resilience4j) | Abre, rejeita, recupera; erro de negócio não abre |
+| Bulkhead (`RES-BLK-01`) | Uma carga lenta esgotando recursos de outra | Recurso não compartilhado | Dependência × criticidade | [ProtecoesTest](../../examples/java/reativo/src/test/java/br/com/srportto/exemplos/ProtecoesTest.java), [ControleConcorrencia](../../examples/java/fundamentos/src/main/java/br/com/srportto/exemplos/ControleConcorrencia.java) | Relatórios saturados não consomem a reserva do checkout |
 | Fallback | Dependência indisponível com alternativa válida | Não há alternativa semanticamente segura (pagamento, estoque) | Operação | [FallbackDegradado](../../examples/java/fundamentos/src/main/java/br/com/srportto/exemplos/FallbackDegradado.java) | Não inventa sucesso; frescor visível; fallback também limitado |
 | Idempotência | Repetição por retry/reentrega | — (todo efeito sujeito a repetição) | Chave + escopo + payload | [ProcessadorIdempotente](../../examples/java/integracao/src/main/java/br/com/srportto/exemplos/ProcessadorIdempotente.java) | Duplicatas concorrentes e reinício não repetem efeito |
 | DLQ/replay | Mensagem que não pode ser processada agora | Erro transitório (retry primeiro) | Fila/tópico | `mensageria-sqs-kafka`, [ReplayControlado](../../examples/java/integracao/src/main/java/br/com/srportto/exemplos/ReplayControlado.java) | Falha de publicação não autoriza ack; replay em taxa limitada |
@@ -95,10 +95,10 @@ decorators: decida o que conta como falha para o breaker e onde a latência é m
 
 ### Cancelamento e liberação
 
-- Deadline usa tempo monotônico (`System.nanoTime`), nunca relógio de parede.
+- Deadline usa tempo monotônico (`System.nanoTime`), nunca relógio de parede (`RES-DLN-01`).
 - Toda permissão/recurso é liberado em `finally` — ou, em código assíncrono, **na conclusão real** do
   trabalho, não quando o chamador desiste de esperar.
-- Interrupção é respeitada: restaure o flag (`Thread.currentThread().interrupt()`) e não a converta em retry.
+- Interrupção é respeitada (`RES-INT-01`): restaure o flag (`Thread.currentThread().interrupt()`) e não a converta em retry.
 - Cancelar a resposta não prova cancelamento remoto: efeito com resultado desconhecido exige idempotência e
   reconciliação.
 
