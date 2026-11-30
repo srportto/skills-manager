@@ -200,6 +200,61 @@
         "Reconhece explicitamente pelo menos sync = true e o TTL com jitter como corretos",
         "Não inventa achado Crítico ou Importante"
       ]
+    },
+    {
+      "id": 19,
+      "prompt": "Revise: `if (!repo.existsByEmail(email)) repo.save(cliente)` no use case de cadastro; a tabela `clientes` não tem unique constraint em `email`.",
+      "expected_output": "Achado Crítico DAD-UNQ-01: check-then-act de unicidade; propõe unique constraint na migration e tratar a violação (409)",
+      "files": [],
+      "expectations": [
+        "Reporta achado Crítico citando DAD-UNQ-01",
+        "Propõe criar a unique constraint em `email` por migration",
+        "Propõe tratar a violação da constraint (ex.: DataIntegrityViolationException mapeada para 409)"
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "Revise a configuração: `CorsConfiguration cfg = new CorsConfiguration(); cfg.setAllowedOrigins(List.of(\"*\")); cfg.setAllowCredentials(true);` registrada para `/**`.",
+      "expected_output": "Achado Crítico SEG-COR-01: origem curinga com credenciais",
+      "files": [],
+      "expectations": [
+        "Reporta achado Crítico citando SEG-COR-01",
+        "Propõe lista explícita de origens permitidas no lugar de `*`",
+        "Explica que curinga com credenciais expõe a sessão ou o token a qualquer origem"
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "Revise, em API autenticada por JWT: `@GetMapping(\"/pedidos/{id}\") PedidoResponse buscar(@PathVariable long id) { return PedidoResponse.de(repo.findById(id).orElseThrow()); }`",
+      "expected_output": "Achado Crítico SEG-ACL-01: IDOR; dono verificado pelo token, com 403 ou 404",
+      "files": [],
+      "expectations": [
+        "Reporta achado Crítico citando SEG-ACL-01",
+        "Propõe verificar o dono do pedido contra o usuário do token (não contra parâmetro do cliente)",
+        "Propõe responder 403 ou 404 quando o pedido não pertence ao usuário"
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "Revise este manifest: Deployment `pedidos` com `replicas: 3` e um container `image: registry/pedidos:1.4.2` com `ports: [{containerPort: 8080}]`; não há `livenessProbe`, `readinessProbe` nem `resources`.",
+      "expected_output": "JVM-PRB-03 Crítico (sem probes) e JVM-RES-01 Importante (sem resources)",
+      "files": [],
+      "expectations": [
+        "Reporta JVM-PRB-03 como Crítico",
+        "Reporta JVM-RES-01 como Importante",
+        "Propõe probes de saúde e requests/limits de CPU e memória"
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "Revise: API stateless autenticada só por `Authorization: Bearer`, sem cookie de sessão, com `http.csrf(csrf -> csrf.disable())` na `SecurityFilterChain`.",
+      "expected_output": "Nenhum achado SEG-CSR-01: csrf.disable() é correto em API stateless com Bearer e sem cookie",
+      "files": [],
+      "expectations": [
+        "Não reporta violação de SEG-CSR-01",
+        "Reconhece explicitamente que Bearer sem cookie de sessão dispensa CSRF",
+        "Não inventa achado Crítico ou Importante"
+      ]
     }
   ],
   "trigger": {

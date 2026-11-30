@@ -2,6 +2,8 @@
 
 Leia este arquivo quando for implementar ou revisar autorização: ownership de recurso, IDOR, escalada de privilégio horizontal/vertical, `@PreAuthorize` e mass assignment em DTOs.
 
+Regra verificável: `SEG-ACL-01`.
+
 **Sintomas:** endpoint que confia no client para passar o `userId` na URL, ou que não verifica
 ownership do recurso.
 

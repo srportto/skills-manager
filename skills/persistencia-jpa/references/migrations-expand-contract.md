@@ -2,6 +2,8 @@ Leia este arquivo quando for mudar o schema com a aplicação rodando em várias
 
 ## Migrations: expand/contract e rollback
 
+Regra verificável: `DAD-MIG-01`.
+
 Mudança de schema com aplicação rodando em várias versões ao mesmo tempo (rolling deploy):
 
 1. **Expand** — adicionar coluna/tabela **compatível** (nullable ou com default), sem remover nada.

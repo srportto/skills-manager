@@ -5,7 +5,9 @@ Leia este arquivo ao revisar testes (nomes, bordas, independência), ao montar a
 ## Regras verificáveis
 
 Anatomia e esquema de ID: [anatomia da regra](../../adr-padroes-java/references/anatomia-regra.md). Regras de
-mensageria: [checklist-mensageria](checklist-mensageria.md); de cache: [checklist-cache](checklist-cache.md).
+mensageria: [checklist-mensageria](checklist-mensageria.md); de cache: [checklist-cache](checklist-cache.md);
+probes e runtime em container: [checklist-runtime-cloud](checklist-runtime-cloud.md); cardinalidade de métricas:
+[checklist-observabilidade](checklist-observabilidade.md).
 
 | ID | Regra | Nível | Severidade | Ajustável | Como detectar | Não é violação | Prova |
 |---|---|---|---|---|---|---|---|
@@ -19,8 +21,6 @@ mensageria: [checklist-mensageria](checklist-mensageria.md); de cache: [checklis
 | `RES-FBK-01` | Fallback inventar sucesso de negócio (pagamento "aprovado", estoque "reservado") | NÃO DEVE | Crítico | não | `fallback` que devolve status de sucesso, valor padrão de negócio ou `true` | Fallback honesto: resposta degradada marcada, 503, "pendente" | `FallbackDegradado`: falha da dependência não vira aprovação |
 | `CON-PRM-01` | Permissão/recurso de concorrência só é liberado no fim do trabalho assíncrono | DEVE | Crítico | não | `semaphore.release()` logo após disparar `CompletableFuture`/`submit`; `finally` fora do callback | Liberação no `whenComplete`/`finally` do próprio trabalho | `ControleConcorrenciaTest`: máximo ativo ≤ limite e permissão liberada após falha |
 | `RES-LIM-01` | Todo limite declara unidade, escopo e motivo; toda rejeição tem métrica | DEVERIA | Importante | sim | número mágico de capacidade; rejeição sem contador | Limite herdado de configuração documentada com unidade | `MetricasProtecao`: contador de rejeição incrementa |
-| `JVM-PRB-01` | Liveness depender de serviço externo — a queda da dependência reinicia todas as réplicas | NÃO DEVERIA | Importante | não | grupo `liveness` incluindo `db`, `redis`, broker ou HTTP externo | Dependência externa no grupo de readiness | `SaudeAplicacao`: dependência fora não derruba liveness |
-| `OBS-CRD-01` | `traceId`, id de negócio ou valor livre virar label de métrica (explosão de cardinalidade) | NÃO DEVERIA | Importante | não | `Tag.of("pedidoId", ...)`, `tag("traceId", ...)`, URI sem template como tag | Label de domínio fechado (status, operação, resultado) | Teste/inspeção do registry: conjunto de valores do label é finito |
 | `TST-SLP-01` | `Thread.sleep` como sincronização em teste (ou em produção só para o teste esperar) | NÃO DEVERIA | Importante | sim | `Thread.sleep(`/`TimeUnit.*.sleep(` em `src/test` aguardando outra thread ou efeito | Stub de dependência lenta que simula latência; teste de carga que dosa a taxa | `ControleConcorrenciaTest` (latch e barreira) |
 | `TST-INT-01` | Comportamento de banco ou broker real (SQL do dialeto, lock, ack/offset, DLQ) é provado com o componente real (Testcontainers) | DEVERIA | Importante | não | `jdbc:h2` ou broker em memória (`@EmbeddedKafka`) como única prova de query nativa, lock, ack/offset ou DLQ | H2 em teste determinístico de lógica que não depende do dialeto | `ProcessadorIdempotenteExternoIT`, `ConsumidorSqsLimitadoExternoIT` |
 | `TST-EVD-03` | Perfil de integração sem Docker termina em falha; ausência de infraestrutura nunca vira verde | DEVE | Crítico | não | `@Testcontainers(disabledWithoutDocker = true)`; `assumeTrue(DockerClientFactory...)`; `@EnabledIf` que pula `*ExternoIT` | Teste de carga em perfil próprio fora do CI padrão, declarado como pendência no relatório | `mvn -f examples/java/pom.xml -Pintegracao verify` sem Docker falha |
@@ -110,7 +110,7 @@ veredicto como `TST-EVD-01`: teste pulado não é aprovação.
 ### 8.1. Resiliência, efeitos e limites
 
 As regras deste grupo estão na tabela "Regras verificáveis" acima: `RES-FIL-01`, `RES-ESP-01`, `RES-RTY-01`,
-`RES-IDP-01`, `RES-FBK-01`, `CON-PRM-01`, `RES-LIM-01`, `JVM-PRB-01`, `OBS-CRD-01` e, da fase 1, `RES-DLN-01`,
+`RES-IDP-01`, `RES-FBK-01`, `CON-PRM-01`, `RES-LIM-01` e, da fase 1, `RES-DLN-01`,
 `RES-INT-01`, `RES-TMO-01`, `RES-CBK-01`, `RES-BLK-01`, `RES-EVL-01`, `RES-QTA-01`, `CON-VTH-01`, `CON-TLS-01`,
 `CON-SHD-01`. Ack, DLQ, offset e outbox: [checklist-mensageria](checklist-mensageria.md); cache:
 [checklist-cache](checklist-cache.md).

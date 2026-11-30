@@ -7,7 +7,7 @@ Leia este arquivo quando tratar desserialização, migração de schema em produ
 - **Dependências:** escanear CVEs conhecidos — ver seção "Dependências vulneráveis (CVEs)" abaixo.
 - **Updates de schema:** Flyway/Liquibase com checksum verificado, nunca `ddl-auto: update` em
   produção.
-- **Deserialização:** nunca `ObjectInputStream`/`readObject` com dados do client; prefira JSON com
+- **Deserialização** (`SEG-DSR-01`): nunca `ObjectInputStream`/`readObject` com dados do client; prefira JSON com
   Jackson (`@JsonIgnoreProperties(ignoreUnknown = true)`).
 
 ```java
@@ -39,7 +39,7 @@ spring:
 
 ## Dependências vulneráveis (CVEs)
 
-Inclua na rotina do projeto (CI ou pre-commit):
+Inclua na rotina do projeto (CI ou pre-commit) (`SEG-DEP-01`):
 
 ```bash
 # OWASP Dependency-Check (Maven)

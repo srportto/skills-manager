@@ -76,7 +76,7 @@ O que não puder rodar (sem Docker, sem cluster) fica **pendente** na entrega, n
 - A variante `-jre` (Debian/Ubuntu) não traz `wget`/`curl`: o HEALTHCHECK quebra só em runtime. Use `-jre-alpine`.
 - Em Kubernetes o HEALTHCHECK do Docker é ignorado; valem as probes.
 - Liveness nunca depende de banco/broker/API externa; `/disponibilidade` do esqueleto é smoke test, não probe.
-- `terminationGracePeriodSeconds` precisa ser maior que `preStop` + `timeout-per-shutdown-phase`.
+- `terminationGracePeriodSeconds` precisa ser maior que `preStop` + `timeout-per-shutdown-phase` (`JVM-SHD-01`).
 
 ## Guia de references
 
@@ -100,16 +100,16 @@ Assets prontos: `assets/ci.yml`, `assets/Dockerfile`, `assets/.dockerignore`, `a
 - Documente procedimentos de rollback.
 - Configure `terminationGracePeriodSeconds` + `server.shutdown: graceful` juntos.
 - Configure **liveness e readiness probes** separados.
-- Limite de memória do container sempre maior que o heap configurado via `MaxRAMPercentage`.
+- Limite de memória do container sempre maior que o heap configurado via `MaxRAMPercentage` (`JVM-MEM-01`).
 
 ### MUST NOT DO
 - Faça deploy em produção sem aprovação explícita.
 - Armazene segredos em código ou variáveis de CI/CD.
 - Pule testes em pipeline de CI (`-DskipTests`).
-- Ignore limites de recursos em containers.
-- Use tag `latest` em produção.
+- Ignore limites de recursos em containers (`JVM-RES-01`).
+- Use tag `latest` em produção (`JVM-TAG-01`).
 - Faça deploy na sexta sem monitoramento no fim de semana.
-- **Deployment sem probe de saúde** — achado crítico.
+- **Deployment sem probe de saúde** (`JVM-PRB-03`) — achado crítico.
 
 ## Quem aplica o quê
 

@@ -52,8 +52,17 @@ Dentro de uma ADR aplicável, a regra entra só se a tecnologia dela existe no a
 | `TST-INT-*` | banco ou broker |
 | `TST-MCK-*` | `spring-boot-starter-test` |
 | `CCH-*` | cache |
-| `JVM-PRB-*` | health checks expostos (Actuator) ou probes declaradas |
-| `OBS-CRD-*` | métricas (Micrometer/Actuator) |
+| `DAD-*` | persistência relacional |
+| `DAD-IDX-*`, `DAD-MIG-*` | persistência relacional **e** migrations versionadas |
+| `SEG-COR-*`, `SEG-CSR-*`, `SEG-HDR-*`, `SEG-ACL-*` | camada web |
+| `SEG-JWT-*` | JWT |
+| `SEG-SEN-*` | armazenamento de senha |
+| `OBS-MET-*`, `OBS-ALR-*`, `OBS-CRD-*` | métricas (Micrometer/Actuator) |
+| `OBS-TRC-*` | chamada ou mensagem entre serviços |
+| `JVM-*` | container |
+| `JVM-SHD-*`, `JVM-PRB-*`, `JVM-RES-*`, `JVM-TAG-*` | manifests Kubernetes (`JVM-PRB-*` também vale com health checks do Actuator) |
+| `AWS-*` | AWS |
+| `AWS-S3-*` | S3 |
 | demais (ex.: `ERR-CAT-*`, `ERR-EXC-*`, `QCJ-*`, `TST-EVD-*`) | sempre que a ADR for aplicável |
 
 ## Regras disponíveis

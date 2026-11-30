@@ -39,8 +39,8 @@ target/
 
 ## Regras não negociáveis
 
-- **Multi-stage sempre** — nunca incluir Maven/JDK na imagem de runtime.
-- **Usuário não-root** na imagem final.
+- **Multi-stage sempre** (`JVM-IMG-01`) — nunca incluir Maven/JDK na imagem de runtime.
+- **Usuário não-root** (`JVM-IMG-02`) na imagem final.
 - **HEALTHCHECK** apontando para a liveness do Actuator (`/actuator/health/liveness`) — nunca para algo que
   dependa de banco ou serviço externo; confirme que `wget`/`curl` existe na imagem final. (Em Kubernetes o
   HEALTHCHECK do Docker é ignorado; valem as probes.)

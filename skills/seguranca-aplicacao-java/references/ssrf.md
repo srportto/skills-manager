@@ -23,6 +23,8 @@ HttpURLConnection conn = (HttpURLConnection) uri.toURL().openConnection();
 
 ## Versão correta: allowlist + parsing de URI + todos os IPs resolvidos
 
+Regra verificável: `SEG-SSR-01`.
+
 Bloquear só ranges privados é uma denylist e tem furos (link-local `169.254.x.x`, IPv6, DNS que
 resolve para vários IPs, redirect para interno). Prefira **allowlist** de destinos conhecidos e,
 quando o destino for livre, valide **todos** os IPs resolvidos e desligue redirects.

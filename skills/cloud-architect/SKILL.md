@@ -122,9 +122,9 @@ aws elbv2 describe-target-health \
   justificar zonas/regiões por ele — não aplicar "99,9%+" ou multi-região como regra universal.
 - Somar limites e quotas de serviço (conexões de banco, quotas de API, IPs, throughput de fila) entre todas as
   réplicas e ambientes que compartilham a conta; autoscaling tem teto coerente com o downstream.
-- Security by design (zero-trust, least-privilege).
+- Security by design (zero-trust, least-privilege) (`AWS-IAM-01`).
 - Infrastructure as code (Terraform, CloudFormation).
-- Cost allocation tags e monitoramento de gasto habilitados.
+- Cost allocation tags (`AWS-TAG-01`) e monitoramento de gasto habilitados.
 - DR com RTO/RPO definidos e testados periodicamente.
 - Multi-região quando RTO/RPO e o SLO exigirem, com custo e consistência de dados explícitos.
 - Preferir serviços gerenciados (reduz complexidade operacional).
@@ -132,8 +132,8 @@ aws elbv2 describe-target-health \
 
 ### MUST NOT DO
 
-- Guardar credenciais em código ou repositórios públicos.
-- Pular encryption (at rest e in transit).
+- Guardar credenciais em código (`SEG-SEC-01`) ou repositórios públicos.
+- Pular encryption (at rest e in transit) (`AWS-ENC-01`).
 - Criar single point of failure.
 - Ignorar oportunidades de cost optimization.
 - Deploy sem monitoramento.

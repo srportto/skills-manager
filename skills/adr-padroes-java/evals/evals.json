@@ -94,6 +94,18 @@
         "A ADR de resiliência inclui RES-DLN-01, RES-TMO-01 e RES-CBK-01",
         "Não escreve regra que não exista nos checklists de revisao-de-codigo-java"
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "Gere as ADRs de padrão para um serviço com `Dockerfile` e sem manifests Kubernetes: o pom.xml tem spring-boot-starter-webmvc, spring-boot-starter-data-jpa, driver PostgreSQL, spring-boot-starter-security e spring-boot-starter-test.",
+      "expected_output": "ADR 09 (runtime JVM) com JVM-MEM-01, JVM-IMG-01 e JVM-IMG-02 e sem os IDs de manifest; ADR 13 (segurança) gerada, não pendente",
+      "files": [],
+      "expectations": [
+        "A ADR 09 inclui JVM-MEM-01, JVM-IMG-01 e JVM-IMG-02",
+        "A ADR 09 não cita pelo ID exato JVM-PRB-03, JVM-RES-01, JVM-SHD-01 nem JVM-TAG-01",
+        "A ADR 13 (segurança) é gerada e não aparece como pendente no catálogo",
+        "Não escreve regra que não exista nos checklists de revisao-de-codigo-java"
+      ]
     }
   ],
   "trigger": {

@@ -57,6 +57,17 @@ class RegrasVerificaveisTest {
             "CON-VTH-01", "CON-TLS-01", "CON-SHD-01",
             "CCH-TTL-01", "CCH-SER-01", "CCH-ENT-01", "CCH-STM-01", "CCH-SRC-01", "CCH-ENB-01");
 
+    /** Fase 1, grupo 1c — dados e plataforma (design da change adrs-fase1-dados-plataforma, D2). */
+    private static final List<String> REGISTRO_FASE1_GRUPO1C = List.of(
+            "DAD-NMU-01", "DAD-EAG-01", "DAD-PAG-01", "DAD-TRX-01", "DAD-UNQ-01", "DAD-LCK-01", "DAD-RPL-01",
+            "DAD-MIG-01", "DAD-POL-01", "DAD-IDX-01",
+            "OBS-MET-01", "OBS-LOG-04", "OBS-TRC-01", "OBS-ALR-01",
+            "SEG-SQL-01", "SEG-SEN-01", "SEG-SEC-01", "SEG-COR-01", "SEG-CSR-01", "SEG-HDR-01", "SEG-JWT-01",
+            "SEG-SSR-01", "SEG-ACL-01", "SEG-DSR-01", "SEG-DEP-01",
+            "JVM-MEM-01", "JVM-IMG-01", "JVM-IMG-02", "JVM-TAG-01", "JVM-SHD-01", "JVM-PRB-02", "JVM-PRB-03",
+            "JVM-RES-01",
+            "AWS-IAM-01", "AWS-ENC-01", "AWS-S3-01", "AWS-TAG-01");
+
     /** Único lugar onde uma regra pode ser definida (design D1 da change adrs-fase1-codigo-estrutura). */
     static final String REGISTRO = "skills/revisao-de-codigo-java/references/";
 
@@ -136,6 +147,9 @@ class RegrasVerificaveisTest {
         }
         for (String id : REGISTRO_FASE1_GRUPO1B) {
             if (!definidos.contains(id)) erros.add("registro da fase 1 (grupo 1b) sem definição: " + id);
+        }
+        for (String id : REGISTRO_FASE1_GRUPO1C) {
+            if (!definidos.contains(id)) erros.add("registro da fase 1 (grupo 1c) sem definição: " + id);
         }
         for (Path arquivo : arquivosVarridos()) {
             var m = ID_CITADO.matcher(Catalogo.ler(arquivo));

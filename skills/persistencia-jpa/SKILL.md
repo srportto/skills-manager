@@ -78,13 +78,13 @@ de revisão apontando o anti-padrão, a severidade e a correção da reference c
 
 ## Gotchas
 
-- `@Transactional` em chamada interna (`this.metodo()`) é ignorado em silêncio — extraia para outro bean.
-- `try/catch` em volta de `save(...)` não pega `OptimisticLockingFailureException`: o flush acontece no
+- `@Transactional` em chamada interna (`this.metodo()`) (`DAD-TRX-01`) é ignorado em silêncio — extraia para outro bean.
+- `try/catch` em volta de `save(...)` (`DAD-LCK-01`) não pega `OptimisticLockingFailureException`: o flush acontece no
   commit; use `saveAndFlush` ou trate no handler central (409).
-- `existsBy...` seguido de `save(...)` é check-then-act: quem arbitra é a unique constraint criada na migration.
-- `@Data` em entidade, `FetchType.EAGER` em coleção e `findAll()` sem `Pageable` são os três vilões clássicos.
-- `JOIN FETCH` de coleção com `Pageable` pagina em memória.
-- Leitura de réplica não serve para decisão de negócio nem para read-your-writes.
+- `existsBy...` seguido de `save(...)` (`DAD-UNQ-01`) é check-then-act: quem arbitra é a unique constraint criada na migration.
+- `@Data` em entidade, `FetchType.EAGER` em coleção (`DAD-EAG-01`) e `findAll()` sem `Pageable` são os três vilões clássicos.
+- `JOIN FETCH` de coleção com `Pageable` (`DAD-PAG-01`) pagina em memória.
+- Leitura de réplica (`DAD-RPL-01`) não serve para decisão de negócio nem para read-your-writes.
 - Pool de conexões e timeouts de aquisição: fonte única em
   [orcamento-conexoes](../banco-de-dados-performance/references/orcamento-conexoes.md).
 

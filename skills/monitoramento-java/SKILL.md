@@ -81,19 +81,19 @@ fechado; MDC com `traceId`; regras de alerta com `for` e runbook; probes separad
 - **Não confunda "campo no JSON" com "placeholder no log".** O que vira campo JSON de verdade é o que
   está no MDC (ver [logs-mdc-correlacao](references/logs-mdc-correlacao.md)) — placeholders `{}` viram
   texto do campo `message`, não campos separados.
-- Gauge no lugar de Counter quebra `rate()`; `traceId`/id de pedido como label derruba o Prometheus.
+- Gauge no lugar de Counter (`OBS-MET-01`) quebra `rate()`; `traceId`/id de pedido como label derruba o Prometheus.
 - Liveness com dependência externa transforma queda do banco em reinício de todos os pods.
 
 ### MUST DO
-- Use logs estruturados (JSON) — texto livre é parseável, mas estruturado é **filtrável**.
+- Use logs estruturados (JSON) (`OBS-LOG-04`) — texto livre é parseável, mas estruturado é **filtrável**.
 - Inclua `traceId` em logs e traces; em métricas, só via exemplars (nunca como label).
-- Defina SLI/SLO por operação e alerte por consumo do orçamento de erro (burn rate), com runbook.
+- Defina SLI/SLO por operação e alerte por consumo do orçamento de erro (burn rate), com runbook (`OBS-ALR-01`).
 - Meça saturação (fila/idade, tarefas ativas, espera de pool, lag) e rejeições.
 - Configure alertas em caminhos críticos (latência, taxa de erro, saturação).
 - Monitore **métricas de negócio**, não só técnicas (`pedidos_criados_total` > `jvm_memory_used`).
 - Use o tipo de métrica correto (counter/gauge/histogram/timer).
 - Implemente endpoints de health check (liveness **e** readiness separados).
-- Propague `traceparent` entre microsserviços (W3C Trace Context).
+- Propague `traceparent` entre microsserviços (W3C Trace Context) (`OBS-TRC-01`).
 
 ### MUST NOT DO
 - Logar dados sensíveis (senhas, tokens, PII) — ver [logs-estruturados](references/logs-estruturados.md), "Regras de ouro".
@@ -104,7 +104,7 @@ fechado; MDC com `traceId`; regras de alerta com `for` e runbook; probes separad
   sampling para manter erros e lentidão).
 - Usar id, path dinâmico, `traceId` ou mensagem de erro como label de métrica.
 - Acoplar liveness a dependências externas, readiness a métricas de carga ou a dependência compartilhada
-  por todas as réplicas (esvazia o Service; degrade na aplicação).
+  por todas as réplicas (esvazia o Service; degrade na aplicação) (`JVM-PRB-02`).
 - Misturar dashboards RED e USE sem critério — defina por serviço qual faz sentido.
 
 ## Guia de references

@@ -6,6 +6,8 @@ O pool é dimensionado pelo **banco**, não pela aplicação: o banco tem um nú
 servir bem (a heurística do HikariCP parte de `núcleos do servidor de banco × 2 + discos`), e esse número é
 **dividido** entre todas as réplicas, jobs e ferramentas.
 
+Regra verificável: `DAD-POL-01`.
+
 ```
 Σ (réplicas máximas × pool por réplica) + jobs + admin + replicação ≤ orçamento seguro do banco
 ex.: autoscaling até 10 réplicas × 15 = 150; jobs 10; admin 5 → 165 ≤ 180 aceitos  ✔
