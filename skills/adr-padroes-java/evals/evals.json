@@ -70,6 +70,18 @@
         "Usa nível NÃO DEVE ou DEVE coerente com severidade Crítico e Ajustável não",
         "Pede rodar mvn -f validation/java/pom.xml verify"
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "Gere as ADRs de padrão para um consumidor Kafka: o pom.xml tem spring-kafka, spring-boot-starter-data-jpa, driver PostgreSQL e spring-boot-starter-test; não há spring-boot-starter-web nem webmvc.",
+      "expected_output": "ADR 04 (erro nas bordas) inclui ERR-CAT-01, ERR-EXC-01 e ERR-MSG-01 e omite ERR-VAL-01, ERR-HTTP-*, EST-DTO-* e RES-PAG-01; TST-MCK-01 e TST-INT-01 entram na ADR 14",
+      "files": [],
+      "expectations": [
+        "A ADR de erro nas bordas lista ERR-CAT-01 e ERR-MSG-01",
+        "Não inclui ERR-VAL-01, ERR-HTTP-01, ERR-HTTP-02, ERR-HTTP-03, EST-DTO-01, EST-DTO-02 nem RES-PAG-01 em nenhuma ADR",
+        "A ADR de testes inclui TST-MCK-01 e TST-INT-01",
+        "Não escreve regra que não exista nos checklists de revisao-de-codigo-java"
+      ]
     }
   ],
   "trigger": {

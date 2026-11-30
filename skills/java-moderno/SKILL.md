@@ -72,12 +72,12 @@ compilação em memória dos erros de exaustividade e dominância) e
 
 ## Gotchas
 
-- `default` num switch sobre tipo `sealed` ou enum **esconde** tipo novo; use só em domínio realmente aberto.
-- `var` vale só para variável local; não existe em campo, parâmetro ou retorno — e não deve esconder o tipo.
-- Record é imutável só de forma rasa: componente mutável exige cópia defensiva.
+- `default` num switch sobre tipo `sealed` ou enum **esconde** tipo novo; use só em domínio realmente aberto (`QCJ-SWT-01`).
+- `var` vale só para variável local; não existe em campo, parâmetro ou retorno — e não deve esconder o tipo (`QCJ-VAR-01`).
+- Record é imutável só de forma rasa: componente mutável exige cópia defensiva (`QCJ-IMU-02`).
 - Virtual threads não aumentam capacidade de recurso: 10 conexões no banco continuam 10; limite a admissão.
-- Em Spring Boot, mantenha `public static void main(String[] args)`: `void main()` do JDK 25 quebra o `repackage`.
-- Padrões primitivos em `switch` (JEP 507) são preview no Java 25 — não usar.
+- Em Spring Boot, mantenha `public static void main(String[] args)`: `void main()` do JDK 25 quebra o `repackage` (`QCJ-ENT-01`).
+- Padrões primitivos em `switch` (JEP 507) são preview no Java 25 — não usar (`QCJ-PRV-01`).
 
 ## Guia de references
 

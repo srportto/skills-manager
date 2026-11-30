@@ -72,19 +72,19 @@ não é violação, prova) está na tabela "Regras verificáveis" da reference l
 
 | # | Grupo | O que verificar (uma linha) | Severidade usual | Regras | Detalhe |
 |---|---|---|---|---|---|
-| 1 | Correção | `Optional.get()` sem checagem, exceção sem causa/contexto, recurso sem try-with-resources | Crítico | `QCJ-OPT-01`, `ERR-CAU-01`, `QCJ-REC-01` | [checklist-correcao](references/checklist-correcao.md) |
-| 2 | Contrato HTTP | 400 sintaxe / 422 validação de campo e negócio / 500 técnico; erro só no handler central; DTO de borda imutável | Crítico | `ERR-HTTP-01`, `ERR-HTTP-02`, `EST-DTO-01` | [checklist-contrato-http](references/checklist-contrato-http.md) |
+| 1 | Correção | `Optional.get()` sem checagem, exceção sem causa/contexto, recurso sem try-with-resources; `switch` com `default` sobre tipo fechado, record sem cópia defensiva, preview, entrypoint; exceção genérica, `catch` amplo | Crítico | `QCJ-OPT-01`, `ERR-CAU-01`, `QCJ-REC-01`, `QCJ-SWT-01`, `QCJ-IMU-02`, `QCJ-PRV-01`, `QCJ-ENT-01`, `ERR-EXC-01`, `ERR-CAT-01` | [checklist-correcao](references/checklist-correcao.md) |
+| 2 | Contrato HTTP | 400 sintaxe / 422 validação de campo e negócio / 500 técnico; erro só no handler central; DTO de borda imutável; `@Valid` no record; 429/503 com `Retry-After`; entidade fora do contrato; paginação com teto | Crítico | `ERR-HTTP-01`, `ERR-HTTP-02`, `ERR-HTTP-03`, `EST-DTO-01`, `EST-DTO-02`, `ERR-VAL-01`, `RES-PAG-01` | [checklist-contrato-http](references/checklist-contrato-http.md) |
 | 3 | Imutabilidade | records para dados, `final`, sem setters desnecessários | Menor (Importante se quebra invariante) | `QCJ-IMU-01` | [checklist-estilo](references/checklist-estilo.md) |
 | 4 | Streams | pipeline curto, sem efeito colateral; loop quando for mais claro | Menor | `QCJ-STR-01` | [checklist-estilo](references/checklist-estilo.md) |
-| 5 | Nomenclatura | nomes grepáveis, sem `Handler`/`Util`/`Manager` genéricos, unidade no parâmetro | Menor | `QCJ-NOM-01` | [checklist-estilo](references/checklist-estilo.md) |
+| 5 | Nomenclatura | nomes grepáveis, sem `Handler`/`Util`/`Manager` genéricos, unidade no parâmetro | Menor | `QCJ-NOM-01`, `QCJ-VAR-01` | [checklist-estilo](references/checklist-estilo.md) |
 | 6 | Complexidade | método longo, arquivo grande, aninhamento > 3 níveis | Menor (Importante se esconde bug) | `QCJ-CPX-01` | [checklist-estilo](references/checklist-estilo.md) |
-| 6.1 | Heurísticas de design | magic numbers, Tell Don't Ask, Primitive Obsession, Demeter | Menor | `QCJ-HEU-01` | [checklist-estilo](references/checklist-estilo.md), [exemplos](references/exemplos-revisao-java.md) |
+| 6.1 | Heurísticas de design | magic numbers, Tell Don't Ask, Primitive Obsession, Demeter; interface na assinatura; padrão GoF só com problema concreto | Menor | `QCJ-HEU-01`, `QCJ-TIP-01`, `QCJ-PAD-01` | [checklist-estilo](references/checklist-estilo.md), [exemplos](references/exemplos-revisao-java.md) |
 | 6.7 | Contrato de subtipo (LSP/ISP) | override que lança `UnsupportedOperationException` ou fica vazio, `instanceof` no cliente, interface gorda | Importante (Crítico se o caminho real alcança) | `QCJ-LSP-01` | [checklist-estilo](references/checklist-estilo.md) |
 | 7 | DRY com bom senso | extrair na 3ª ocorrência; sem abstração especulativa | Menor | `QCJ-DRY-01` | [checklist-estilo](references/checklist-estilo.md) |
-| 8 | Testes | feliz + borda + erro, nomes descritivos, sem dependência de ordem; evidência executada | Importante / Crítico sem prova | `TST-CAS-01`, `TST-EVD-01`, `TST-EVD-02` | [checklist-testes-resiliencia](references/checklist-testes-resiliencia.md) |
+| 8 | Testes | feliz + borda + erro, nomes descritivos, sem dependência de ordem; evidência executada; sem `Thread.sleep`; componente real; sem verde por falta de Docker; `@MockitoBean`; ArchUnit | Importante / Crítico sem prova | `TST-CAS-01`, `TST-EVD-01`, `TST-EVD-02`, `TST-EVD-03`, `TST-SLP-01`, `TST-INT-01`, `TST-MCK-01`, `TST-ARQ-01` | [checklist-testes-resiliencia](references/checklist-testes-resiliencia.md) |
 | 8.1 | Resiliência e mensageria | fila/espera/retry sem limite, ack antes do efeito, sem idempotência, fallback mentiroso, fila sem DLQ | Crítico | `RES-*`, `MSG-*`, `CON-PRM-01`, `CCH-FAL-01`, `JVM-PRB-01`, `OBS-CRD-01`, `ERR-MSG-01` | [checklist-testes-resiliencia](references/checklist-testes-resiliencia.md) |
 | 9 | Logs | sem dado sensível (Crítico), com contexto, nível coerente | Crítico / Importante | `OBS-LOG-01`, `OBS-LOG-02`, `OBS-LOG-03` | [checklist-logs-arquitetura](references/checklist-logs-arquitetura.md) |
-| 10 | Arquitetura | camada correta, dependência para dentro, recurso externo via `port/out` | Importante / Crítico | `EST-CAM-01`, `EST-DEP-01`, `EST-PRT-01` | [checklist-logs-arquitetura](references/checklist-logs-arquitetura.md) |
+| 10 | Arquitetura | camada correta, dependência para dentro, recurso externo via `port/out`, `@Transactional` no use case, papel das portas | Importante / Crítico | `EST-CAM-01`, `EST-DEP-01`, `EST-PRT-01`, `EST-TRX-01`, `EST-PRT-02` | [checklist-logs-arquitetura](references/checklist-logs-arquitetura.md) |
 
 ### Regras identificadas e ADRs do projeto
 

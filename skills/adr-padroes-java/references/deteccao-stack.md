@@ -42,17 +42,21 @@ Dentro de uma ADR aplicável, a regra entra só se a tecnologia dela existe no a
 | `MSG-KAF-*` | Kafka |
 | `MSG-SNS-*` | SNS |
 | `MSG-ACK-*`, `MSG-VOO-*`, `ERR-MSG-*` | qualquer broker consumido pela aplicação |
-| `ERR-HTTP-*`, `EST-DTO-*` | camada web |
+| `ERR-HTTP-*`, `ERR-VAL-*`, `EST-DTO-01`, `RES-PAG-*` | camada web |
+| `EST-DTO-02` | camada web **e** persistência JPA |
+| `EST-TRX-*` | persistência transacional (JPA/JDBC com `@Transactional`) |
+| `TST-INT-*` | banco ou broker |
+| `TST-MCK-*` | `spring-boot-starter-test` |
 | `CCH-*` | cache |
 | `JVM-PRB-*` | health checks expostos (Actuator) ou probes declaradas |
 | `OBS-CRD-*` | métricas (Micrometer/Actuator) |
-| demais | sempre que a ADR for aplicável |
+| demais (ex.: `ERR-CAT-*`, `ERR-EXC-*`, `QCJ-*`, `TST-EVD-*`) | sempre que a ADR for aplicável |
 
 ## Regras disponíveis
 
 Colete as regras das tabelas "Regras verificáveis" das skills do catálogo (fonte: `skills/<skill>/references/`;
-instalado: `.claude/skills/<skill>/references/`). Hoje o registro está em `revisao-de-codigo-java`
-(`checklist-*.md`). Prefixo sem nenhuma regra definida = ADR **pendente no catálogo**: não gere a ADR e
+instalado: `.claude/skills/<skill>/references/`). O registro é `revisao-de-codigo-java`
+(`checklist-*.md`); as skills donas só citam os IDs. Prefixo sem nenhuma regra definida = ADR **pendente no catálogo**: não gere a ADR e
 registre no índice; nunca escreva regra que não exista no registro.
 
 ## Conformidade atual

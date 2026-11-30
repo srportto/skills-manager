@@ -14,6 +14,8 @@ Anatomia e esquema de ID: [anatomia da regra](../../adr-padroes-java/references/
 | `EST-CAM-01` | Cada classe vive na camada correta: regra em `domain`, orquestração em `application/usecase`, adaptador em `infrastructure` | DEVERIA | Importante | sim | regra de negócio em controller/listener/adapter; `@Transactional` com regra no adapter | App em camadas clássicas que registrou o estilo em ADR | Teste de arquitetura (ArchUnit) ou revisão de pacotes |
 | `EST-DEP-01` | Dependência aponta para dentro: `domain` não importa `org.springframework.*` nem `jakarta.persistence.*`; `application` não importa `jakarta.servlet.*` nem Spring Data | DEVE | Crítico | não | `import org.springframework` ou `jakarta.persistence` em `..domain..`; `jakarta.servlet` em `..application..` | Anotação de nulidade (`org.jspecify`) no domínio | Teste de arquitetura com ArchUnit (`testes-sistemas-java`, contratos e arquitetura) |
 | `EST-PRT-01` | Recurso externo (banco, HTTP, broker, cache) é acessado por `port/out` do `domain`, implementada por adapter | DEVERIA | Importante | sim | use case injetando `JpaRepository`, `RestClient`, `KafkaTemplate` ou `SqsTemplate` diretamente | App em camadas clássicas registrada em ADR | Teste do use case com dublê da porta |
+| `EST-TRX-01` | `@Transactional` fica no use case (`application`), não em controller, listener nem `domain` | DEVERIA | Importante | sim | `@Transactional` em classe `@RestController`, listener (`@KafkaListener`, `@SqsListener`) ou pacote `domain` | Métodos do repositório Spring Data (transação do framework); projeto em camadas clássicas com ajuste na ADR (transação no `service`) | Teste de integração do use case com rollback quando o efeito falha |
+| `EST-PRT-02` | `port/in` declara o que a aplicação oferece (implementada pelo use case); `port/out` o que ela precisa (implementada por adapter) | RECOMENDADO | Menor | sim | interface de `port/in` implementada em `infrastructure`; interface de `port/out` implementada em `application/usecase` | App em camadas clássicas sem portas | Regra ArchUnit sobre os pacotes `port/in` e `port/out` |
 
 ### 9. Logs (`OBS-LOG-01`, `OBS-LOG-02`, `OBS-LOG-03`)
 
@@ -35,6 +37,9 @@ Nesta revisão, verifique pelo menos:
   `jakarta.persistence.*`; `application` não importa `jakarta.servlet.*` nem Spring Data);
 - todo acesso a recurso externo passa por uma `port/out` do `domain`, implementada por um adapter.
 
+
+Fontes de `EST-TRX-01` e `EST-PRT-02`: gotchas de
+[anti-padroes-e-gotchas](../../arquitetura-limpa-java/references/anti-padroes-e-gotchas.md).
 
 ## Exemplo antes/depois — log com dado sensível e sem contexto
 

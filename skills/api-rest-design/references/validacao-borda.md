@@ -4,7 +4,7 @@ Leia este arquivo quando for validar entrada com Bean Validation e separar 400 (
 
 Toda entrada do cliente passa por `@Valid` no DTO de request; o handler global traduz
 `MethodArgumentNotValidException` em `ProblemDetail` 422 com a lista `campos` (JSON ilegível continua 400). Anotações vão **no record de request**,
-nunca na entidade JPA:
+nunca na entidade JPA (regra `ERR-VAL-01`):
 
 ```java
 public record CriarProdutoRequest(

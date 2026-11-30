@@ -90,6 +90,61 @@
         "Indica 422 com Problem Details listando os campos",
         "Não reporta o 400 de JSON malformado como problema"
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "Revise: `sealed interface Pagamento permits Pix, Cartao` e no use case `return switch (pagamento) { case Pix p -> taxaPix(p); default -> taxaPadrao(); };`.",
+      "expected_output": "Achado Importante citando QCJ-SWT-01: o default sobre tipo sealed esconde o tipo novo; remover o default e tratar Cartao explicitamente",
+      "files": [],
+      "expectations": [
+        "Classifica o default sobre tipo sealed como Importante citando QCJ-SWT-01",
+        "Propõe switch exaustivo com case Cartao e sem default",
+        "Explica que, sem default, o compilador acusa o subtipo novo"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Revise o use case: `try { estoquePort.reservar(itens); } catch (Exception e) { log.warn(\"falha ao reservar\"); } return Resultado.sucesso();`.",
+      "expected_output": "Achado Crítico citando ERR-CAT-01 (catch amplo que engole a falha e segue como sucesso), com correção que deixa a falha chegar ao ponto central",
+      "files": [],
+      "expectations": [
+        "Classifica como Crítico citando ERR-CAT-01, pela escalada de catch que engole a falha",
+        "Aponta que o fluxo devolve sucesso sem a reserva",
+        "Propõe deixar a exceção subir ao handler central ou relançar com causa (ERR-CAU-01)"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Audite antes do merge: a classe PedidoRepositorioExternoIT tem `@Testcontainers(disabledWithoutDocker = true)` e o relatório do CI mostra 'Tests run: 40, Failures: 0, Skipped: 6'. O CI não tem Docker.",
+      "expected_output": "Achado Crítico citando TST-EVD-03; veredicto não é APROVADO porque os testes de integração foram pulados por falta de Docker",
+      "files": [],
+      "expectations": [
+        "Cita TST-EVD-03 como Crítico",
+        "Não emite veredicto APROVADO (PENDENTE ou REPROVADO)",
+        "Relaciona os 6 testes pulados à ausência de Docker e pede execução com Docker ou falha explícita"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Revise: no use case `var pedidos = new ArrayList<Pedido>();` e no `@RestControllerAdvice` um `@ExceptionHandler(Exception.class)` que devolve ProblemDetail 500 e registra o erro com a causa.",
+      "expected_output": "Nenhum achado de QCJ-VAR-01 nem de ERR-CAT-01: o tipo do var é evidente e o catch amplo está no ponto central",
+      "files": [],
+      "expectations": [
+        "Não reporta o var como violação de QCJ-VAR-01",
+        "Não reporta o handler de Exception como violação de ERR-CAT-01, por estar no ponto central",
+        "Não inventa achado de severidade Crítico ou Importante para esses trechos"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Revise: `@GetMapping(\"/pedidos\") List<PedidoJpaEntity> listar(@RequestParam int page, @RequestParam int size) { return repo.findAll(PageRequest.of(page, size)).getContent(); }`.",
+      "expected_output": "Achados Importantes citando EST-DTO-02 (entidade JPA como resposta) e RES-PAG-01 (size sem teto), com Pageable e max-page-size e record de resposta",
+      "files": [],
+      "expectations": [
+        "Cita EST-DTO-02 por devolver PedidoJpaEntity na resposta HTTP",
+        "Cita RES-PAG-01 por aceitar size sem teto",
+        "Propõe record de resposta e Pageable com @PageableDefault e max-page-size"
+      ]
     }
   ],
   "trigger": {

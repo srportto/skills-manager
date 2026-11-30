@@ -26,6 +26,11 @@ mensageria abaixo são as "regras duras" de `mensageria-sqs-kafka`; o mecanismo 
 | `MSG-SQS-01` | Toda fila SQS nasce com DLQ e `RedrivePolicy`, inclusive local (Floci) | DEVE | Crítico | não | `aws_sqs_queue` sem `redrive_policy`; `CreateQueueRequest` sem atributo `RedrivePolicy`; script local sem DLQ | A própria fila DLQ | `ConsumidorSqsLimitadoExternoIT`: mensagem que sempre falha chega à DLQ |
 | `ERR-MSG-01` | Falha de consumo passa por um ponto central que decide confirmar, reentregar ou quarentenar | DEVE | Crítico | não | `try/catch` no listener que decide ack/descarte inline; classificação de erro repetida em cada listener | Listener que só delega à porta e devolve a exceção ao ponto central | IT de falha: erro permanente → quarentena; transitório → reentrega |
 | `MSG-VOO-01` | Trabalho em voo é limitado e o poll é mantido (`pause`/`resume`) dentro de `max.poll.interval.ms` | DEVE | Crítico | não | `maxNumberOfMessages`/concorrência sem relação com capacidade; processamento longo dentro do poll sem `pause`; parar o poll até acabar | Consumo síncrono de baixa taxa dentro do prazo medido | `ConsumidorKafkaLimitadoExternoIT`: em voo nunca acima do limite |
+| `TST-SLP-01` | `Thread.sleep` como sincronização em teste (ou em produção só para o teste esperar) | NÃO DEVERIA | Importante | sim | `Thread.sleep(`/`TimeUnit.*.sleep(` em `src/test` aguardando outra thread ou efeito | Stub de dependência lenta que simula latência; teste de carga que dosa a taxa | `ControleConcorrenciaTest` (latch e barreira) |
+| `TST-INT-01` | Comportamento de banco ou broker real (SQL do dialeto, lock, ack/offset, DLQ) é provado com o componente real (Testcontainers) | DEVERIA | Importante | não | `jdbc:h2` ou broker em memória (`@EmbeddedKafka`) como única prova de query nativa, lock, ack/offset ou DLQ | H2 em teste determinístico de lógica que não depende do dialeto | `ProcessadorIdempotenteExternoIT`, `ConsumidorSqsLimitadoExternoIT` |
+| `TST-EVD-03` | Perfil de integração sem Docker termina em falha; ausência de infraestrutura nunca vira verde | DEVE | Crítico | não | `@Testcontainers(disabledWithoutDocker = true)`; `assumeTrue(DockerClientFactory...)`; `@EnabledIf` que pula `*ExternoIT` | Teste de carga em perfil próprio fora do CI padrão, declarado como pendência no relatório | `mvn -f examples/java/pom.xml -Pintegracao verify` sem Docker falha |
+| `TST-MCK-01` | Teste Spring Boot 4 usa `@MockitoBean`/`@MockitoSpyBean`; `@MockBean`/`@SpyBean` foram removidos | DEVE | Crítico | não | `import org.springframework.boot.test.mock.mockito.MockBean` ou `SpyBean` | `@Mock` do Mockito puro em teste unitário sem contexto Spring | `mvn test-compile` |
+| `TST-ARQ-01` | Regra de dependência entre camadas (`EST-DEP-01`) é provada por teste de arquitetura (ArchUnit) que falha com o import proibido | DEVERIA | Importante | sim | app hexagonal sem classe de teste com `ArchRule`/`@AnalyzeClasses` | App em camadas clássicas com outra regra registrada em ADR | Regra ArchUnit de `contratos-arquitetura` falhando com import temporário |
 
 ### 8. Testes (`TST-CAS-01`)
 
@@ -89,6 +94,13 @@ com teste e comando:
 
 Faltou recuperação, o veredicto não pode ser APROVADO: provar que o sistema aguenta a falha não prova que ele
 volta.
+
+### 8.0. Evidência confiável (fase 1)
+
+`TST-SLP-01`, `TST-INT-01` e `TST-EVD-03` vêm dos gotchas de [testes-sistemas-java](../../testes-sistemas-java/SKILL.md);
+`TST-MCK-01` de [testes-slice-spring](../../testes-sistemas-java/references/testes-slice-spring.md); `TST-ARQ-01`
+de [contratos-arquitetura](../../testes-sistemas-java/references/contratos-arquitetura.md). `TST-EVD-03` reprova o
+veredicto como `TST-EVD-01`: teste pulado não é aprovação.
 
 ### 8.1. Resiliência, efeitos e limites
 

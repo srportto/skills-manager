@@ -17,7 +17,7 @@ nome, `void main()` sem `args`), mas o **plugin do Spring Boot ainda não suport
 JDK 25** — o `spring-boot-maven-plugin` (versão 4.0.7, fixa neste catálogo) exige o entrypoint
 clássico para gerar o jar executável: com `void main()` o goal `repackage` falha com "Unable to find main class"
 (verificado em 2026-10-06). Por isso a classe principal mantém `public static void main(String[] args)` dentro de
-`@SpringBootApplication` — não troque por `void main()` em aplicações Spring Boot deste catálogo.
+`@SpringBootApplication` — não troque por `void main()` em aplicações Spring Boot deste catálogo (`QCJ-ENT-01`).
 
 
 ## Antes/depois: entrypoint Spring Boot no Java 25

@@ -49,7 +49,7 @@ var resultado = servicoExterno.processar(request);
 ResultadoProcessamento resultado2 = servicoExterno.processar(request);
 ```
 
-**Quando usar:** o tipo já é óbvio pelo lado direito. **Quando evitar:** quando `var` obscurece o
+**Quando usar** (regra `QCJ-VAR-01`): o tipo já é óbvio pelo lado direito. **Quando evitar:** quando `var` obscurece o
 tipo para quem lê o código. Vale só para variáveis locais — não existe `var` em campo, parâmetro de
 método ou tipo de retorno.
 

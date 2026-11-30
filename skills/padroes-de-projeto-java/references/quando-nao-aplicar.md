@@ -4,6 +4,8 @@ Leia este arquivo quando estiver prestes a introduzir um pattern e quiser confir
 
 ## Quando NÃO aplicar pattern
 
+Regra verificável em code review: `QCJ-PAD-01`.
+
 Nem todo código "rígido" precisa de um pattern. Aplicar pattern sem necessidade real é
 over-engineering — adiciona indireção, classes e complexidade cognitiva sem reduzir problema algum.
 Três armadilhas comuns:

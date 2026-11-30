@@ -81,7 +81,7 @@ serviços), use `arquitetura-limpa-java` (seção DDD) — esta skill é só o *
 - Misturar envelope customizado e Problem Details causa inconsistência: escolha **um**.
 - 400 é sintaxe (JSON ilegível, header ausente, tipo incompatível); 422 é validação de campo e regra de negócio
   (regra `ERR-HTTP-01`, distinção pelo corpo); não use 500 para validação.
-- 429 é culpa do cliente (quota); 503 é saturação do serviço e conta no SLO.
+- 429 é culpa do cliente (quota); 503 é saturação do serviço e conta no SLO; ambos com `Retry-After` (`ERR-HTTP-03`).
 - Quota por `X-Forwarded-For` livre é burlável: identidade vem do token autenticado.
 - Aninhamento de recursos acima de 2 níveis e IDs auto-incrementais vazam volume e permitem enumeração.
 

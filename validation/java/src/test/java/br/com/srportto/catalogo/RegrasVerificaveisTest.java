@@ -41,6 +41,17 @@ class RegrasVerificaveisTest {
             "CCH-FAL-01", "RES-LIM-01", "JVM-PRB-01", "OBS-CRD-01", "MSG-SQS-01", "ERR-MSG-01", "MSG-VOO-01",
             "OBS-LOG-01", "OBS-LOG-02", "OBS-LOG-03", "EST-CAM-01", "EST-DEP-01", "EST-PRT-01");
 
+    /** Fase 1, grupo 1 — código e estrutura (design da change adrs-fase1-codigo-estrutura, D3). */
+    private static final List<String> REGISTRO_FASE1_GRUPO1 = List.of(
+            "QCJ-SWT-01", "QCJ-IMU-02", "QCJ-PRV-01", "QCJ-ENT-01", "QCJ-TIP-01", "QCJ-VAR-01", "QCJ-PAD-01",
+            "ERR-EXC-01", "ERR-CAT-01", "ERR-VAL-01", "ERR-HTTP-03",
+            "EST-DTO-02", "EST-TRX-01", "EST-PRT-02",
+            "TST-SLP-01", "TST-INT-01", "TST-EVD-03", "TST-MCK-01", "TST-ARQ-01",
+            "RES-PAG-01");
+
+    /** Único lugar onde uma regra pode ser definida (design D1 da change adrs-fase1-codigo-estrutura). */
+    static final String REGISTRO = "skills/revisao-de-codigo-java/references/";
+
     /** Qualquer token com forma de ID; o prefixo é conferido à parte para apontar prefixo desconhecido. */
     private static final Pattern FORMA_ID = Pattern.compile("\\b([A-Z]{3})-([A-Z0-9]{2,4})-(\\d{2})\\b");
     private static final Pattern ID_CITADO = Pattern.compile(
@@ -93,13 +104,27 @@ class RegrasVerificaveisTest {
         assertTrue(erros.isEmpty(), () -> String.join("\n", erros));
     }
 
-    @DisplayName("RegrasVerificaveis: todo ID citado tem definição e o registro inicial está completo")
+    @DisplayName("RegrasVerificaveis: regras são definidas só nos checklists de revisao-de-codigo-java")
+    @Test void definicoesDevemFicarNoRegistro() {
+        var erros = new ArrayList<String>();
+        for (Definicao d : definicoes(new ArrayList<>())) {
+            if (!d.arquivo().startsWith(REGISTRO)) {
+                erros.add(d.arquivo() + " → define " + d.id() + " fora de " + REGISTRO + " (a skill dona só cita o ID)");
+            }
+        }
+        assertTrue(erros.isEmpty(), () -> String.join("\n", erros));
+    }
+
+    @DisplayName("RegrasVerificaveis: todo ID citado tem definição e os registros estão completos")
     @Test void citacoesDevemTerDefinicao() {
         Set<String> definidos = new HashSet<>();
         definicoes(new ArrayList<>()).forEach(d -> definidos.add(d.id()));
         var erros = new ArrayList<String>();
         for (String id : REGISTRO_INICIAL) {
             if (!definidos.contains(id)) erros.add("registro inicial sem definição: " + id);
+        }
+        for (String id : REGISTRO_FASE1_GRUPO1) {
+            if (!definidos.contains(id)) erros.add("registro da fase 1 (grupo 1) sem definição: " + id);
         }
         for (Path arquivo : arquivosVarridos()) {
             var m = ID_CITADO.matcher(Catalogo.ler(arquivo));

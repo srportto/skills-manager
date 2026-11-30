@@ -63,7 +63,7 @@ Sinais de cada gatilho e filtro de regras por tecnologia: [deteccao-stack](refer
 
 ### Regras invioláveis da geração
 
-- **Nenhuma regra inventada.** Use só regras das tabelas "Regras verificáveis" do catálogo (hoje em
+- **Nenhuma regra inventada.** Use só regras das tabelas "Regras verificáveis" do catálogo (registro em
   `revisao-de-codigo-java/references/checklist-*.md`). Prefixo sem regra definida → ADR **pendente no
   catálogo** no índice, sem arquivo gerado.
 - **Não copie a definição.** A ADR traz ID, resumo, nível, severidade e ajustável; a definição completa fica no

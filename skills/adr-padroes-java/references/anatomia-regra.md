@@ -12,8 +12,11 @@ Uma regra é **uma linha** de uma tabela "Regras verificáveis" com o cabeçalho
 |---|---|---|---|---|---|---|---|
 ```
 
-Na fase atual as tabelas vivem nos checklists de `revisao-de-codigo-java` (`references/checklist-*.md`): a skill
-que diz **o que** revisar é o registro; a skill dona do mecanismo continua dizendo **como** aplicar. Exemplos
+As tabelas vivem **só** nos checklists de `revisao-de-codigo-java` (`references/checklist-*.md`): a skill
+que diz **o que** revisar é o registro; a skill dona do mecanismo continua dizendo **como** aplicar e apenas
+**cita** o ID ao lado do ensino. Assunto sem checklist ganha `checklist-<assunto>.md` nessa skill antes da
+primeira regra. Uma regra mora no checklist do tema revisado (ex.: `RES-PAG-01`, paginação, fica no checklist
+de contrato HTTP), mas leva o prefixo do risco. `RegrasVerificaveisTest` reprova definição fora do registro. Exemplos
 ❌/✅ ficam em prosa abaixo da tabela, citando o ID. Fora da tabela, o ID só é **citado** (agents, ADRs,
 relatórios); uma citação sem definição falha a validação.
 

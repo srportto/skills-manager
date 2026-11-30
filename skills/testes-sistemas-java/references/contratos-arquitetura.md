@@ -17,6 +17,8 @@ Catálogo: parser YAML para identificadores, parser Markdown para links reais (i
 
 ### Regra de arquitetura hexagonal com ArchUnit
 
+Prova de `EST-DEP-01` exigida por `TST-ARQ-01`.
+
 Dependência de teste: `com.tngtech.archunit:archunit-junit5` (escopo `test`; use a versão corrente no `pom.xml` do
 projeto). O domínio não pode depender de infraestrutura nem de Spring/JPA; a aplicação não pode depender de adapters.
 

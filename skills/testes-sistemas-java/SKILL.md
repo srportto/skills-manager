@@ -71,11 +71,11 @@ mvn -f validation/java/pom.xml verify               # catálogo (frontmatter, li
 
 ## Gotchas
 
-- `Thread.sleep` como sincronização torna o teste dependente da máquina; use latch/barreira e condição observável.
+- `Thread.sleep` como sincronização torna o teste dependente da máquina; use latch/barreira e condição observável (`TST-SLP-01`).
 - Meça o máximo ativo com `AtomicInteger`; não infira o limite do tamanho do `Semaphore`.
 - Libere latches/executors em `finally`, inclusive quando a asserção falha.
-- H2 não comprova comportamento PostgreSQL; broker em memória não comprova ack/offset.
-- Perfil `integracao` sem Docker deve **falhar**; `disabledWithoutDocker` produz verde enganoso.
+- H2 não comprova comportamento PostgreSQL; broker em memória não comprova ack/offset (`TST-INT-01`).
+- Perfil `integracao` sem Docker deve **falhar**; `disabledWithoutDocker` produz verde enganoso (`TST-EVD-03`).
 - Carga em loop fechado causa coordinated omission; registre taxa oferecida, aceita, rejeitada e percentis.
 - Número de laboratório prova invariante, não SLO de produção.
 - Não assert por frase exata de documentação nem teste que apenas repete estrutura de texto.
