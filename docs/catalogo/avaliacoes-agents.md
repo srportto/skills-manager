@@ -66,6 +66,8 @@ O reteste de A01 motivou uma regra explícita de cálculo da drenagem pós-pico 
 
 **Rodada de 2026-11-30, SNS (change `fase2-mensageria-sns`):** 6 casos — MSG-04 de `mensageria-sqs-kafka`, REV-34 a REV-36 de `revisao-de-codigo-java`, ADR-13 e ADR-01 (eval atualizado) de `adr-padroes-java` —, duas execuções independentes (uma sessão por papel) e avaliador distinto, em Sonnet 5.5 (esforço medium): 12/12 e 12/12 (24/24), sem retestes. Saídas e notas em [`avaliacoes/2026-11-30-sns/`](avaliacoes/2026-11-30-sns/), pontuação em [`pontuacao.md`](avaliacoes/2026-11-30-sns/pontuacao.md).
 
+**Rodada de 2026-11-30, DynamoDB (change `fase2-dynamodb-java`):** 10 casos — DDB-01 a DDB-05 da skill nova `dynamodb-java`, REV-37 a REV-39, ADR-14 e ADR-01 (eval atualizado) —, duas execuções independentes (uma sessão por papel) e avaliador distinto, em Sonnet 5.5 (esforço medium): 20/20 e 20/20 (40/40). Observação sem efeito na nota: DDB-05 sugeria `server_side_encryption` sem `kms_key_arn`, copiado de um exemplo da skill; exemplo corrigido em `dynamodb-java/references/operacao-capacidade.md` e DDB-05 retestado (2 e 2, criptografia correta). Saídas e notas em [`avaliacoes/2026-11-30-ddb/`](avaliacoes/2026-11-30-ddb/), pontuação em [`pontuacao.md`](avaliacoes/2026-11-30-ddb/pontuacao.md).
+
 **Resumo histórico da amostra de 2026-10-06:** 14/20 pontos (70%); média 1,4/2 por caso e execução; zero notas 0. Foram rodados
 dois pares independentes para A01, A03, A05, A07 e A08, atendendo ao mínimo de cinco casos definido no aceite
 da fase 2. A amostra não alcança a meta de 90% nem nota 2 em todos os casos: A05, A07 e A08 receberam nota 1

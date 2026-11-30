@@ -32,4 +32,5 @@
 - [x] 4.3 Rodar `mvn -f validation/java/pom.xml verify` e registrar o resultado aqui
   - Resultado (2026-11-30): `mvn -f validation/java/pom.xml verify` verde, 50 testes, 0 falhas, BUILD SUCCESS
 - [x] 4.4 Commits no padrão `tipo(escopo): resumo` (incluir arquivos novos; sem o rename `tangodown-out/`)
-- [ ] 4.5 Rodar `/exj:av` nos casos novos e afetados (skill nova, 4.1, 4.2 e ADR-01) em Sonnet 5.5 medium e registrar o placar
+- [x] 4.5 Rodar `/exj:av` nos casos novos e afetados (skill nova, 4.1, 4.2 e ADR-01) em Sonnet 5.5 medium e registrar o placar
+  - Resultado (2026-11-30): 40/40 (20/20 por execução), sem zeros; exemplo de `server_side_encryption` corrigido em `operacao-capacidade.md` (sem `kms_key_arn` usava a chave `aws/dynamodb`, com custo) e DDB-05 retestado: 2 e 2. Pontuação em `docs/catalogo/avaliacoes/2026-11-30-ddb/pontuacao.md`
