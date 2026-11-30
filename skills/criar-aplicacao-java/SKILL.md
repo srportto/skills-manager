@@ -54,7 +54,8 @@ Tabela completa de parâmetros (pasta destino, porta, profile, container web Tom
 - As três camadas já materializadas (ver "Layout gerado" abaixo), com o health check passando por
   uma porta — é o exemplo vivo do padrão dentro do próprio esqueleto
 - Rota `GET /disponibilidade` → `200 OK`, corpo `{"aplicacao":"<nome>","status":"DISPONIVEL"}`
-- Tratamento de erros (`BusinessException` → 422, `ApplicationException` → 500, validação de bean)
+- Tratamento de erros (`BusinessException` → 422, validação de bean → 422 com `campos`, sintaxe → 400,
+  `ApplicationException` → 500; regra `ERR-HTTP-01`)
 - Actuator com probes: `/actuator/health/liveness` (só o processo) e `/actuator/health/readiness` (estado
   desta réplica; dependência compartilhada fica fora) — semântica em `monitoramento-java`; `/disponibilidade` é smoke test
 - Limites básicos de borda: corpo da requisição (JSON incluso) limitado por `LimiteCorpoRequisicaoFilter`
@@ -86,7 +87,7 @@ br.com.srportto.<nome>/
 
 | Variante | Reference | O que adiciona sobre o esqueleto |
 |---|---|---|
-| **base pura** / REST | [variante-rest.md](references/variante-rest.md) | Casos de uso e controllers de negócio; opcionalmente `starter-validation`; nenhuma infra. |
+| **base pura** / REST | [variante-rest.md](references/variante-rest.md) | Casos de uso e controllers de negócio; Bean Validation já no esqueleto (`starter-validation`); nenhuma infra. |
 | **rest-crud-banco** | [variante-crud-banco.md](references/variante-crud-banco.md) | JPA + driver + MapStruct, `port/out` de repositório, pool/paginação, `db` no grupo `dependencias` (fora da readiness), PUT com versão. |
 | **sqs-listener** / **sqs-para-banco** | [variante-sqs-listener.md](references/variante-sqs-listener.md) | Cliente SQS, listener + interceptor central de erro, fila com DLQ + `RedrivePolicy`; idempotência (persistente em `sqs-para-banco`). |
 | **kafka-consumer** | [variante-kafka-consumer.md](references/variante-kafka-consumer.md) | Starter Kafka, `@KafkaListener`, `DefaultErrorHandler` + DLT, commit após efeito. |

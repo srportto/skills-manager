@@ -8,10 +8,10 @@ acrescentar quando houver endpoints de negócio.
 
 | Item | O que fazer |
 |---|---|
-| Dependências | Nenhuma obrigatória. Para validar corpo de requisição: `spring-boot-starter-validation`. |
+| Dependências | Nenhuma além do esqueleto, que já traz `spring-boot-starter-validation` (Bean Validation). |
 | Pacotes | `domain/port/in/<Caso>UseCase`, `application/usecase/<Caso>Service`, `infrastructure/web/<Recurso>Controller` + DTOs (`record`) no mesmo pacote `web`. |
 | Config | Bean do caso de uso em `infrastructure/config/BeansConfig` (o esqueleto já mostra o padrão). |
-| Erros | `ApiExceptionHandler` do esqueleto já mapeia `BusinessException` → 422, `ApplicationException` → 500 e validação de bean → 400 (Problem Details). Contrato de erro/paginação: `../../api-rest-design/SKILL.md`. |
+| Erros | `ApiExceptionHandler` do esqueleto já mapeia `BusinessException` → 422, `ApplicationException` → 500 e validação de bean → 422 com a lista `campos` e sintaxe ilegível → 400 (Problem Details, regra `ERR-HTTP-01`). Contrato de erro/paginação: `../../api-rest-design/SKILL.md`. |
 | Limites | **Corpo:** o esqueleto já limita o tamanho de todo corpo, JSON incluso, com `LimiteCorpoRequisicaoFilter` (`app.http.limite-corpo: 1MB`; ajuste ao maior payload legítimo da API). Acima do limite, responde 413 em Problem Details, com ou sem `Content-Length`. Isso vale também quando o limite estoura no meio de um valor JSON: o `ApiExceptionHandler` procura `CorpoExcedidoException` na cadeia de causas. Upload `multipart/*` fica fora do filtro e usa `spring.servlet.multipart.max-file-size`/`max-request-size`. `server.tomcat.max-http-form-post-size` **não** limita JSON (só `x-www-form-urlencoded`), e `max-swallow-size` só controla o descarte de upload abortado. Não use nenhum dos dois como limite de payload. **Campos:** `@Size` em strings e listas (limita depois do parse, não o tamanho da requisição). **Paginação** com tamanho máximo. **Timeout** explícito em todo cliente HTTP gerado. |
 
 ## Componentes (da definição da skill)
@@ -61,14 +61,16 @@ class PedidoController {
 }
 ```
 
-`@Valid` falho vira 400 em Problem Details pelo `ApiExceptionHandler` (herda de `ResponseEntityExceptionHandler`);
-`BusinessException` lançada pelo caso de uso vira 422.
+`@Valid` falho vira 422 com a lista `campos` em Problem Details pelo `ApiExceptionHandler`; JSON ilegível, header
+ausente e tipo incompatível continuam 400 (default de `ResponseEntityExceptionHandler`); `BusinessException`
+lançada pelo caso de uso vira 422 sem `campos`. Prova: `ContratoErroValidacaoTest` do esqueleto.
 
 ## Fontes únicas e exemplos executáveis
 
 - Esqueleto buildável: [`assets/esqueleto`](../assets/esqueleto/pom.xml); teste de contexto, `/disponibilidade` e probes em
   [EsqueletoApplicationTest](../assets/esqueleto/src/test/java/br/com/exemplo/esqueleto/EsqueletoApplicationTest.java);
-  contrato de erro em [ApiExceptionHandlerTest](../assets/esqueleto/src/test/java/br/com/exemplo/esqueleto/ApiExceptionHandlerTest.java);
+  contrato de erro em [ApiExceptionHandlerTest](../assets/esqueleto/src/test/java/br/com/exemplo/esqueleto/ApiExceptionHandlerTest.java)
+  e [ContratoErroValidacaoTest](../assets/esqueleto/src/test/java/br/com/exemplo/esqueleto/ContratoErroValidacaoTest.java) (422 validação de campo × 400 sintaxe);
   limite do corpo em [LimiteCorpoRequisicaoFilter](../assets/esqueleto/src/main/java/br/com/exemplo/esqueleto/infrastructure/web/LimiteCorpoRequisicaoFilter.java),
   provado por [LimiteCorpoRequisicaoTest](../assets/esqueleto/src/test/java/br/com/exemplo/esqueleto/LimiteCorpoRequisicaoTest.java).
 - REST com admissão limitada (503 + `Retry-After`), Problem Details e probes em
