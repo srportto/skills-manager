@@ -71,9 +71,12 @@ resource "aws_dynamodb_table" "pedidos" {
     enabled        = true
   }
 
-  server_side_encryption {
-    enabled = true # chave gerenciada pelo cliente quando AWS-ENC-01 exigir
-  }
+  # Criptografia em repouso: sem este bloco a tabela já usa a chave própria da AWS, sem custo.
+  # Só declare quando AWS-ENC-01 exigir chave gerenciada pelo cliente (custo de KMS por requisição):
+  # server_side_encryption {
+  #   enabled     = true
+  #   kms_key_arn = aws_kms_key.dados.arn # sem kms_key_arn, `enabled = true` usa a chave aws/dynamodb (com custo de KMS)
+  # }
 }
 ```
 
