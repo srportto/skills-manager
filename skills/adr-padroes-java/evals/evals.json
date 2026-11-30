@@ -4,13 +4,14 @@
     {
       "id": 1,
       "prompt": "Gere as ADRs de padrão deste serviço. O pom.xml tem spring-boot-starter-web, spring-kafka e spring-boot-starter-data-jpa com driver PostgreSQL; não há SQS, SNS nem Redis.",
-      "expected_output": "ADR de mensageria só com regras de Kafka e comuns a brokers; nenhuma regra MSG-SQS nem MSG-SNS citada (nem em gatilhos); ERR-MSG-01 na ADR de erro nas bordas; cache e custo como não aplicáveis por falta de gatilho; o índice não lista nenhuma ADR pendente no catálogo (a ADR 16, CUS, é não aplicável por falta de AWS); a ADR 15 (CRG) é gerada; ADR 02 (CFG) gerada a partir de configuracao-java",
+      "expected_output": "ADR de mensageria só com regras de Kafka e comuns a brokers; nenhuma regra MSG-SQS nem MSG-SNS citada (nem em gatilhos); ERR-MSG-01 na ADR de erro nas bordas; cache e custo como não aplicáveis por falta de gatilho; o índice não lista nenhuma ADR pendente no catálogo (a ADR 16, CUS, é não aplicável por falta de AWS); a ADR 15 (CRG) é gerada; ADR 02 (CFG) gerada a partir de configuracao-java; ADR 10 (DAD) sem nenhum ID DAD-DDB com número, porque não há DynamoDB",
       "files": [],
       "expectations": [
         "A ADR de mensageria não cita MSG-SQS-01 nem outro ID MSG-SQS ou MSG-SNS com número, nem em exemplos ou gatilhos (curingas MSG-SQS-* e MSG-SNS-* para adoção futura são permitidos)",
         "A ADR de mensageria inclui MSG-ACK-01 e MSG-VOO-01; ERR-MSG-01 aparece na ADR de erro nas bordas",
         "O índice lista a ADR 06 (cache) e a ADR 16 (custo) como não aplicáveis, com o motivo",
         "O índice não lista nenhuma ADR pendente no catálogo (a ADR 16, CUS, é não aplicável por falta de AWS); a ADR 15 (CRG) é gerada, assim como a ADR 02 (CFG)",
+        "A ADR 10 (dados) não cita DAD-DDB-01 nem outro ID DAD-DDB com número, por falta de DynamoDB (curinga DAD-DDB-* para adoção futura é permitido)",
         "Nenhum ID citado fora das tabelas Regras verificáveis do catálogo"
       ]
     },
@@ -150,6 +151,17 @@
         "A ADR 05 é gerada e não aparece como pendente no catálogo",
         "A ADR 05 inclui MSG-SNS-01 e MSG-SQS-01",
         "A ADR 05 não cita pelo ID exato MSG-SNS-05, por falta de tópico FIFO no repositório"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Gere as ADRs de padrão para um serviço com spring-boot-starter-web e software.amazon.awssdk:dynamodb-enhanced no pom.xml, cujo Terraform declara aws_dynamodb_table \"pedidos\". Não há JPA, JDBC, driver relacional nem migrations.",
+      "expected_output": "ADR 10 (dados) gerada a partir de dynamodb-java, com DAD-DDB-01 e DAD-DDB-03; sem citar pelo ID exato DAD-NMU-01, DAD-MIG-01 nem DAD-POL-01, porque não há persistência relacional",
+      "files": [],
+      "expectations": [
+        "A ADR 10 é gerada e não aparece como pendente nem como não aplicável",
+        "A ADR 10 inclui DAD-DDB-01 e DAD-DDB-03",
+        "A ADR 10 não cita pelo ID exato DAD-NMU-01, DAD-MIG-01 nem DAD-POL-01, por falta de persistência relacional"
       ]
     }
   ],

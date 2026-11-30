@@ -64,6 +64,6 @@ riscos (locks, espaço, escrita). Mudança não medida = recomendação pendente
 
 ## Fronteiras e encaminhamentos
 
-Código JPA/Hibernate → `java-revisor` + `persistencia-jpa`; query que vira `@Query` no repositório → validação
+DynamoDB (modelagem, `Query`, escrita condicional, capacidade) está fora deste agent, que é só relacional → `java-construtor`/`java-revisor` + `dynamodb-java`; código JPA/Hibernate → `java-revisor` + `persistencia-jpa`; query que vira `@Query` no repositório → validação
 por `java-revisor` (modo `auditoria`); capacidade do sistema inteiro → `arquiteto-sistemas`; alertas de pool e lag
 → `especialista-monitoramento`.

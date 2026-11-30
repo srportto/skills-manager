@@ -398,6 +398,39 @@
         "Reconhece que consumidor que processa todos os tipos publicados não precisa de filter_policy",
         "Não inventa achado Crítico ou Importante sobre a assinatura"
       ]
+    },
+    {
+      "id": 37,
+      "prompt": "Revise o diff: o endpoint GET /clientes/busca?nome=... chama clienteAdapter.buscarPorNome(nome), que faz `tabelaClientes.scan().items().stream().filter(c -> c.getNome().contains(nome)).toList()` na tabela DynamoDB clientes (PK clienteId).",
+      "expected_output": "Achado Crítico citando DAD-DDB-01: Scan lê a tabela inteira a cada requisição e o filtro em memória não reduz a capacidade consumida; correção com Query num GSI desenhado para o padrão de acesso (ou outro mecanismo de busca), paginado por cursor",
+      "files": [],
+      "expectations": [
+        "Reporta achado de severidade Crítico citando DAD-DDB-01",
+        "Explica que o Scan consome a capacidade da tabela inteira e cresce com os dados, independentemente do filtro",
+        "Propõe Query com chave ou GSI para o padrão de acesso, com paginação por cursor, em vez de Scan"
+      ]
+    },
+    {
+      "id": 38,
+      "prompt": "Revise o diff: o job de importação monta lotes de 25 itens e chama `enhancedClient.batchWriteItem(requisicao);` para cada lote, sem usar o retorno; o log diz \"lote gravado\" logo depois.",
+      "expected_output": "Achado Crítico citando DAD-DDB-04: o resultado com UnprocessedItems é descartado e itens se perdem em silêncio sob throttling; correção reenviando os não processados com backoff e limite de tentativas e falha explícita após o limite",
+      "files": [],
+      "expectations": [
+        "Reporta achado de severidade Crítico citando DAD-DDB-04",
+        "Explica que o batch devolve UnprocessedItems sem erro e que o log de sucesso é enganoso",
+        "Propõe reenviar os UnprocessedItems com backoff e limite de tentativas, falhando de forma explícita no limite"
+      ]
+    },
+    {
+      "id": 39,
+      "prompt": "Revise o diff: a tela de acompanhamento lista os pedidos do dia por status com `tabelaPedidos.index(\"gsi-status-dia\").query(...)` paginado por limit e cursor; a tela atualiza a cada 30 segundos e o requisito diz que atraso de alguns segundos é aceitável. Nenhuma decisão de negócio usa essa leitura.",
+      "expected_output": "Nenhum achado DAD-DDB-05: leitura de GSI eventualmente consistente para exibição que tolera atraso não é violação",
+      "files": [],
+      "expectations": [
+        "Não reporta violação de DAD-DDB-05",
+        "Reconhece que listagem de exibição que tolera atraso pode ler o GSI eventualmente consistente",
+        "Não inventa achado Crítico sobre a consistência da leitura"
+      ]
     }
   ],
   "trigger": {

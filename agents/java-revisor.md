@@ -6,7 +6,7 @@ model: opus
 effort: high
 permissionMode: plan
 maxTurns: 20
-skills: [revisao-de-codigo-java, testes-sistemas-java, resiliencia-controle-fluxo-java, arquitetura-limpa-java, padroes-de-projeto-java, monitoramento-java, java-moderno, persistencia-jpa, mensageria-sqs-kafka, qualidade-codigo-java, seguranca-aplicacao-java, spring-data-redis, configuracao-java]
+skills: [revisao-de-codigo-java, testes-sistemas-java, resiliencia-controle-fluxo-java, arquitetura-limpa-java, padroes-de-projeto-java, monitoramento-java, java-moderno, persistencia-jpa, mensageria-sqs-kafka, qualidade-codigo-java, seguranca-aplicacao-java, spring-data-redis, configuracao-java, dynamodb-java]
 memory: project
 background: false
 isolation: none
@@ -37,13 +37,14 @@ Leia primeiro o `SKILL.md` da skill (instalação: `.claude/skills/<nome>/`; fon
 | Relatório ou plano de ensaio de carga, limite de entrada, caminho quente | `revisao-de-codigo-java` | `references/checklist-carga.md` |
 | IaC e manifests AWS do serviço (retenção, lifecycle, teto de escala, endpoints, requests) | `revisao-de-codigo-java` | `references/checklist-custo.md` |
 | Logs e camadas no diff | `revisao-de-codigo-java` | `references/checklist-logs-arquitetura.md` |
-| Dados no diff (JPA, transação, migrations, pool) | `revisao-de-codigo-java` | `references/checklist-dados.md` |
+| Dados no diff (JPA, transação, migrations, pool, DynamoDB `DAD-DDB-*`) | `revisao-de-codigo-java` | `references/checklist-dados.md` |
 | Segurança no diff | `revisao-de-codigo-java` | `references/checklist-seguranca.md` |
 | Observabilidade no diff (métricas, tracing, alertas) | `revisao-de-codigo-java` | `references/checklist-observabilidade.md` |
 | Runtime e cloud no diff (Dockerfile, manifests, IaC AWS) | `revisao-de-codigo-java` | `references/checklist-runtime-cloud.md` |
 | Exemplos de achados e severidade | `revisao-de-codigo-java` | `references/exemplos-revisao-java.md` |
 | Camadas, DDD, fronteiras | `arquitetura-limpa-java` | `references/camadas-classicas.md`, `references/ddd-tatico.md`, `references/anti-padroes-e-gotchas.md` |
 | N+1, `LazyInitializationException`, transação, lock | `persistencia-jpa` | `references/n-mais-um.md`, `references/transacoes.md`, `references/locking.md` |
+| DynamoDB: `Scan`, cursor, escrita condicional, batch, GSI, partição quente, PITR/TTL | `dynamodb-java` | `references/modelagem-acesso.md`, `references/consistencia-escrita.md`, `references/operacao-capacidade.md` |
 | DLQ, `RedrivePolicy`, redrive SQS | `mensageria-sqs-kafka` | `references/sqs-dlq-redrive.md` |
 | Ponto central de erro, ack/commit, interceptor | `mensageria-sqs-kafka` | `references/erro-central-interceptor.md` |
 | Idempotência, outbox, replay | `mensageria-sqs-kafka` | `references/idempotencia-outbox-replay-java.md` |

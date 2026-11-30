@@ -133,7 +133,7 @@ Um fluxo comum de entrega é: `refinamento-de-historias` → `openspec-propose` 
 
 ## Inventário
 
-**34 skills**, uma pasta por item em `skills/`: 24 para a trilha Java, 1 para fluxo spec-driven e 9 ferramentas auxiliares. Há também **11 agents** e **12 comandos**.
+**35 skills**, uma pasta por item em `skills/`: 25 para a trilha Java, 1 para fluxo spec-driven e 9 ferramentas auxiliares. Há também **11 agents** e **12 comandos**.
 
 ### Skills da trilha Java
 
@@ -149,6 +149,7 @@ Um fluxo comum de entrega é: `refinamento-de-historias` → `openspec-propose` 
 | `criar-aplicacao-java` | Esqueleto Spring Boot 4 e variantes REST, banco, SQS e Kafka | `java-construtor` |
 | `design-system-architecture` | System design, capacidade, SLO, consistência e ADR | `arquiteto-sistemas` |
 | `devops-cicd` | Pipeline, Dockerfile, Kubernetes, probes e drenagem | `engenheiro-devops` |
+| `dynamodb-java` | DynamoDB com Enhanced Client: padrões de acesso, `Query` sem `Scan`, cursor, escrita condicional, batch, PITR e TTL | `java-construtor`, `java-revisor`, `arquiteto-sistemas` |
 | `exj` | Entrada `$exj` que encaminha tarefas Java aos especialistas do catálogo | sessão principal |
 | `gerar-diagramas` | Diagramas Mermaid versionados | sessão principal |
 | `java-moderno` | Records, sealed classes, virtual threads e demais recursos Java 25 | `java-construtor`, `java-revisor` |
@@ -230,6 +231,7 @@ Um fluxo comum de entrega é: `refinamento-de-historias` → `openspec-propose` 
 | Projetar API | `api-rest-design` | `testes-sistemas-java` |
 | Diagnosticar JPA | `persistencia-jpa` | `banco-de-dados-performance` |
 | Otimizar banco | `banco-de-dados-performance` | `persistencia-jpa` |
+| Persistir em DynamoDB | `dynamodb-java` | `resiliencia-controle-fluxo-java`, `testes-sistemas-java` |
 | Padronizar logs estruturados | `monitoramento-java` | `revisao-de-codigo-java` |
 | Configurar observabilidade | `monitoramento-java` | `devops-cicd` |
 | Implementar segurança ou quotas | `seguranca-aplicacao-java` | `resiliencia-controle-fluxo-java` |

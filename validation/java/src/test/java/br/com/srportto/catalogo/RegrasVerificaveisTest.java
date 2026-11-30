@@ -79,6 +79,9 @@ class RegrasVerificaveisTest {
     /** Fase 2 — mensageria SNS (design da change fase2-mensageria-sns, D2). */
     private static final List<String> REGISTRO_FASE2_SNS = List.of(
             "MSG-SNS-01", "MSG-SNS-02", "MSG-SNS-03", "MSG-SNS-04", "MSG-SNS-05", "MSG-SNS-06");
+    /** Fase 2 — DynamoDB (design da change fase2-dynamodb-java, D2). */
+    private static final List<String> REGISTRO_FASE2_DDB = List.of(
+            "DAD-DDB-01", "DAD-DDB-02", "DAD-DDB-03", "DAD-DDB-04", "DAD-DDB-05", "DAD-DDB-06", "DAD-DDB-07");
 
     /** Único lugar onde uma regra pode ser definida (design D1 da change adrs-fase1-codigo-estrutura). */
     static final String REGISTRO = "skills/revisao-de-codigo-java/references/";
@@ -174,6 +177,9 @@ class RegrasVerificaveisTest {
         }
         for (String id : REGISTRO_FASE2_SNS) {
             if (!definidos.contains(id)) erros.add("registro da fase 2 (SNS) sem definição: " + id);
+        }
+        for (String id : REGISTRO_FASE2_DDB) {
+            if (!definidos.contains(id)) erros.add("registro da fase 2 (DDB) sem definição: " + id);
         }
         for (Path arquivo : arquivosVarridos()) {
             var m = ID_CITADO.matcher(Catalogo.ler(arquivo));

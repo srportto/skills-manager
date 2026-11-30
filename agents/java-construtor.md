@@ -6,7 +6,7 @@ model: sonnet
 effort: medium
 permissionMode: acceptEdits
 maxTurns: 20
-skills: [criar-aplicacao-java, arquitetura-limpa-java, mensageria-sqs-kafka, persistencia-jpa, java-moderno, qualidade-codigo-java, spring-data-redis, resiliencia-controle-fluxo-java, testes-sistemas-java, configuracao-java]
+skills: [criar-aplicacao-java, arquitetura-limpa-java, mensageria-sqs-kafka, persistencia-jpa, java-moderno, qualidade-codigo-java, spring-data-redis, resiliencia-controle-fluxo-java, testes-sistemas-java, configuracao-java, dynamodb-java]
 memory: project
 background: true
 isolation: worktree
@@ -28,6 +28,7 @@ Leia primeiro o `SKILL.md` da skill (instalação: `.claude/skills/<nome>/`; fon
 | Qualquer código (durante a geração) | `qualidade-codigo-java` | `references/clean-code-principios.md`, `references/nomenclatura.md`, `references/imutabilidade-optional-streams.md` |
 | Features modernas | `java-moderno` | `references/records.md`, `references/sealed-e-switch.md` |
 | Banco | `persistencia-jpa` | `references/entidades-projecoes.md`, `references/transacoes.md`, `references/n-mais-um.md` |
+| DynamoDB (padrões de acesso, `Query` com cursor, escrita condicional, batch, tabela no IaC) | `dynamodb-java` | `references/modelagem-acesso.md`, `references/consistencia-escrita.md`, `references/operacao-capacidade.md` |
 | SQS/Kafka | `mensageria-sqs-kafka` | `references/sqs-dlq-redrive.md`, `references/kafka-produtor-consumidor.md`, `references/erro-central-interceptor.md` |
 | Configuração, perfis, propriedades e segredos | `configuracao-java` | `references/perfis-placeholders.md`, `references/propriedades-tipadas.md`, `references/segredos-aws.md` |
 | Redis/Valkey (cache, quota, stream) | `spring-data-redis` | `references/cache.md`, `references/rate-limiting.md`, `references/streams-consumer-group.md` |

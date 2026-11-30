@@ -10,7 +10,7 @@ metadata:
   role: architect
   scope: documentation
   output-format: document
-  related-skills: revisao-de-codigo-java, design-system-architecture, qualidade-codigo-java, arquitetura-limpa-java, mensageria-sqs-kafka, resiliencia-controle-fluxo-java, testes-sistemas-java, configuracao-java
+  related-skills: revisao-de-codigo-java, design-system-architecture, qualidade-codigo-java, arquitetura-limpa-java, mensageria-sqs-kafka, resiliencia-controle-fluxo-java, testes-sistemas-java, configuracao-java, dynamodb-java
 ---
 
 # ADR de padrão de engenharia Java
@@ -51,7 +51,7 @@ metadata:
 | 07 | Resiliência | `RES` | `resiliencia-controle-fluxo-java` | dependência remota, fila ou executor |
 | 08 | Concorrência | `CON` | `resiliencia-controle-fluxo-java`, `java-moderno` | concorrência explícita |
 | 09 | Runtime JVM em container | `JVM` | `devops-cicd` | container |
-| 10 | Dados (PostgreSQL, DynamoDB) | `DAD` | `persistencia-jpa`, `banco-de-dados-performance` | persistência |
+| 10 | Dados (PostgreSQL, DynamoDB) | `DAD` | `persistencia-jpa`, `banco-de-dados-performance`, `dynamodb-java` | persistência |
 | 11 | AWS | `AWS` | `cloud-architect` | AWS |
 | 12 | Observabilidade | `OBS` | `monitoramento-java` | sempre |
 | 13 | Segurança | `SEG` | `seguranca-aplicacao-java` | sempre |

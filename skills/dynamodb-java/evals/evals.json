@@ -1,0 +1,72 @@
+{
+  "skill_name": "dynamodb-java",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Liste os pedidos PENDENTE da tabela pedidos no DynamoDB para a tela do operador. Hoje a PK é pedidoId.",
+      "expected_output": "Query num GSI desenhado para o padrão de acesso (GSI esparso só com pendentes ou chave composta com shard), paginada por Limit e cursor de LastEvaluatedKey, sem Scan (DAD-DDB-01, DAD-DDB-02); não troca a PK da tabela para status por causa da baixa cardinalidade (DAD-DDB-06)",
+      "files": [],
+      "expectations": [
+        "Usa Query num GSI com padrão de acesso explícito e não usa Scan (cita DAD-DDB-01)",
+        "Pagina com Limit e cursor derivado de LastEvaluatedKey, sem iterar todas as páginas (DAD-DDB-02)",
+        "Trata a baixa cardinalidade do status com GSI esparso ou chave composta/shard em vez de status como PK (DAD-DDB-06)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Como garanto que dois cadastros simultâneos com o mesmo pedidoId não se sobrescrevam no DynamoDB? Hoje faço getItem e, se vier null, putItem.",
+      "expected_output": "Troca o check-then-act por putItem com ConditionExpression attribute_not_exists(pk) (DAD-DDB-03, Crítico); ConditionalCheckFailedException vira exceção de domínio e 409; prova com IT de duas escritas concorrentes no Floci",
+      "files": [],
+      "expectations": [
+        "Identifica a corrida do getItem seguido de putItem e que putItem sobrescreve sem erro",
+        "Propõe putItem com ConditionExpression attribute_not_exists na chave e cita DAD-DDB-03",
+        "Mapeia ConditionalCheckFailedException para 409 e propõe IT com duas escritas concorrentes"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Meu job grava 10 mil itens com batchWriteItem em lotes de 25 e às vezes faltam itens na tabela, sem nenhum erro no log. O que está acontecendo?",
+      "expected_output": "Explica UnprocessedItems devolvido com sucesso sob throttling; reenvia só os não processados com backoff exponencial com jitter e limite de tentativas, falhando de forma explícita após o limite (DAD-DDB-04, Crítico); retry e backoff seguem RES-* sem repetir a política",
+      "files": [],
+      "expectations": [
+        "Explica que o batch devolve UnprocessedItems sem erro quando há throttling",
+        "Reenvia apenas os UnprocessedItems com backoff e limite de tentativas e cita DAD-DDB-04",
+        "Falha de forma explícita (exceção, DLQ ou reprocessamento) ao estourar o limite"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Depois de gravar o usuário, consulto o GSI por-email para confirmar que o e-mail não está duplicado. Está correto?",
+      "expected_output": "Não: GSI é eventualmente consistente e não aceita ConsistentRead (DAD-DDB-05); unicidade de e-mail via item de trava EMAIL#<email> com attribute_not_exists na mesma TransactWriteItems (DAD-DDB-03), com clientRequestToken derivado da chave de idempotência",
+      "files": [],
+      "expectations": [
+        "Explica que o GSI é eventualmente consistente e não serve para decidir unicidade (DAD-DDB-05)",
+        "Propõe item de trava do e-mail com attribute_not_exists em TransactWriteItems",
+        "Não sugere Scan nem leitura no GSI com consistência forte como solução"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Revise este Terraform da tabela de sessões de produção: aws_dynamodb_table \"sessoes\" com billing_mode PAY_PER_REQUEST, hash_key sessaoId e nada mais.",
+      "expected_output": "Pede point_in_time_recovery enabled, deletion_protection_enabled e ttl com atributo epoch em segundos para sessão expirável (DAD-DDB-07, Importante, ajustável); mantém on-demand como escolha razoável; prova por terraform plan",
+      "files": [],
+      "expectations": [
+        "Exige PITR e deletion protection na tabela de produção e cita DAD-DDB-07",
+        "Adiciona TTL para a sessão expirável com atributo numérico em epoch segundos",
+        "Não trata PAY_PER_REQUEST como violação e indica terraform plan como prova"
+      ]
+    }
+  ],
+  "trigger": {
+    "should_trigger": [
+      "Como modelo PK e SK de uma tabela DynamoDB para pedidos por cliente?",
+      "Como paginar uma Query do DynamoDB Enhanced Client com LastEvaluatedKey?",
+      "Como faço optimistic locking com @DynamoDbVersionAttribute no SDK AWS v2?"
+    ],
+    "should_not_trigger": [
+      "Minha query JPA tem N+1 ao carregar os itens do pedido; como resolvo?",
+      "Qual índice criar no PostgreSQL para acelerar este EXPLAIN ANALYZE?",
+      "Como configuro DLQ e visibility timeout no listener SQS?"
+    ]
+  }
+}

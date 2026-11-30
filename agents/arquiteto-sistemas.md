@@ -6,7 +6,7 @@ model: sonnet
 effort: medium
 permissionMode: plan
 maxTurns: 20
-skills: [design-system-architecture, resiliencia-controle-fluxo-java, mensageria-sqs-kafka, arquitetura-limpa-java, gerar-diagramas, monitoramento-java, cloud-architect, adr-padroes-java, revisao-de-codigo-java]
+skills: [design-system-architecture, resiliencia-controle-fluxo-java, mensageria-sqs-kafka, arquitetura-limpa-java, gerar-diagramas, monitoramento-java, cloud-architect, adr-padroes-java, revisao-de-codigo-java, dynamodb-java]
 memory: project
 background: true
 isolation: worktree
@@ -42,9 +42,10 @@ Leia primeiro o `SKILL.md` da skill (instalação: `.claude/skills/<nome>/`; fon
 | Protocolos de comunicação | `design-system-architecture` | `references/protocolos-comunicacao.md` |
 | Monolito × microsserviços, padrões | `design-system-architecture` | `references/architecture-patterns.md`, `references/system-design.md` |
 | Escolha de banco | `design-system-architecture` | `references/database-selection.md` |
+| DynamoDB: padrões de acesso, consistência de GSI, capacidade (ADR 10 com `DAD-DDB-*`) | `dynamodb-java` | `references/modelagem-acesso.md`, `references/consistencia-escrita.md`, `references/operacao-capacidade.md` |
 | ADR de decisão | `design-system-architecture` | `assets/adr-template.md` |
 | ADR de padrão (variante `padroes`): assuntos, gatilhos, template | `adr-padroes-java` | `references/deteccao-stack.md`, `assets/adr-padrao-template.md`, `assets/indice-adr-template.md`, `assets/checklist-pr-template.md` |
-| Regras verificáveis (registro de IDs) | `revisao-de-codigo-java` | `references/checklist-correcao.md`, `references/checklist-contrato-http.md`, `references/checklist-estilo.md`, `references/checklist-testes-resiliencia.md`, `references/checklist-mensageria.md`, `references/checklist-cache.md`, `references/checklist-logs-arquitetura.md`, `references/checklist-dados.md`, `references/checklist-seguranca.md`, `references/checklist-observabilidade.md`, `references/checklist-runtime-cloud.md`, `references/checklist-configuracao.md`, `references/checklist-carga.md`, `references/checklist-custo.md` |
+| Regras verificáveis (registro de IDs; `DAD-DDB-*` no checklist de dados) | `revisao-de-codigo-java` | `references/checklist-correcao.md`, `references/checklist-contrato-http.md`, `references/checklist-estilo.md`, `references/checklist-testes-resiliencia.md`, `references/checklist-mensageria.md`, `references/checklist-cache.md`, `references/checklist-logs-arquitetura.md`, `references/checklist-dados.md`, `references/checklist-seguranca.md`, `references/checklist-observabilidade.md`, `references/checklist-runtime-cloud.md`, `references/checklist-configuracao.md`, `references/checklist-carga.md`, `references/checklist-custo.md` |
 | Proteções sob sobrecarga e falha | `resiliencia-controle-fluxo-java` | `references/capacidade-e-limites.md`, `references/backpressure-java.md`, `references/isolamento-degradacao-java.md` |
 | Consumo de broker: ordem por partição/chave, commit só do concluído, pausa e backpressure no consumidor | `mensageria-sqs-kafka` | `references/controle-consumo-java.md` (ler **antes** de escrever qualquer laço de consumo) |
 | Fan-out SNS → SQS: uma fila por consumidor, DLQ da assinatura, dono da infraestrutura | `mensageria-sqs-kafka` | `references/sns-fanout.md` |

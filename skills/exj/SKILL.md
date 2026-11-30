@@ -27,6 +27,7 @@ Identifique o resultado pedido e o contexto já fornecido. Quando um pedido envo
 | Refatorar código existente | `qualidade-codigo-java` | `refatorador-java` |
 | Otimizar SQL ou SGBD | `banco-de-dados-performance` | `especialista-banco-dados` |
 | Diagnosticar JPA ou Hibernate | `persistencia-jpa` | `especialista-banco-dados` |
+| Modelar ou acessar DynamoDB | `dynamodb-java` | `java-construtor`, `java-revisor` |
 | Auditar segurança de aplicação | `seguranca-aplicacao-java` | `engenheiro-seguranca` |
 | Configurar perfis, propriedades e segredos | `configuracao-java` | `java-construtor`, `java-revisor` |
 | Projetar topologia de nuvem | `cloud-architect` | `arquiteto-cloud` |

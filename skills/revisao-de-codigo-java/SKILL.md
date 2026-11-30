@@ -87,7 +87,7 @@ não é violação, prova) está na tabela "Regras verificáveis" da reference l
 | 8.3 | Cache | queda do cache no banco, TTL, serialização, entidade no cache, stampede, cache como fonte de decisão, `@EnableCaching` | Crítico / Importante | `CCH-*` | [checklist-cache](references/checklist-cache.md) |
 | 9 | Logs | sem dado sensível (Crítico), com contexto, nível coerente | Crítico / Importante | `OBS-LOG-01`, `OBS-LOG-02`, `OBS-LOG-03`, `OBS-LOG-04` | [checklist-logs-arquitetura](references/checklist-logs-arquitetura.md) |
 | 10 | Arquitetura | camada correta, dependência para dentro, recurso externo via `port/out`, `@Transactional` no use case, papel das portas | Importante / Crítico | `EST-CAM-01`, `EST-DEP-01`, `EST-PRT-01`, `EST-TRX-01`, `EST-PRT-02` | [checklist-logs-arquitetura](references/checklist-logs-arquitetura.md) |
-| 11 | Dados | N+1, `EAGER`, paginação em memória, auto-invocação transacional, unicidade por constraint, concorrência, réplica, migrations, orçamento de conexões, índice | Crítico / Importante | `DAD-*` | [checklist-dados](references/checklist-dados.md) |
+| 11 | Dados | N+1, `EAGER`, paginação em memória, auto-invocação transacional, unicidade por constraint, concorrência, réplica, migrations, orçamento de conexões, índice; DynamoDB (`Scan`, cursor, escrita condicional, batch, GSI, partição quente, PITR/TTL) | Crítico / Importante | `DAD-*` | [checklist-dados](references/checklist-dados.md) |
 | 12 | Segurança | injeção, senha, segredo, CORS, CSRF, headers, JWT, SSRF, IDOR, desserialização, CVEs | Crítico | `SEG-*` | [checklist-seguranca](references/checklist-seguranca.md) |
 | 13 | Observabilidade | cardinalidade, tipo de métrica, `traceparent`, alerta por burn rate | Importante | `OBS-CRD-01`, `OBS-MET-01`, `OBS-TRC-01`, `OBS-ALR-01` | [checklist-observabilidade](references/checklist-observabilidade.md) |
 | 14 | Runtime e AWS | probes, memória × heap, imagem, tag, shutdown, recursos; IAM, criptografia, S3, tags | Crítico / Importante | `JVM-*`, `AWS-*` | [checklist-runtime-cloud](references/checklist-runtime-cloud.md) |
@@ -165,7 +165,7 @@ reforçado.
 | [checklist-mensageria](references/checklist-mensageria.md) | Grupo 8.2: consumidor ou produtor SQS/SNS/Kafka — ack/offset, DLQ, outbox, replay, fan-out SNS → SQS |
 | [checklist-cache](references/checklist-cache.md) | Grupo 8.3: uso de cache — TTL, serialização, stampede, queda do cache |
 | [checklist-logs-arquitetura](references/checklist-logs-arquitetura.md) | Grupos 9–10: logs e camadas |
-| [checklist-dados](references/checklist-dados.md) | Grupo 11: diff com `@Entity`, `Repository`, `@Transactional`, migration ou pool |
+| [checklist-dados](references/checklist-dados.md) | Grupo 11: diff com `@Entity`, `Repository`, `@Transactional`, migration ou pool; adapter DynamoDB ou `aws_dynamodb_table` |
 | [checklist-seguranca](references/checklist-seguranca.md) | Grupo 12: consulta com entrada, senha, segredo, `SecurityFilterChain`, JWT, HTTP de saída, acesso por id |
 | [checklist-observabilidade](references/checklist-observabilidade.md) | Grupo 13: métricas, propagação de trace, regras de alerta |
 | [checklist-runtime-cloud](references/checklist-runtime-cloud.md) | Grupo 14: `Dockerfile`, manifests Kubernetes, IaC AWS |

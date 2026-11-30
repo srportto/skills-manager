@@ -26,7 +26,7 @@ Não presuma tecnologia que não aparece nas fontes; na dúvida, registre a hip�
 | 07 `RES` | dependência remota, fila ou executor | cliente HTTP, `resilience4j`, `@Async`, broker |
 | 08 `CON` | concorrência explícita | `ExecutorService`, `@Async`, `CompletableFuture`, virtual threads habilitadas |
 | 09 `JVM` | container | `Dockerfile`, manifests Kubernetes |
-| 10 `DAD` | persistência | `spring-boot-starter-data-jpa`, `jdbc`, driver PostgreSQL/MySQL, `software.amazon.awssdk:dynamodb` |
+| 10 `DAD` | persistência | `spring-boot-starter-data-jpa`, `jdbc`, driver PostgreSQL/MySQL, `software.amazon.awssdk:dynamodb`/`dynamodb-enhanced`, `aws_dynamodb_table` no IaC |
 | 11 `AWS`, 16 `CUS` | AWS | SDK AWS, Spring Cloud AWS, IaC AWS |
 | 15 `CRG` | serviço exposto | web ou consumidor de mensageria |
 
@@ -54,7 +54,9 @@ Dentro de uma ADR aplicável, a regra entra só se a tecnologia dela existe no a
 | `TST-INT-*` | banco ou broker |
 | `TST-MCK-*` | `spring-boot-starter-test` |
 | `CCH-*` | cache |
-| `DAD-*` | persistência relacional |
+| `DAD-*` | persistência relacional (exceto `DAD-DDB-*`) |
+| `DAD-DDB-*` | DynamoDB: `software.amazon.awssdk:dynamodb`/`dynamodb-enhanced` no build, `DynamoDbClient`/`DynamoDbEnhancedClient` no código ou `aws_dynamodb_table` no IaC |
+| `DAD-DDB-07` | `aws_dynamodb_table` no IaC do repositório |
 | `DAD-IDX-*`, `DAD-MIG-*` | persistência relacional **e** migrations versionadas |
 | `SEG-COR-*`, `SEG-CSR-*`, `SEG-HDR-*`, `SEG-ACL-*` | camada web |
 | `SEG-JWT-*` | JWT |
