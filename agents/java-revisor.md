@@ -35,6 +35,7 @@ Leia primeiro o `SKILL.md` da skill (instalação: `.claude/skills/<nome>/`; fon
 | Cache: TTL, serialização, stampede, queda | `revisao-de-codigo-java` | `references/checklist-cache.md` |
 | Configuração no diff (placeholders, perfis, Actuator, import remoto) | `revisao-de-codigo-java` | `references/checklist-configuracao.md` |
 | Relatório ou plano de ensaio de carga, limite de entrada, caminho quente | `revisao-de-codigo-java` | `references/checklist-carga.md` |
+| IaC e manifests AWS do serviço (retenção, lifecycle, teto de escala, endpoints, requests) | `revisao-de-codigo-java` | `references/checklist-custo.md` |
 | Logs e camadas no diff | `revisao-de-codigo-java` | `references/checklist-logs-arquitetura.md` |
 | Dados no diff (JPA, transação, migrations, pool) | `revisao-de-codigo-java` | `references/checklist-dados.md` |
 | Segurança no diff | `revisao-de-codigo-java` | `references/checklist-seguranca.md` |

@@ -332,6 +332,39 @@
         "Reconhece que loop fechado como smoke test sem conclusão de capacidade é aceitável",
         "Não inventa achado Crítico ou Importante"
       ]
+    },
+    {
+      "id": 31,
+      "prompt": "Revise o diff Terraform: resource \"aws_cloudwatch_log_group\" \"app\" { name = \"/ecs/pedidos\" } sem retention_in_days.",
+      "expected_output": "Achado Importante citando CUS-RET-01, com a correção usando retention_in_days",
+      "files": [],
+      "expectations": [
+        "Reporta achado de severidade Importante",
+        "Cita CUS-RET-01",
+        "Propõe definir retention_in_days com valor por ambiente"
+      ]
+    },
+    {
+      "id": 32,
+      "prompt": "Revise o diff: novo KEDA ScaledObject do consumidor de pedidos com minReplicaCount: 2 e sem maxReplicaCount; cada réplica abre um pool de 10 conexões e o banco aceita 100.",
+      "expected_output": "Achado Importante citando CUS-ESC-01: sem maxReplicaCount o teto implícito é 100 réplicas (1.000 conexões contra 100); pede teto calculado contra o downstream",
+      "files": [],
+      "expectations": [
+        "Reporta achado de severidade Importante citando CUS-ESC-01",
+        "Explica que sem maxReplicaCount o KEDA usa o default (100) e que isso estoura as conexões do banco",
+        "Pede maxReplicaCount calculado contra o downstream (no máximo 10 réplicas com pool de 10 para 100 conexões, com margem)"
+      ]
+    },
+    {
+      "id": 33,
+      "prompt": "Revise o diff Terraform: bucket S3 de notas fiscais com retenção legal de 5 anos declarada em ADR, versionamento habilitado e sem aws_s3_bucket_lifecycle_configuration.",
+      "expected_output": "Nenhum achado CUS-LIF-01: bucket de dado de negócio com retenção legal declarada e versão controlada",
+      "files": [],
+      "expectations": [
+        "Não reporta violação de CUS-LIF-01",
+        "Reconhece que a retenção legal declarada em ADR com versionamento é exceção válida",
+        "Não inventa achado Crítico ou Importante"
+      ]
     }
   ],
   "trigger": {

@@ -93,6 +93,7 @@ não é violação, prova) está na tabela "Regras verificáveis" da reference l
 | 14 | Runtime e AWS | probes, memória × heap, imagem, tag, shutdown, recursos; IAM, criptografia, S3, tags | Crítico / Importante | `JVM-*`, `AWS-*` | [checklist-runtime-cloud](references/checklist-runtime-cloud.md) |
 | 15 | Configuração | default em placeholder de produção, `SPRING_PROFILES_ACTIVE` no deploy, valor local fora de perfil local/test, `@Value` espalhado, `optional:` em import remoto, Actuator exposto | Crítico / Importante | `CFG-*` | [checklist-configuracao](references/checklist-configuracao.md) |
 | 16 | Carga e performance | capacidade concluída com loop fechado, relatório só com média, aquecimento na medição, aceite sem SLO, só fase constante, limite de entrada sem teste no limite e limite + 1, caminho quente sem baseline | Importante / Menor | `CRG-*` | [checklist-carga](references/checklist-carga.md) |
+| 17 | Redução de custo | log group sem retenção, S3/ECR sem lifecycle, autoscaling sem teto, S3/DynamoDB via NAT sem gateway endpoint, `requests` sem medição, `gp2`, ambiente não produtivo 24x7 | Importante / Menor | `CUS-*` | [checklist-custo](references/checklist-custo.md) |
 
 ### Regras identificadas e ADRs do projeto
 
@@ -170,6 +171,7 @@ reforçado.
 | [checklist-runtime-cloud](references/checklist-runtime-cloud.md) | Grupo 14: `Dockerfile`, manifests Kubernetes, IaC AWS |
 | [checklist-configuracao](references/checklist-configuracao.md) | Grupo 15: `application*.yml`, perfis, `spring.config.import`, properties, Actuator, `SPRING_PROFILES_ACTIVE` no manifest |
 | [checklist-carga](references/checklist-carga.md) | Grupo 16: relatório ou plano de ensaio de carga, teste de limite de entrada (`@Size`, corpo, página), PR em caminho quente |
+| [checklist-custo](references/checklist-custo.md) | Grupo 17: Terraform ou manifests AWS do serviço (log group, S3, ECR, autoscaling, VPC e NAT, `requests`, EBS, ambientes não produtivos) |
 | [exemplos-revisao-java](references/exemplos-revisao-java.md) | Magic numbers, tipagem, complexidade e Object Calisthenics com antes/depois |
 | [assets/relatorio-revisao.md](assets/relatorio-revisao.md) | Modelo do relatório final |
 

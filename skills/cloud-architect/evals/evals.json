@@ -23,6 +23,17 @@
         "Soma limites e quotas entre todas as réplicas e ambientes da mesma conta",
         "Não trata TTL baixo de DNS como garantia de failover rápido"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Reduza o custo AWS deste serviço. O Terraform tem aws_cloudwatch_log_group sem retention_in_days, um bucket de logs de acesso sem lifecycle e o HPA do Deployment tem maxReplicas: 50 copiado de outro serviço, sem conta contra o banco.",
+      "expected_output": "Prioriza o que está no repositório: retention_in_days no log group, lifecycle no bucket de logs e maxReplicas recalculado contra o downstream, com forma de medir por tag de alocação; não propõe compra de savings plan como mudança de código",
+      "files": [],
+      "expectations": [
+        "Prioriza retenção do log group, lifecycle do bucket e teto de escala (maxReplicas) como mudanças no repositório",
+        "Indica como medir o efeito, com Cost Explorer por tag de alocação ou budget com alerta",
+        "Não propõe compra de savings plan ou reserva como mudança de código do serviço"
+      ]
     }
   ],
   "trigger": {

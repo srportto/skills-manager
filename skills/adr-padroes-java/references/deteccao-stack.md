@@ -67,6 +67,13 @@ Dentro de uma ADR aplicável, a regra entra só se a tecnologia dela existe no a
 | `CFG-ACT-*` | Actuator |
 | `CRG-*` | serviço exposto (web ou consumidor de mensageria) |
 | `CRG-REG-*` | módulo ou perfil de carga versionado no repositório |
+| `CUS-*` | IaC AWS (Terraform, CloudFormation) ou manifests no repositório |
+| `CUS-RET-*` | log group no IaC |
+| `CUS-LIF-*` | S3 ou ECR no IaC |
+| `CUS-NAT-*` | VPC ou NAT no IaC |
+| `CUS-ESC-*`, `CUS-RSZ-*` | autoscaling ou manifests Kubernetes |
+| `CUS-EBS-*` | volume EBS no IaC |
+| `CUS-NPR-*` | mais de um ambiente no IaC |
 | `AWS-S3-*` | S3 |
 | demais (ex.: `ERR-CAT-*`, `ERR-EXC-*`, `QCJ-*`, `TST-EVD-*`) | sempre que a ADR for aplicável |
 

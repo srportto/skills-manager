@@ -163,7 +163,7 @@ comum.
 ## Gotchas
 
 - TTL baixo de DNS não garante failover rápido: caches de resolvers e clientes o ignoram.
-- Autoscaling sem teto coerente com o downstream derruba o banco ou estoura quota de API.
+- Autoscaling sem teto coerente com o downstream derruba o banco ou estoura quota de API (`CUS-ESC-01`).
 - Multi-região sem custo e consistência de dados explícitos é complexidade sem ganho (YAGNI).
 - Peering/conectividade precisa estar `Active` antes do cutover; validar, não presumir.
 - Exemplos de `references/padroes-cloud.md` são ponto de partida: CIDRs e escopos de IAM devem ser ajustados.
@@ -177,6 +177,7 @@ comum.
 | `references/gcp.md` | Compute Engine, Cloud Storage, BigQuery |
 | `references/multi-cloud.md` | Camadas de abstração, portabilidade, lock-in |
 | `references/cost.md` | Reserved/spot, right-sizing, FinOps |
+| `references/custo-por-servico.md` | Revisar ou reduzir o custo AWS do repositório de um serviço (IaC e manifests): retenção de logs, lifecycle, teto de escala, endpoints, right-sizing |
 | `references/padroes-cloud.md` | Exemplos prontos: IAM least-privilege, VPC pública/privada, auto-scaling, análise de custo |
 
 ## Quem aplica o quê

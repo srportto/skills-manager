@@ -26,6 +26,7 @@ Leia primeiro o `SKILL.md` da skill (instalação: `.claude/skills/<nome>/`; fon
 | Provedor AWS / Azure / GCP | `cloud-architect` | `references/aws.md`, `references/azure.md`, `references/gcp.md` |
 | Multi-cloud e padrões de nuvem | `cloud-architect` | `references/multi-cloud.md`, `references/padroes-cloud.md` |
 | Custo / FinOps | `cloud-architect` | `references/cost.md` |
+| Custo do repositório de um serviço | `cloud-architect` | `references/custo-por-servico.md` |
 | Caminho do tráfego (DNS, LB, CDN) | `design-system-architecture` | `references/rede-trafego.md` |
 | Capacidade e SLO | `design-system-architecture` | `references/capacidade-slos.md` |
 | Deploy da aplicação | `devops-cicd` | `references/kubernetes-manifests.md`, `references/pipeline-ci.md` |

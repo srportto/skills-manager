@@ -73,6 +73,9 @@ class RegrasVerificaveisTest {
             "CFG-DEF-01", "CFG-PRF-01", "CFG-LOC-01", "CFG-PRP-01", "CFG-IMP-01", "CFG-ACT-01");
     private static final List<String> REGISTRO_FASE2_CRG = List.of(
             "CRG-GER-01", "CRG-PCT-01", "CRG-WRM-01", "CRG-SLO-01", "CRG-PER-01", "CRG-BND-01", "CRG-REG-01");
+    /** Fase 2 — redução de custo (design da change fase2-reducao-custo, D2). */
+    private static final List<String> REGISTRO_FASE2_CUS = List.of(
+            "CUS-RET-01", "CUS-LIF-01", "CUS-ESC-01", "CUS-NAT-01", "CUS-RSZ-01", "CUS-EBS-01", "CUS-NPR-01");
 
     /** Único lugar onde uma regra pode ser definida (design D1 da change adrs-fase1-codigo-estrutura). */
     static final String REGISTRO = "skills/revisao-de-codigo-java/references/";
@@ -162,6 +165,9 @@ class RegrasVerificaveisTest {
         }
         for (String id : REGISTRO_FASE2_CRG) {
             if (!definidos.contains(id)) erros.add("registro da fase 2 (CRG) sem definição: " + id);
+        }
+        for (String id : REGISTRO_FASE2_CUS) {
+            if (!definidos.contains(id)) erros.add("registro da fase 2 (CUS) sem definição: " + id);
         }
         for (Path arquivo : arquivosVarridos()) {
             var m = ID_CITADO.matcher(Catalogo.ler(arquivo));
