@@ -91,8 +91,8 @@ não é violação, prova) está na tabela "Regras verificáveis" da reference l
 | 12 | Segurança | injeção, senha, segredo, CORS, CSRF, headers, JWT, SSRF, IDOR, desserialização, CVEs | Crítico | `SEG-*` | [checklist-seguranca](references/checklist-seguranca.md) |
 | 13 | Observabilidade | cardinalidade, tipo de métrica, `traceparent`, alerta por burn rate | Importante | `OBS-CRD-01`, `OBS-MET-01`, `OBS-TRC-01`, `OBS-ALR-01` | [checklist-observabilidade](references/checklist-observabilidade.md) |
 | 14 | Runtime e AWS | probes, memória × heap, imagem, tag, shutdown, recursos; IAM, criptografia, S3, tags | Crítico / Importante | `JVM-*`, `AWS-*` | [checklist-runtime-cloud](references/checklist-runtime-cloud.md) |
-| [checklist-configuracao](references/checklist-configuracao.md) | Grupo 15: `application*.yml`, perfis, `spring.config.import`, properties, Actuator, `SPRING_PROFILES_ACTIVE` no manifest |
 | 15 | Configuração | default em placeholder de produção, `SPRING_PROFILES_ACTIVE` no deploy, valor local fora de perfil local/test, `@Value` espalhado, `optional:` em import remoto, Actuator exposto | Crítico / Importante | `CFG-*` | [checklist-configuracao](references/checklist-configuracao.md) |
+| 16 | Carga e performance | capacidade concluída com loop fechado, relatório só com média, aquecimento na medição, aceite sem SLO, só fase constante, limite de entrada sem teste no limite e limite + 1, caminho quente sem baseline | Importante / Menor | `CRG-*` | [checklist-carga](references/checklist-carga.md) |
 
 ### Regras identificadas e ADRs do projeto
 
@@ -168,6 +168,8 @@ reforçado.
 | [checklist-seguranca](references/checklist-seguranca.md) | Grupo 12: consulta com entrada, senha, segredo, `SecurityFilterChain`, JWT, HTTP de saída, acesso por id |
 | [checklist-observabilidade](references/checklist-observabilidade.md) | Grupo 13: métricas, propagação de trace, regras de alerta |
 | [checklist-runtime-cloud](references/checklist-runtime-cloud.md) | Grupo 14: `Dockerfile`, manifests Kubernetes, IaC AWS |
+| [checklist-configuracao](references/checklist-configuracao.md) | Grupo 15: `application*.yml`, perfis, `spring.config.import`, properties, Actuator, `SPRING_PROFILES_ACTIVE` no manifest |
+| [checklist-carga](references/checklist-carga.md) | Grupo 16: relatório ou plano de ensaio de carga, teste de limite de entrada (`@Size`, corpo, página), PR em caminho quente |
 | [exemplos-revisao-java](references/exemplos-revisao-java.md) | Magic numbers, tipagem, complexidade e Object Calisthenics com antes/depois |
 | [assets/relatorio-revisao.md](assets/relatorio-revisao.md) | Modelo do relatório final |
 

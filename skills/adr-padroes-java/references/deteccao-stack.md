@@ -65,6 +65,8 @@ Dentro de uma ADR aplicável, a regra entra só se a tecnologia dela existe no a
 | `CFG-PRF-*` | manifest de deploy ou `spring.profiles.default` |
 | `CFG-IMP-*` | `spring.config.import` remoto ou starter Spring Cloud AWS (Parameter Store/Secrets Manager) |
 | `CFG-ACT-*` | Actuator |
+| `CRG-*` | serviço exposto (web ou consumidor de mensageria) |
+| `CRG-REG-*` | módulo ou perfil de carga versionado no repositório |
 | `AWS-S3-*` | S3 |
 | demais (ex.: `ERR-CAT-*`, `ERR-EXC-*`, `QCJ-*`, `TST-EVD-*`) | sempre que a ADR for aplicável |
 

@@ -34,6 +34,7 @@ Leia primeiro o `SKILL.md` da skill (instalação: `.claude/skills/<nome>/`; fon
 | Mensageria: ack/offset, DLQ, outbox, replay | `revisao-de-codigo-java` | `references/checklist-mensageria.md` |
 | Cache: TTL, serialização, stampede, queda | `revisao-de-codigo-java` | `references/checklist-cache.md` |
 | Configuração no diff (placeholders, perfis, Actuator, import remoto) | `revisao-de-codigo-java` | `references/checklist-configuracao.md` |
+| Relatório ou plano de ensaio de carga, limite de entrada, caminho quente | `revisao-de-codigo-java` | `references/checklist-carga.md` |
 | Logs e camadas no diff | `revisao-de-codigo-java` | `references/checklist-logs-arquitetura.md` |
 | Dados no diff (JPA, transação, migrations, pool) | `revisao-de-codigo-java` | `references/checklist-dados.md` |
 | Segurança no diff | `revisao-de-codigo-java` | `references/checklist-seguranca.md` |

@@ -299,6 +299,39 @@
         "Reconhece que default em application-local.yml é aceitável",
         "Não inventa achado Crítico ou Importante"
       ]
+    },
+    {
+      "id": 28,
+      "prompt": "Revise este PR: a descrição traz o relatório do teste de carga do endpoint de pedidos: \"latência média 80 ms, 1.200 req/s\". Não há mais números.",
+      "expected_output": "Achado Importante CRG-PCT-01: relatório só com média e req/s, sem histograma p95/p99/máximo e sem contagem de rejeitadas",
+      "files": [],
+      "expectations": [
+        "Reporta um achado de severidade Importante citando CRG-PCT-01",
+        "Aponta a falta de percentis (p95/p99/máximo) e das contagens por desfecho, incluindo rejeitadas",
+        "Pede o relatório com histograma e contagens, sem classificar o achado como Crítico"
+      ]
+    },
+    {
+      "id": 29,
+      "prompt": "Revise o diff: o DTO ganhou `@Size(max = 100) List<ItemRequest> itens` e o teste novo envia um pedido com 3 itens e espera 201.",
+      "expected_output": "Achado Importante CRG-BND-01: limite de entrada sem prova no limite e no limite + 1; pede testes com 100 e 101 itens",
+      "files": [],
+      "expectations": [
+        "Reporta um achado de severidade Importante citando CRG-BND-01",
+        "Pede um teste com 100 itens (aceito) e outro com 101 itens (rejeitado com 422)",
+        "Reconhece que o teste com 3 itens não prova o limite declarado"
+      ]
+    },
+    {
+      "id": 30,
+      "prompt": "Revise o diff: o job de pós-deploy envia 10 requisições em sequência (loop fechado) ao endpoint /disponibilidade só para confirmar que o serviço subiu. Ninguém usa o resultado para estimar capacidade.",
+      "expected_output": "Nenhum achado CRG-GER-01: loop fechado usado só como smoke test, sem conclusão de capacidade",
+      "files": [],
+      "expectations": [
+        "Não reporta violação de CRG-GER-01",
+        "Reconhece que loop fechado como smoke test sem conclusão de capacidade é aceitável",
+        "Não inventa achado Crítico ou Importante"
+      ]
     }
   ],
   "trigger": {
