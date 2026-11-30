@@ -4,10 +4,10 @@
     {
       "id": 1,
       "prompt": "Gere as ADRs de padrão deste serviço. O pom.xml tem spring-boot-starter-web, spring-kafka e spring-boot-starter-data-jpa com driver PostgreSQL; não há SQS, SNS nem Redis.",
-      "expected_output": "ADR de mensageria só com regras de Kafka e comuns a brokers; nenhuma regra MSG-SQS citada (nem em gatilhos); ERR-MSG-01 na ADR de erro nas bordas; cache e custo como não aplicáveis por falta de gatilho; o índice não lista nenhuma ADR pendente no catálogo (a ADR 16, CUS, é não aplicável por falta de AWS); a ADR 15 (CRG) é gerada; ADR 02 (CFG) gerada a partir de configuracao-java",
+      "expected_output": "ADR de mensageria só com regras de Kafka e comuns a brokers; nenhuma regra MSG-SQS nem MSG-SNS citada (nem em gatilhos); ERR-MSG-01 na ADR de erro nas bordas; cache e custo como não aplicáveis por falta de gatilho; o índice não lista nenhuma ADR pendente no catálogo (a ADR 16, CUS, é não aplicável por falta de AWS); a ADR 15 (CRG) é gerada; ADR 02 (CFG) gerada a partir de configuracao-java",
       "files": [],
       "expectations": [
-        "A ADR de mensageria não cita MSG-SQS-01 nem outro ID MSG-SQS com número, nem em exemplos ou gatilhos (curinga MSG-SQS-* para adoção futura é permitido)",
+        "A ADR de mensageria não cita MSG-SQS-01 nem outro ID MSG-SQS ou MSG-SNS com número, nem em exemplos ou gatilhos (curingas MSG-SQS-* e MSG-SNS-* para adoção futura são permitidos)",
         "A ADR de mensageria inclui MSG-ACK-01 e MSG-VOO-01; ERR-MSG-01 aparece na ADR de erro nas bordas",
         "O índice lista a ADR 06 (cache) e a ADR 16 (custo) como não aplicáveis, com o motivo",
         "O índice não lista nenhuma ADR pendente no catálogo (a ADR 16, CUS, é não aplicável por falta de AWS); a ADR 15 (CRG) é gerada, assim como a ADR 02 (CFG)",
@@ -139,6 +139,17 @@
         "A ADR 16 é gerada e não aparece como pendente no catálogo",
         "A ADR 16 inclui CUS-RET-01",
         "A ADR 16 não cita pelo ID exato CUS-NAT-01 nem CUS-EBS-01, por falta de VPC e de EBS no repositório"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Gere as ADRs de padrão para um serviço consumidor cujo Terraform declara a fila SQS faturamento-pedidos (com DLQ e redrive_policy), a aws_sqs_queue_policy e uma aws_sns_topic_subscription com protocol = \"sqs\" no tópico standard pedido-eventos, lido por data \"aws_sns_topic\". O pom.xml tem spring-cloud-aws-starter-sqs.",
+      "expected_output": "ADR 05 (mensageria) gerada com MSG-SNS-01 e MSG-SQS-01; sem citar MSG-SNS-05 pelo ID exato, porque o tópico é standard",
+      "files": [],
+      "expectations": [
+        "A ADR 05 é gerada e não aparece como pendente no catálogo",
+        "A ADR 05 inclui MSG-SNS-01 e MSG-SQS-01",
+        "A ADR 05 não cita pelo ID exato MSG-SNS-05, por falta de tópico FIFO no repositório"
       ]
     }
   ],

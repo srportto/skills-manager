@@ -21,7 +21,7 @@ Não presuma tecnologia que não aparece nas fontes; na dúvida, registre a hip�
 | 01 `QCJ`, 03 `EST`, 12 `OBS`, 13 `SEG`, 14 `TST` | sempre (projeto Java) | — |
 | 02 `CFG` | sempre | `application*.yml`, `spring-cloud-aws-starter-parameter-store` |
 | 04 `ERR` | web **ou** mensageria | `spring-boot-starter-web`/`webmvc`/`webflux`; dependências de mensageria |
-| 05 `MSG` | mensageria | `spring-kafka`, `kafka-clients`, `spring-cloud-aws-starter-sqs`, `software.amazon.awssdk:sqs`/`sns` |
+| 05 `MSG` | mensageria | `spring-kafka`, `kafka-clients`, `spring-cloud-aws-starter-sqs`/`sns`, `software.amazon.awssdk:sqs`/`sns`, `aws_sns_topic`/`aws_sns_topic_subscription` no IaC |
 | 06 `CCH` | cache | `spring-boot-starter-data-redis`, `spring-boot-starter-cache`, Caffeine |
 | 07 `RES` | dependência remota, fila ou executor | cliente HTTP, `resilience4j`, `@Async`, broker |
 | 08 `CON` | concorrência explícita | `ExecutorService`, `@Async`, `CompletableFuture`, virtual threads habilitadas |
@@ -40,7 +40,9 @@ Dentro de uma ADR aplicável, a regra entra só se a tecnologia dela existe no a
 |---|---|
 | `MSG-SQS-*` | SQS |
 | `MSG-KAF-*` | Kafka |
-| `MSG-SNS-*` | SNS |
+| `MSG-SNS-*` | SNS: `aws_sns_topic`, `aws_sns_topic_subscription` no IaC ou `SnsClient`/`SnsTemplate` no código (consumidor que só tem a assinatura também conta) |
+| `MSG-SNS-01` a `MSG-SNS-04` | assinatura SQS em tópico SNS (`aws_sns_topic_subscription` com `protocol = "sqs"`) no IaC do repositório |
+| `MSG-SNS-05` | tópico SNS FIFO (`fifo_topic = true`, nome `.fifo`) |
 | `MSG-ACK-*`, `MSG-VOO-*`, `MSG-DSC-*`, `MSG-RPL-*`, `ERR-MSG-*` | qualquer broker consumido pela aplicação |
 | `MSG-OUT-*` | broker publicado pela aplicação **e** banco |
 | `RES-EVL-*` | stack reativa (WebFlux, Reactor) |

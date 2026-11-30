@@ -1,6 +1,6 @@
-# Checklist 8.2 — Mensageria (ack/offset, DLQ, outbox, replay)
+# Checklist 8.2 — Mensageria (ack/offset, DLQ, outbox, replay, SNS)
 
-Leia este arquivo ao revisar consumidor ou produtor de SQS/Kafka: momento do ack/commit, DLQ e quarentena, trabalho em voo, chave de partição, outbox e replay. O mecanismo (como aplicar) está em [mensageria-sqs-kafka](../../mensageria-sqs-kafka/SKILL.md).
+Leia este arquivo ao revisar consumidor ou produtor de SQS/SNS/Kafka: momento do ack/commit, DLQ e quarentena, trabalho em voo, chave de partição, outbox, replay e fan-out SNS → SQS (assinatura, policy da fila, filtro, FIFO). O mecanismo (como aplicar) está em [mensageria-sqs-kafka](../../mensageria-sqs-kafka/SKILL.md).
 
 ## Regras verificáveis
 
@@ -21,6 +21,12 @@ mantém o prefixo `ERR` (ADR de erro nas bordas) e é revisado aqui, junto com a
 | `MSG-OUT-01` | Evento de domínio é gravado na outbox na mesma transação do efeito e publicado por um relay | DEVE | Crítico | não | `kafkaTemplate.send`/`sqsTemplate.send`/`publish` dentro ou logo depois de `@Transactional` que grava o efeito, sem tabela de outbox | Evento sem efeito local a proteger (comando puro repassado); publicação como único efeito da operação | `PublicadorOutboxTest` |
 | `MSG-OUT-02` | Relay da outbox não segura conexão do banco durante a publicação e remove publicados após a retenção | DEVERIA | Importante | sim | publicação ao broker dentro da transação que mantém o `SELECT` aberto; outbox sem rotina de limpeza ou arquivamento | Lote pequeno com publicação fora da transação (selecionar, soltar, publicar, marcar) | `PublicadorOutboxTest` |
 | `MSG-RPL-01` | Replay de DLQ/DLT só após a correção da causa, em taxa limitada, com destino saudável e idempotência | DEVERIA | Importante | não | redrive em massa (`StartMessageMoveTask` sem `MaxNumberOfMessagesPerSecond`, laço sem limite de taxa) | Reprocessamento manual unitário investigado | Prova de replay em taxa limitada (`ReplayControlado`) |
+| `MSG-SNS-01` | Assinatura SQS de tópico SNS tem DLQ própria (`redrive_policy` na assinatura) | DEVE | Crítico | não | `aws_sns_topic_subscription` com `protocol = "sqs"` sem `redrive_policy`; `Subscribe` sem atributo `RedrivePolicy` | Assinatura de protocolo que não entrega a fila (HTTP com retry próprio documentado) | `terraform plan` com a `redrive_policy`; IT com fila sem permissão: mensagem chega à DLQ da assinatura |
+| `MSG-SNS-02` | Policy da fila aceita `sns:SendMessage` só do tópico assinado (`aws:SourceArn`) | DEVERIA | Importante | não | `aws_sqs_queue_policy` com principal `sns.amazonaws.com` sem condição `aws:SourceArn`; `Principal: "*"` | Fila consumida só dentro da conta, sem principal de serviço | `terraform plan`/Access Analyzer sem acesso amplo |
+| `MSG-SNS-03` | Filtrar por `filter_policy` na assinatura em vez de receber tudo e descartar no consumidor | DEVERIA | Importante | sim | listener que lê o tipo do evento e confirma sem processar os tipos que não interessam; assinatura sem `filter_policy` com consumidor que ignora tipos | Consumidor que processa todos os tipos publicados no tópico | `terraform plan` com a `filter_policy`; IT que publica tipo não assinado e verifica fila vazia |
+| `MSG-SNS-04` | Formato entregue coerente com a desserialização: `raw_message_delivery = true` ou desembrulho explícito do envelope | DEVERIA | Importante | não | assinatura sem `raw_message_delivery` (default `false`) e consumidor que desserializa o corpo direto no evento de domínio | Consumidor que desembrulha o envelope (`Message`, `MessageAttributes`) por um adapter dedicado | IT que publica no tópico e lê o evento na fila |
+| `MSG-SNS-05` | Tópico FIFO publica com `MessageGroupId` = id de negócio da ordem e deduplicação definida | DEVERIA | Importante | sim | `MessageGroupId` constante ou aleatório; FIFO sem `MessageDeduplicationId` nem `content_based_deduplication` | Tópico standard sem relação de ordem declarada no contrato | IT que publica eventos do mesmo agregado e verifica ordem na fila FIFO |
+| `MSG-SNS-06` | Fila, DLQ, assinatura e policy da fila no repositório do consumidor; o produtor só declara o tópico | DEVERIA | Importante | sim | IaC do produtor criando `aws_sqs_queue`/`aws_sns_topic_subscription` de outro serviço; consumidor sem a assinatura no próprio IaC | Plataforma central de mensageria com dono e processo documentados | Revisão do IaC: recursos de cada lado no repositório dono |
 
 ## Onde está o mecanismo
 
@@ -32,3 +38,4 @@ mantém o prefixo `ERR` (ADR de erro nas bordas) e é revisado aqui, junto com a
 - DLQ (`MSG-SQS-01`): [sqs-dlq-redrive](../../mensageria-sqs-kafka/references/sqs-dlq-redrive.md).
 - Outbox e replay (`MSG-OUT-01`, `MSG-OUT-02`, `MSG-RPL-01`):
   [idempotencia-outbox-replay-java](../../mensageria-sqs-kafka/references/idempotencia-outbox-replay-java.md).
+- Publicação e fan-out SNS → SQS (`MSG-SNS-01` a `MSG-SNS-06`): [sns-fanout](../../mensageria-sqs-kafka/references/sns-fanout.md).

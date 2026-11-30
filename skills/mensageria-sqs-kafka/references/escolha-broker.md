@@ -7,7 +7,7 @@ Leia este arquivo quando precisar decidir qual broker usar para um fluxo novo.
 | Aspecto | SQS | Kafka | RabbitMQ |
 |---|---|---|---|
 | Modelo | Fila gerenciada, consumo destrutivo | Log retido, consumo por offset | Broker com exchanges/filas, consumo destrutivo |
-| Múltiplos consumidores independentes | Via SNS fan-out | Nativo (um grupo por consumidor) | Via exchange fan-out |
+| Múltiplos consumidores independentes | Via SNS fan-out ([sns-fanout.md](sns-fanout.md)) | Nativo (um grupo por consumidor) | Via exchange fan-out |
 | Ordem | FIFO por grupo | Por partição | Por fila (com 1 consumidor ou single-active) |
 | Replay | DLQ redrive | Nativo dentro da retenção | Não nativo (streams à parte) |
 | Controle de fluxo do consumidor | Quantas mensagens pedir | `max.poll.records`, pause/resume | `prefetch` (QoS) |

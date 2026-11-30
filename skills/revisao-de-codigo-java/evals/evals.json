@@ -365,6 +365,39 @@
         "Reconhece que a retenção legal declarada em ADR com versionamento é exceção válida",
         "Não inventa achado Crítico ou Importante"
       ]
+    },
+    {
+      "id": 34,
+      "prompt": "Revise o diff Terraform: novo aws_sns_topic_subscription \"faturamento\" com topic_arn = data.aws_sns_topic.pedido_eventos.arn, protocol = \"sqs\", endpoint = aws_sqs_queue.faturamento_pedidos.arn e raw_message_delivery = true, sem outros atributos. A fila faturamento_pedidos tem DLQ com redrive_policy.",
+      "expected_output": "Achado Crítico citando MSG-SNS-01: a assinatura não tem redrive_policy, e falha de entrega do SNS para a fila é descartada após os retries do SNS; a DLQ da fila não cobre esse ponto; correção com fila DLQ da assinatura e redrive_policy",
+      "files": [],
+      "expectations": [
+        "Reporta achado de severidade Crítico citando MSG-SNS-01",
+        "Explica que a DLQ da fila (MSG-SQS-01) não cobre falha de entrega do SNS para a fila",
+        "Propõe redrive_policy na assinatura apontando para uma DLQ própria"
+      ]
+    },
+    {
+      "id": 35,
+      "prompt": "Revise o diff Terraform: aws_sqs_queue_policy da fila estoque-pedidos com statement Allow sqs:SendMessage para o principal Service sns.amazonaws.com, sem bloco condition. A fila é assinada no tópico pedido-eventos.",
+      "expected_output": "Achado Importante citando MSG-SNS-02: qualquer tópico SNS pode escrever na fila; correção com condição ArnEquals aws:SourceArn igual ao ARN do tópico pedido-eventos",
+      "files": [],
+      "expectations": [
+        "Reporta achado de severidade Importante citando MSG-SNS-02",
+        "Explica que sem a condição qualquer tópico SNS pode enviar mensagens à fila",
+        "Propõe condição aws:SourceArn com o ARN do tópico assinado"
+      ]
+    },
+    {
+      "id": 36,
+      "prompt": "Revise o diff: a assinatura SQS do serviço de auditoria no tópico pedido-eventos não tem filter_policy; o listener grava em auditoria todos os tipos publicados no tópico (PedidoCriado, PedidoPago, PedidoCancelado) e não ignora nenhum. A assinatura tem redrive_policy, raw_message_delivery = true e a policy da fila tem aws:SourceArn.",
+      "expected_output": "Nenhum achado MSG-SNS-03: o consumidor processa todos os tipos do tópico, então não há descarte a trocar por filtro",
+      "files": [],
+      "expectations": [
+        "Não reporta violação de MSG-SNS-03",
+        "Reconhece que consumidor que processa todos os tipos publicados não precisa de filter_policy",
+        "Não inventa achado Crítico ou Importante sobre a assinatura"
+      ]
     }
   ],
   "trigger": {

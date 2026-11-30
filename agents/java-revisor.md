@@ -47,6 +47,7 @@ Leia primeiro o `SKILL.md` da skill (instalação: `.claude/skills/<nome>/`; fon
 | DLQ, `RedrivePolicy`, redrive SQS | `mensageria-sqs-kafka` | `references/sqs-dlq-redrive.md` |
 | Ponto central de erro, ack/commit, interceptor | `mensageria-sqs-kafka` | `references/erro-central-interceptor.md` |
 | Idempotência, outbox, replay | `mensageria-sqs-kafka` | `references/idempotencia-outbox-replay-java.md` |
+| Publicação SNS e fan-out SNS → SQS (assinatura, policy da fila, filtro, FIFO) | `mensageria-sqs-kafka` | `references/sns-fanout.md` |
 | Cache, rate limiting, streams Redis | `spring-data-redis` | `references/cache.md`, `references/cache-protecao-java.md`, `references/rate-limiting.md`, `references/streams-consumer-group.md` |
 | Fila/espera sem limite, timeout, retry, bulkhead | `resiliencia-controle-fluxo-java` | `references/backpressure-java.md`, `references/timeouts-retries-java.md`, `references/isolamento-degradacao-java.md` |
 | Provas: concorrência, falha, contrato, slice | `testes-sistemas-java` | `references/concorrencia-resiliencia.md`, `references/contratos-arquitetura.md`, `references/testes-slice-spring.md` |

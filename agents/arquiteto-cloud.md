@@ -48,7 +48,9 @@ suas quotas, número máximo de réplicas, orçamento mensal.
   APIs gerenciadas, throughput de filas, IPs; o que acontece ao atingi-los.
 - **Isolamento:** contas/projetos por ambiente; bulkhead de infraestrutura por tenant/carga quando a criticidade
   exigir; quotas compartilhadas como ponto de falha comum.
-- **IAM least-privilege**, encryption at rest/in transit, segredos em secret manager.
+- **IAM least-privilege**, encryption at rest/in transit, segredos em secret manager. Fan-out SNS → SQS: policy da
+  fila restrita ao tópico (`aws:SourceArn`, `MSG-SNS-02`), DLQ da assinatura e KMS liberado para o SNS —
+  `mensageria-sqs-kafka/references/sns-fanout.md`.
 - **Disponibilidade e DR derivados do SLO/RTO/RPO** — multi-AZ/multi-região justificados por requisito, com custo e
   consistência de dados explícitos; DR testado.
 - **FinOps:** tags, right-sizing, reservas/spot com encerramento gracioso.
