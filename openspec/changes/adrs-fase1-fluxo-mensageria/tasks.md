@@ -30,4 +30,5 @@
   - 2026-11-30: `Tests run: 50, Failures: 0, Errors: 0, Skipped: 0` — BUILD SUCCESS. RED anterior: 24 IDs do grupo 1b sem definição; `PadraoAnthropicTest` acusou os checklists novos sem 'quando ler' até a 2.4.
   - 4.3: nenhum eval referencia as linhas movidas; sem ajuste.
 - [x] 5.2 Commits no padrão `tipo(escopo): resumo` (sem o rename `tangodown-out/` do usuário)
-- [ ] 5.3 Rodar `/exj:av` nos casos novos (4.1, 4.2) em Sonnet 5.5 medium e registrar o placar
+- [x] 5.3 Rodar `/exj:av` nos casos novos (4.1, 4.2) em Sonnet 5.5 medium e registrar o placar
+  - 2026-11-30: REV-14 a REV-18 e ADR-08, 2 execuções em Sonnet 5.5 medium: 12/12 e 11/12 (23/24, 95,8%), sem zeros. Nota 1 só em REV-18-2 (achados inventados sobre configuração não exibida; variação do executor). Detalhe em `docs/catalogo/avaliacoes/2026-11-30-grupo1b/pontuacao.md`.

@@ -54,6 +54,8 @@ O reteste de A01 motivou uma regra explícita de cálculo da drenagem pós-pico 
 
 **Rodada de 2026-11-30 (change `adrs-fase1-codigo-estrutura`):** 6 casos novos — REV-09 a REV-13 de `revisao-de-codigo-java` e ADR-07 de `adr-padroes-java` —, duas execuções independentes (Opus) e avaliador distinto (Sonnet). Original: 11/12 por execução (22/24, 91,7%), sem zeros; ADR-07 com nota 1 nas duas execuções por citar o ID exato de regra de web ausente em nota de exclusão. Após a correção do gotcha em `adr-padroes-java/SKILL.md` (exclusão só com curinga), reteste de ADR-07 em Sonnet: 2 e 2, total final 24/24 (100%). Saídas e notas em [`avaliacoes/2026-11-30/`](avaliacoes/2026-11-30/), pontuação em [`pontuacao.md`](avaliacoes/2026-11-30/pontuacao.md).
 
+**Rodada de 2026-11-30, grupo 1b (change `adrs-fase1-fluxo-mensageria`):** 6 casos novos — REV-14 a REV-18 de `revisao-de-codigo-java` e ADR-08 de `adr-padroes-java` —, duas execuções independentes e avaliador distinto, todos em Sonnet 5.5 (esforço medium). Resultado: 12/12 e 11/12 (23/24, 95,8%), sem zeros; a única nota 1 (REV-18, execução 2) abriu achados Importantes sobre configuração não exibida, tratada como variação do executor. Saídas e notas em [`avaliacoes/2026-11-30-grupo1b/`](avaliacoes/2026-11-30-grupo1b/), pontuação em [`pontuacao.md`](avaliacoes/2026-11-30-grupo1b/pontuacao.md).
+
 **Resumo histórico da amostra de 2026-10-06:** 14/20 pontos (70%); média 1,4/2 por caso e execução; zero notas 0. Foram rodados
 dois pares independentes para A01, A03, A05, A07 e A08, atendendo ao mínimo de cinco casos definido no aceite
 da fase 2. A amostra não alcança a meta de 90% nem nota 2 em todos os casos: A05, A07 e A08 receberam nota 1
