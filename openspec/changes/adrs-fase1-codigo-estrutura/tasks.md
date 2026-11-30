@@ -31,5 +31,6 @@
 - [x] 5.1 Rodar `mvn -f validation/java/pom.xml verify` e registrar o resultado (contagens) aqui
   - 2026-11-30: `Tests run: 50, Failures: 0, Errors: 0, Skipped: 0` — BUILD SUCCESS (`RegrasVerificaveisTest`: 5 testes, inclusive o novo `definicoesDevemFicarNoRegistro`). RED anterior: 20 IDs do grupo 1 sem definição.
   - 4.3: nenhum caso dos evals das skills donas depende do texto alterado (só citação de ID); sem ajuste.
-- [ ] 5.2 Commits no padrão `tipo(escopo): resumo` (sem incluir o rename `tangodown-out/` do usuário)
-- [ ] 5.3 Rodar `/exj:av` nos casos afetados (4.1, 4.2) e registrar o placar
+- [x] 5.2 Commits no padrão `tipo(escopo): resumo` (sem incluir o rename `tangodown-out/` do usuário)
+- [x] 5.3 Rodar `/exj:av` nos casos afetados (4.1, 4.2) e registrar o placar
+  - 2026-11-30: REV-09 a REV-13 e ADR-07, 2 execuções. Original 22/24 (91,7%), sem zeros; ADR-07 = 1/1 (ID exato em nota de exclusão). Gotcha corrigido em `adr-padroes-java/SKILL.md`; reteste 2/2 → 24/24. Detalhe em `docs/catalogo/avaliacoes/2026-11-30/pontuacao.md`.

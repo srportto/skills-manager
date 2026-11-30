@@ -122,6 +122,8 @@ Na resposta: ADRs geradas, não aplicáveis, pendentes, total de indícios por s
 - Projeto em camadas clássicas: as regras `EST-*` ajustáveis podem ser ajustadas na ADR 03, não ignoradas em silêncio.
 - Não presuma tecnologia: dependência ausente no build = regra fora da ADR, inclusive de "Gatilhos de revisão" e
   exemplos; para prever adoção futura, cite a área com curinga (ex.: "regras `MSG-SQS-*` entram se SQS for adotado").
+  Nem a nota de exclusão nomeia o ID exato: escreva "`EST-DTO-*` e `RES-PAG-*` exigem camada web", nunca
+  "`EST-DTO-02` fica fora" — ID exato na ADR é lido como regra cobrada.
 - A regra entra na ADR do **seu prefixo**: `ERR-MSG-01` fica na ADR 04 (erro nas bordas), não na de mensageria;
   a ADR 05 pode remeter a ela por link.
 - Gatilho ausente vence pendência: sem AWS, a ADR 16 (`CUS`) é "não aplicável", não "pendente no catálogo".
