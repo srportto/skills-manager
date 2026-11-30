@@ -28,6 +28,7 @@ Identifique o resultado pedido e o contexto já fornecido. Quando um pedido envo
 | Otimizar SQL ou SGBD | `banco-de-dados-performance` | `especialista-banco-dados` |
 | Diagnosticar JPA ou Hibernate | `persistencia-jpa` | `especialista-banco-dados` |
 | Auditar segurança de aplicação | `seguranca-aplicacao-java` | `engenheiro-seguranca` |
+| Configurar perfis, propriedades e segredos | `configuracao-java` | `java-construtor`, `java-revisor` |
 | Projetar topologia de nuvem | `cloud-architect` | `arquiteto-cloud` |
 | Preparar pipeline, container ou deploy | `devops-cicd` | `engenheiro-devops` |
 | Observar métricas, traces e alertas | `monitoramento-java` | `especialista-monitoramento` |

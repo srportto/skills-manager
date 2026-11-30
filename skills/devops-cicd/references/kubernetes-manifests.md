@@ -85,6 +85,9 @@ data:
   SPRING_PROFILES_ACTIVE: "producao"
 ```
 
+O perfil explícito é obrigatório quando a aplicação declara `spring.profiles.default: local` (`CFG-PRF-01`);
+`assets/k8s-deployment.yaml` já traz a variável direto no `env`.
+
 ## Ingress (exposição externa, referencia o Service já criado acima)
 
 ```yaml

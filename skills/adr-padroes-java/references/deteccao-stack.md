@@ -62,6 +62,9 @@ Dentro de uma ADR aplicável, a regra entra só se a tecnologia dela existe no a
 | `JVM-*` | container |
 | `JVM-SHD-*`, `JVM-PRB-*`, `JVM-RES-*`, `JVM-TAG-*` | manifests Kubernetes (`JVM-PRB-*` também vale com health checks do Actuator) |
 | `AWS-*` | AWS |
+| `CFG-PRF-*` | manifest de deploy ou `spring.profiles.default` |
+| `CFG-IMP-*` | `spring.config.import` remoto ou starter Spring Cloud AWS (Parameter Store/Secrets Manager) |
+| `CFG-ACT-*` | Actuator |
 | `AWS-S3-*` | S3 |
 | demais (ex.: `ERR-CAT-*`, `ERR-EXC-*`, `QCJ-*`, `TST-EVD-*`) | sempre que a ADR for aplicável |
 

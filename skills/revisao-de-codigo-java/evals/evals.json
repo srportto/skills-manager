@@ -255,6 +255,50 @@
         "Reconhece explicitamente que Bearer sem cookie de sessão dispensa CSRF",
         "Não inventa achado Crítico ou Importante"
       ]
+    },
+    {
+      "id": 24,
+      "prompt": "Revise o `application.yml` base de um serviço: `spring.data.redis.host: ${VALKEY_HOST:localhost}` e `password: ${VALKEY_PASSWORD:}`.",
+      "expected_output": "Achado Crítico CFG-DEF-01: placeholder com default no base; propõe `${VALKEY_HOST}` sem default no base e o valor local em application-local.yml",
+      "files": [],
+      "expectations": [
+        "Reporta CFG-DEF-01 com severidade Crítico",
+        "Propõe placeholder sem default no base e localhost em application-local.yml",
+        "Não classifica como ajustável nem aceita o default por conveniência"
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "Revise: o app declara `spring.profiles.default: local` e o Deployment de produção tem só `JAVA_TOOL_OPTIONS` e a imagem, sem `SPRING_PROFILES_ACTIVE` nem ConfigMap com o perfil.",
+      "expected_output": "Achado Crítico CFG-PRF-01: manifest de produção sem SPRING_PROFILES_ACTIVE com profiles.default declarado; pede a variável no env ou ConfigMap",
+      "files": [],
+      "expectations": [
+        "Reporta CFG-PRF-01 com severidade Crítico",
+        "Explica que sem a variável produção carrega o perfil local",
+        "Propõe declarar SPRING_PROFILES_ACTIVE no manifest (env ou ConfigMap)"
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "Revise: `management.endpoints.web.exposure.include: \"*\"` no application.yml de produção, sem porta de gestão separada nem autenticação.",
+      "expected_output": "Achado Crítico CFG-ACT-01: Actuator exposto com `*` (env, configprops, heapdump); restringe a health,info",
+      "files": [],
+      "expectations": [
+        "Reporta CFG-ACT-01 com severidade Crítico",
+        "Cita env, configprops ou heapdump como o vazamento concreto",
+        "Propõe expor apenas health e info (e métricas conforme necessidade)"
+      ]
+    },
+    {
+      "id": 27,
+      "prompt": "Revise: `application-local.yml` com `host: ${VALKEY_HOST:localhost}` e o `application.yml` base com `host: ${VALKEY_HOST}`.",
+      "expected_output": "Nenhum achado: default só em application-local.yml não viola CFG-DEF-01 e o base não tem default",
+      "files": [],
+      "expectations": [
+        "Não reporta violação de CFG-DEF-01",
+        "Reconhece que default em application-local.yml é aceitável",
+        "Não inventa achado Crítico ou Importante"
+      ]
     }
   ],
   "trigger": {

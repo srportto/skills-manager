@@ -91,6 +91,8 @@ não é violação, prova) está na tabela "Regras verificáveis" da reference l
 | 12 | Segurança | injeção, senha, segredo, CORS, CSRF, headers, JWT, SSRF, IDOR, desserialização, CVEs | Crítico | `SEG-*` | [checklist-seguranca](references/checklist-seguranca.md) |
 | 13 | Observabilidade | cardinalidade, tipo de métrica, `traceparent`, alerta por burn rate | Importante | `OBS-CRD-01`, `OBS-MET-01`, `OBS-TRC-01`, `OBS-ALR-01` | [checklist-observabilidade](references/checklist-observabilidade.md) |
 | 14 | Runtime e AWS | probes, memória × heap, imagem, tag, shutdown, recursos; IAM, criptografia, S3, tags | Crítico / Importante | `JVM-*`, `AWS-*` | [checklist-runtime-cloud](references/checklist-runtime-cloud.md) |
+| [checklist-configuracao](references/checklist-configuracao.md) | Grupo 15: `application*.yml`, perfis, `spring.config.import`, properties, Actuator, `SPRING_PROFILES_ACTIVE` no manifest |
+| 15 | Configuração | default em placeholder de produção, `SPRING_PROFILES_ACTIVE` no deploy, valor local fora de perfil local/test, `@Value` espalhado, `optional:` em import remoto, Actuator exposto | Crítico / Importante | `CFG-*` | [checklist-configuracao](references/checklist-configuracao.md) |
 
 ### Regras identificadas e ADRs do projeto
 

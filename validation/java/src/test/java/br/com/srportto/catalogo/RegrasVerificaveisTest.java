@@ -68,6 +68,10 @@ class RegrasVerificaveisTest {
             "JVM-RES-01",
             "AWS-IAM-01", "AWS-ENC-01", "AWS-S3-01", "AWS-TAG-01");
 
+    /** Fase 2 — configuração e segredos (design da change fase2-configuracao-segredos, D2). */
+    private static final List<String> REGISTRO_FASE2_CFG = List.of(
+            "CFG-DEF-01", "CFG-PRF-01", "CFG-LOC-01", "CFG-PRP-01", "CFG-IMP-01", "CFG-ACT-01");
+
     /** Único lugar onde uma regra pode ser definida (design D1 da change adrs-fase1-codigo-estrutura). */
     static final String REGISTRO = "skills/revisao-de-codigo-java/references/";
 
@@ -150,6 +154,9 @@ class RegrasVerificaveisTest {
         }
         for (String id : REGISTRO_FASE1_GRUPO1C) {
             if (!definidos.contains(id)) erros.add("registro da fase 1 (grupo 1c) sem definição: " + id);
+        }
+        for (String id : REGISTRO_FASE2_CFG) {
+            if (!definidos.contains(id)) erros.add("registro da fase 2 (CFG) sem definição: " + id);
         }
         for (Path arquivo : arquivosVarridos()) {
             var m = ID_CITADO.matcher(Catalogo.ler(arquivo));

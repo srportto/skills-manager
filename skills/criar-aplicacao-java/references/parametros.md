@@ -14,7 +14,7 @@ para o usuário poder corrigir.
 | **Variante** | base pura ou uma das 6 variantes — ver tabela abaixo | — (perguntar; "só um CRUD" = `rest-crud-banco`) |
 | **Nome da pasta destino** | diretório onde o projeto será gerado | `<nome>-service` |
 | **Porta** | `server.port` | `8080` |
-| **Profile default** | `spring.profiles.default` | `local` |
+| **Profile default** | `spring.profiles.default` (com `local`, todo manifest de produção declara `SPRING_PROFILES_ACTIVE` — `CFG-PRF-01`) | `local` |
 | **Container web** | Tomcat (default) ou Jetty — ver abaixo | Tomcat |
 | **Carga esperada** | taxa/pico, dependências — decide limites e proteções | baixa; proteções mínimas de borda |
 

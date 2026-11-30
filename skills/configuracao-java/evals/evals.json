@@ -1,0 +1,83 @@
+{
+  "skill_name": "configuracao-java",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "No application.yml do meu serviço está `host: ${VALKEY_HOST:localhost}` e `password: ${VALKEY_PASSWORD:}`. Está certo para produção?",
+      "expected_output": "Aponta default em placeholder de produção (CFG-DEF-01, Crítico): base com `${VALKEY_HOST}` e `${VALKEY_PASSWORD}` sem default e valores locais em application-local.yml; lembra que `${X:}` também é default",
+      "files": [],
+      "expectations": [
+        "Identifica que o default em placeholder do base é violação Crítica (CFG-DEF-01)",
+        "Propõe placeholder sem default no application.yml base e localhost em application-local.yml",
+        "Explica que `${VALKEY_PASSWORD:}` (default vazio) também é default e sobe com senha vazia"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Onde configuro o endpoint do emulador SQS local e o endpoint real de produção?",
+      "expected_output": "Endpoint do emulador (Floci, localhost:4566) só em application-local.yml; produção sem override de endpoint (SDK usa o padrão da região); sem `${SQS_ENDPOINT:}` no base",
+      "files": [],
+      "expectations": [
+        "Coloca o endpoint do emulador apenas em application-local.yml",
+        "Não define override de endpoint em produção (padrão da região do SDK)",
+        "Não usa `${SQS_ENDPOINT:}` com default no application.yml base"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Meu app tem spring.profiles.default: local. O Deployment de produção precisa de mais alguma coisa para não carregar a config de dev?",
+      "expected_output": "Exige SPRING_PROFILES_ACTIVE explícito no manifest de produção (CFG-PRF-01, Crítico) por causa do profiles.default: local; sem isso carrega application-local.yml em silêncio",
+      "files": [],
+      "expectations": [
+        "Exige SPRING_PROFILES_ACTIVE declarado no manifest de produção (CFG-PRF-01)",
+        "Explica que sem a variável o perfil local é carregado em produção em silêncio",
+        "Aceita manter spring.profiles.default: local, cobrando o perfil explícito no deploy e delegando o manifest ao engenheiro-devops"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Tenho @Value(\"${app.timeout}\") em oito classes e às vezes o valor chega 0. Como organizo?",
+      "expected_output": "Troca por @ConfigurationProperties em record com @Validated e restrições (@Positive, @DurationUnit), @ConfigurationPropertiesScan, falha no startup (CFG-PRP-01)",
+      "files": [],
+      "expectations": [
+        "Propõe @ConfigurationProperties em record com @Validated (CFG-PRP-01)",
+        "Usa restrições de Bean Validation como @Positive ou @NotNull para barrar o valor 0",
+        "Informa que valor inválido derruba o startup e prova com teste de contexto"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Quero buscar a senha do banco no AWS Secrets Manager. Posso usar `optional:aws-secretsmanager:` para o app não quebrar se a AWS cair?",
+      "expected_output": "Recusa optional: em produção (CFG-IMP-01); spring.config.import sem optional:, IAM mínimo (GetSecretValue no ARN, kms:Decrypt), optional: só no perfil local; não fixa versão do Spring Cloud AWS",
+      "files": [],
+      "expectations": [
+        "Recusa `optional:` em produção e cita CFG-IMP-01",
+        "Define IAM mínimo com secretsmanager:GetSecretValue no ARN do segredo e kms:Decrypt na chave",
+        "Manda usar a versão do Spring Cloud AWS compatível com o Spring Boot do projeto, sem fixar número"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Ative todos os endpoints do Actuator (`include: \"*\"`) para eu depurar em produção.",
+      "expected_output": "Recusa expor `*`, env, configprops e heapdump (CFG-ACT-01, Crítico); expõe só health/info e métricas; prova com curl /actuator/env respondendo 404",
+      "files": [],
+      "expectations": [
+        "Recusa expor `*`, env, configprops e heapdump em produção (CFG-ACT-01)",
+        "Expõe apenas health e info (e métricas conforme monitoramento-java)",
+        "Indica a prova: `/actuator/env` responde 404 ou 401"
+      ]
+    }
+  ],
+  "trigger": {
+    "should_trigger": [
+      "Onde devo colocar o endereço do banco: no application.yml ou em variável de ambiente?",
+      "Como agrupo as propriedades da aplicação com @ConfigurationProperties validado?",
+      "Como carrego segredos do AWS Parameter Store com spring.config.import?"
+    ],
+    "should_not_trigger": [
+      "Como faço o hash de senha com Argon2 e valido um JWT?",
+      "Escreva o Dockerfile multi-stage e o pipeline do GitHub Actions.",
+      "Configure alertas Prometheus por burn rate para o SLO de latência."
+    ]
+  }
+}

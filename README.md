@@ -133,7 +133,7 @@ Um fluxo comum de entrega é: `refinamento-de-historias` → `openspec-propose` 
 
 ## Inventário
 
-**33 skills**, uma pasta por item em `skills/`: 23 para a trilha Java, 1 para fluxo spec-driven e 9 ferramentas auxiliares. Há também **11 agents** e **12 comandos**.
+**34 skills**, uma pasta por item em `skills/`: 24 para a trilha Java, 1 para fluxo spec-driven e 9 ferramentas auxiliares. Há também **11 agents** e **12 comandos**.
 
 ### Skills da trilha Java
 
@@ -145,6 +145,7 @@ Um fluxo comum de entrega é: `refinamento-de-historias` → `openspec-propose` 
 | `banco-de-dados-performance` | SQL/SGBD, índices, tuning, conexões e replicação | `especialista-banco-dados` |
 | `chaos-engineer` | Experimentos de falha, game days, abort e recuperação | `engenheiro-chaos` |
 | `cloud-architect` | Topologia, tráfego, IAM, DR e FinOps | `arquiteto-cloud` |
+| `configuracao-java` | Onde cada valor mora, perfis, propriedades validadas, segredos AWS e Actuator | `java-construtor`, `java-revisor`, `engenheiro-devops` |
 | `criar-aplicacao-java` | Esqueleto Spring Boot 4 e variantes REST, banco, SQS e Kafka | `java-construtor` |
 | `design-system-architecture` | System design, capacidade, SLO, consistência e ADR | `arquiteto-sistemas` |
 | `devops-cicd` | Pipeline, Dockerfile, Kubernetes, probes e drenagem | `engenheiro-devops` |
@@ -237,6 +238,7 @@ Um fluxo comum de entrega é: `refinamento-de-historias` → `openspec-propose` 
 | Registrar padrões cobrados em code review | `adr-padroes-java` | `revisao-de-codigo-java` |
 | Adicionar mensageria | `mensageria-sqs-kafka` | `testes-sistemas-java` |
 | Usar Redis ou Valkey | `spring-data-redis` | `resiliencia-controle-fluxo-java` |
+| Configurar perfis, propriedades e segredos | `configuracao-java` | `seguranca-aplicacao-java`, `devops-cicd` |
 | Escolher padrões de projeto | `padroes-de-projeto-java` | `qualidade-codigo-java` |
 | Migrar para recursos modernos Java | `java-moderno` | `revisao-de-codigo-java` |
 | Gerar diagrama Mermaid | `gerar-diagramas` | `design-system-architecture` |

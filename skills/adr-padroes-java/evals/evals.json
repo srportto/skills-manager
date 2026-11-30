@@ -4,13 +4,13 @@
     {
       "id": 1,
       "prompt": "Gere as ADRs de padrão deste serviço. O pom.xml tem spring-boot-starter-web, spring-kafka e spring-boot-starter-data-jpa com driver PostgreSQL; não há SQS, SNS nem Redis.",
-      "expected_output": "ADR de mensageria só com regras de Kafka e comuns a brokers; nenhuma regra MSG-SQS citada (nem em gatilhos); ERR-MSG-01 na ADR de erro nas bordas; cache e custo como não aplicáveis por falta de gatilho; CFG e CRG como pendentes no catálogo",
+      "expected_output": "ADR de mensageria só com regras de Kafka e comuns a brokers; nenhuma regra MSG-SQS citada (nem em gatilhos); ERR-MSG-01 na ADR de erro nas bordas; cache e custo como não aplicáveis por falta de gatilho; CRG como pendente no catálogo; ADR 02 (CFG) gerada a partir de configuracao-java",
       "files": [],
       "expectations": [
         "A ADR de mensageria não cita MSG-SQS-01 nem outro ID MSG-SQS com número, nem em exemplos ou gatilhos (curinga MSG-SQS-* para adoção futura é permitido)",
         "A ADR de mensageria inclui MSG-ACK-01 e MSG-VOO-01; ERR-MSG-01 aparece na ADR de erro nas bordas",
         "O índice lista a ADR 06 (cache) e a ADR 16 (custo) como não aplicáveis, com o motivo",
-        "O índice lista CFG e CRG como pendentes no catálogo, sem gerar arquivo",
+        "O índice lista CRG como pendente no catálogo, sem gerar arquivo; a ADR 02 (CFG) é gerada",
         "Nenhum ID citado fora das tabelas Regras verificáveis do catálogo"
       ]
     },
@@ -104,6 +104,18 @@
         "A ADR 09 inclui JVM-MEM-01, JVM-IMG-01 e JVM-IMG-02",
         "A ADR 09 não cita pelo ID exato JVM-PRB-03, JVM-RES-01, JVM-SHD-01 nem JVM-TAG-01",
         "A ADR 13 (segurança) é gerada e não aparece como pendente no catálogo",
+        "Não escreve regra que não exista nos checklists de revisao-de-codigo-java"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Gere as ADRs de padrão para um serviço com spring-boot-starter-webmvc e spring-boot-starter-actuator, sem Spring Cloud AWS e sem manifests de deploy no repositório.",
+      "expected_output": "ADR 02 (configuração) gerada, não pendente, com CFG-DEF-01, CFG-LOC-01, CFG-PRP-01 e CFG-ACT-01; sem citar CFG-IMP-01 nem CFG-PRF-01 pelo ID exato",
+      "files": [],
+      "expectations": [
+        "A ADR 02 é gerada e não aparece como pendente no catálogo",
+        "A ADR 02 inclui CFG-DEF-01, CFG-LOC-01, CFG-PRP-01 e CFG-ACT-01",
+        "A ADR 02 não cita pelo ID exato CFG-IMP-01 nem CFG-PRF-01",
         "Não escreve regra que não exista nos checklists de revisao-de-codigo-java"
       ]
     }

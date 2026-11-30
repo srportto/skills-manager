@@ -34,6 +34,8 @@ spec:
             - configMapRef:
                 name: minha-app-config
           env:
+            - name: SPRING_PROFILES_ACTIVE   # explícito: sem ele vale spring.profiles.default (local) — CFG-PRF-01
+              value: "producao"
             - name: JAVA_TOOL_OPTIONS
               value: "-XX:MaxRAMPercentage=75"
           securityContext:

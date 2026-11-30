@@ -6,7 +6,7 @@ model: opus
 effort: high
 permissionMode: plan
 maxTurns: 20
-skills: [revisao-de-codigo-java, testes-sistemas-java, resiliencia-controle-fluxo-java, arquitetura-limpa-java, padroes-de-projeto-java, monitoramento-java, java-moderno, persistencia-jpa, mensageria-sqs-kafka, qualidade-codigo-java, seguranca-aplicacao-java, spring-data-redis]
+skills: [revisao-de-codigo-java, testes-sistemas-java, resiliencia-controle-fluxo-java, arquitetura-limpa-java, padroes-de-projeto-java, monitoramento-java, java-moderno, persistencia-jpa, mensageria-sqs-kafka, qualidade-codigo-java, seguranca-aplicacao-java, spring-data-redis, configuracao-java]
 memory: project
 background: false
 isolation: none
@@ -33,6 +33,7 @@ Leia primeiro o `SKILL.md` da skill (instalação: `.claude/skills/<nome>/`; fon
 | Resiliência, concorrência, testes, evidência | `revisao-de-codigo-java` | `references/checklist-testes-resiliencia.md` |
 | Mensageria: ack/offset, DLQ, outbox, replay | `revisao-de-codigo-java` | `references/checklist-mensageria.md` |
 | Cache: TTL, serialização, stampede, queda | `revisao-de-codigo-java` | `references/checklist-cache.md` |
+| Configuração no diff (placeholders, perfis, Actuator, import remoto) | `revisao-de-codigo-java` | `references/checklist-configuracao.md` |
 | Logs e camadas no diff | `revisao-de-codigo-java` | `references/checklist-logs-arquitetura.md` |
 | Dados no diff (JPA, transação, migrations, pool) | `revisao-de-codigo-java` | `references/checklist-dados.md` |
 | Segurança no diff | `revisao-de-codigo-java` | `references/checklist-seguranca.md` |
@@ -47,6 +48,7 @@ Leia primeiro o `SKILL.md` da skill (instalação: `.claude/skills/<nome>/`; fon
 | Cache, rate limiting, streams Redis | `spring-data-redis` | `references/cache.md`, `references/cache-protecao-java.md`, `references/rate-limiting.md`, `references/streams-consumer-group.md` |
 | Fila/espera sem limite, timeout, retry, bulkhead | `resiliencia-controle-fluxo-java` | `references/backpressure-java.md`, `references/timeouts-retries-java.md`, `references/isolamento-degradacao-java.md` |
 | Provas: concorrência, falha, contrato, slice | `testes-sistemas-java` | `references/concorrencia-resiliencia.md`, `references/contratos-arquitetura.md`, `references/testes-slice-spring.md` |
+| Perfis, placeholders, propriedades tipadas, segredos AWS | `configuracao-java` | `references/perfis-placeholders.md`, `references/propriedades-tipadas.md`, `references/segredos-aws.md` |
 | Auth, JWT, injeção, entrada | `seguranca-aplicacao-java` | `references/autenticacao-jwt.md`, `references/injecao.md`, `references/controle-acesso.md` |
 | Formato de log, MDC, nível por camada | `monitoramento-java` | `references/logs-estruturados.md`, `references/logs-mdc-correlacao.md`, `references/logs-por-camada.md` |
 | Padrões de projeto (e quando não aplicar) | `padroes-de-projeto-java` | `references/quando-nao-aplicar.md`, `references/strategy-lista-injetada.md` |

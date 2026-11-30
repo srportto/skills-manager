@@ -6,7 +6,7 @@ model: sonnet
 effort: medium
 permissionMode: acceptEdits
 maxTurns: 20
-skills: [criar-aplicacao-java, arquitetura-limpa-java, mensageria-sqs-kafka, persistencia-jpa, java-moderno, qualidade-codigo-java, spring-data-redis, resiliencia-controle-fluxo-java, testes-sistemas-java]
+skills: [criar-aplicacao-java, arquitetura-limpa-java, mensageria-sqs-kafka, persistencia-jpa, java-moderno, qualidade-codigo-java, spring-data-redis, resiliencia-controle-fluxo-java, testes-sistemas-java, configuracao-java]
 memory: project
 background: true
 isolation: worktree
@@ -29,6 +29,7 @@ Leia primeiro o `SKILL.md` da skill (instalação: `.claude/skills/<nome>/`; fon
 | Features modernas | `java-moderno` | `references/records.md`, `references/sealed-e-switch.md` |
 | Banco | `persistencia-jpa` | `references/entidades-projecoes.md`, `references/transacoes.md`, `references/n-mais-um.md` |
 | SQS/Kafka | `mensageria-sqs-kafka` | `references/sqs-dlq-redrive.md`, `references/kafka-produtor-consumidor.md`, `references/erro-central-interceptor.md` |
+| Configuração, perfis, propriedades e segredos | `configuracao-java` | `references/perfis-placeholders.md`, `references/propriedades-tipadas.md`, `references/segredos-aws.md` |
 | Redis/Valkey (cache, quota, stream) | `spring-data-redis` | `references/cache.md`, `references/rate-limiting.md`, `references/streams-consumer-group.md` |
 | Fila, concorrência, dependência remota, sobrecarga | `resiliencia-controle-fluxo-java` | `references/backpressure-java.md`, `references/timeouts-retries-java.md`, `references/capacidade-e-limites.md` |
 | Provas (concorrência, idempotência, falha, carga) e testes de slice | `testes-sistemas-java` | `references/concorrencia-resiliencia.md`, `references/testes-slice-spring.md`, `references/integracao-carga.md` |

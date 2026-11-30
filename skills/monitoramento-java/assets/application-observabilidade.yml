@@ -44,7 +44,7 @@ management:
       percentiles-histogram:
         http.server.requests: true        # habilita p50/p95/p99 no histograma de latência
     tags:
-      application: ${spring.application.name:app}   # tag fechada; nunca traceId ou ids de negócio
+      application: ${spring.application.name}   # tag fechada; nunca traceId ou ids de negócio
 
   # 5) Tracing distribuído com OpenTelemetry (ver references/tracing-opentelemetry.md).
   tracing:

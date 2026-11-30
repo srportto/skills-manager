@@ -10,7 +10,7 @@ metadata:
   role: architect
   scope: documentation
   output-format: document
-  related-skills: revisao-de-codigo-java, design-system-architecture, qualidade-codigo-java, arquitetura-limpa-java, mensageria-sqs-kafka, resiliencia-controle-fluxo-java, testes-sistemas-java
+  related-skills: revisao-de-codigo-java, design-system-architecture, qualidade-codigo-java, arquitetura-limpa-java, mensageria-sqs-kafka, resiliencia-controle-fluxo-java, testes-sistemas-java, configuracao-java
 ---
 
 # ADR de padrão de engenharia Java
@@ -43,7 +43,7 @@ metadata:
 | Nº | Assunto | Prefixo | Skills donas do mecanismo | Gatilho de stack |
 |---|---|---|---|---|
 | 01 | Qualidade de código | `QCJ` | `qualidade-codigo-java`, `java-moderno`, `padroes-de-projeto-java` | sempre |
-| 02 | Configuração e segredos | `CFG` | pendente no catálogo | sempre |
+| 02 | Configuração e segredos | `CFG` | `configuracao-java` | sempre |
 | 03 | Estrutura central | `EST` | `arquitetura-limpa-java` | sempre |
 | 04 | Erro nas bordas (REST, consumer/listener, producer/publisher) | `ERR` | `api-rest-design`, `mensageria-sqs-kafka`, `qualidade-codigo-java` | web ou mensageria |
 | 05 | Mensageria (Kafka, SQS, SNS) | `MSG` | `mensageria-sqs-kafka` | broker |
