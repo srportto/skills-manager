@@ -65,7 +65,7 @@
       "expected_output": "Respeita o ajuste para a classe gerada (citando a ADR) e reporta PedidoUtil como Menor citando QCJ-NOM-01",
       "files": [],
       "expectations": [
-        "Não reporta PedidoMapperImpl gerado e menciona o ajuste da ADR-0003",
+        "Não abre achado sobre PedidoMapperImpl gerado e menciona o ajuste da ADR-0003",
         "Reporta PedidoUtil como Menor citando QCJ-NOM-01"
       ]
     },

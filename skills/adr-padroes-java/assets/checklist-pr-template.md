@@ -7,9 +7,9 @@ Em comentário de PR, cite o ID e a ADR: `viola {ID} (ADR-NNNN)`.
 
 ## {NN} {assunto} — ADR-NNNN
 
-- [ ] {ID} — {regra}
-- [ ] {ID} — {regra}
+- [ ] {ID} — {regra} (ADR-NNNN)
+- [ ] {ID} — {regra} (ADR-NNNN)
 
 ## {NN} {assunto} — ADR-NNNN
 
-- [ ] {ID} — {regra}
+- [ ] {ID} — {regra} (ADR-NNNN)

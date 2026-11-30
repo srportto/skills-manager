@@ -137,6 +137,10 @@ reforçado.
 - Não exija breaker, reatividade ou broker sem dependência/carga que justifique (proporcionalidade).
 - `assertEquals`/`assertThrows` (JUnit 5 puro) não é achado só por não ser AssertJ.
 - Omitir seção vazia do relatório; "Pontos positivos" sempre que houver algo a reforçar.
+- Código gerado (`target/`, `generated-sources`, MapStruct, OpenAPI Generator): não aplique regras de estilo
+  nem de nomenclatura a ele; revise o gerador ou a configuração. Ajuste da ADR do projeto sobre código gerado é
+  respeitado sem achado extra. Se o arquivo gerado estiver versionado, registre isso como **observação** fora das
+  severidades ("não é achado"), sem ID nem severidade.
 
 ## Guia de references
 

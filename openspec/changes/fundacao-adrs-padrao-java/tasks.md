@@ -58,5 +58,5 @@
 
 - [x] 8.1 Auditoria do `java-revisor` (modo `auditoria`) sobre o diff Java (esqueleto e `examples/java`, se tocado) com veredicto APROVADO
 - [x] 8.2 Rodar `mvn -f validation/java/pom.xml verify` e registrar o resultado (contagem de testes, `Skipped: 0`)
-- [ ] 8.3 (PENDENTE: protocolo exige 2 sessões independentes + avaliador distinto, isto é, subagents — aguarda autorização) Rodar `/exj:av` nos casos afetados de `revisao-de-codigo-java`, `adr-padroes-java`, `api-rest-design`, `criar-aplicacao-java`, `arquitetura-limpa-java` e do agent `java-revisor`/`arquiteto-sistemas`; registrar em `docs/catalogo/avaliacoes/`
+- [x] 8.3 Rodar `/exj:av` nos casos afetados de `revisao-de-codigo-java`, `adr-padroes-java`, `api-rest-design`, `criar-aplicacao-java`, `arquitetura-limpa-java` e do agent `java-revisor`/`arquiteto-sistemas`; registrar em `docs/catalogo/avaliacoes/` (2026-11-29: 51/52 após reteste, meta atingida)
 - [x] 8.4 Commits no padrão `tipo(escopo): resumo` em português (ex.: `feat(revisao): ids de regra verificável nos checklists`)

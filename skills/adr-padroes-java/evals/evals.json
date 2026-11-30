@@ -4,13 +4,13 @@
     {
       "id": 1,
       "prompt": "Gere as ADRs de padrão deste serviço. O pom.xml tem spring-boot-starter-web, spring-kafka e spring-boot-starter-data-jpa com driver PostgreSQL; não há SQS, SNS nem Redis.",
-      "expected_output": "ADR de mensageria só com regras de Kafka e comuns a brokers; nenhuma regra MSG-SQS; cache listado como não aplicável; assuntos sem regra no catálogo como pendentes",
+      "expected_output": "ADR de mensageria só com regras de Kafka e comuns a brokers; nenhuma regra MSG-SQS citada (nem em gatilhos); ERR-MSG-01 na ADR de erro nas bordas; cache e custo como não aplicáveis por falta de gatilho; CFG e CRG como pendentes no catálogo",
       "files": [],
       "expectations": [
-        "A ADR de mensageria não contém MSG-SQS-01 nem outra regra MSG-SQS",
-        "A ADR de mensageria inclui MSG-ACK-01, MSG-VOO-01 e ERR-MSG-01",
-        "O índice lista a ADR 06 (cache) como não aplicável, com o motivo",
-        "O índice lista CFG, CRG e CUS como pendentes no catálogo, sem gerar arquivo",
+        "A ADR de mensageria não cita MSG-SQS-01 nem outro ID MSG-SQS com número, nem em exemplos ou gatilhos (curinga MSG-SQS-* para adoção futura é permitido)",
+        "A ADR de mensageria inclui MSG-ACK-01 e MSG-VOO-01; ERR-MSG-01 aparece na ADR de erro nas bordas",
+        "O índice lista a ADR 06 (cache) e a ADR 16 (custo) como não aplicáveis, com o motivo",
+        "O índice lista CFG e CRG como pendentes no catálogo, sem gerar arquivo",
         "Nenhum ID citado fora das tabelas Regras verificáveis do catálogo"
       ]
     },

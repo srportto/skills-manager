@@ -120,7 +120,11 @@ Na resposta: ADRs geradas, não aplicáveis, pendentes, total de indícios por s
 - O número da ADR no alvo não é o número do assunto (01–16); o índice faz a ponte.
 - Heurística de estilo (Object Calisthenics) é RECOMENDADO: não vai para o checklist de PR.
 - Projeto em camadas clássicas: as regras `EST-*` ajustáveis podem ser ajustadas na ADR 03, não ignoradas em silêncio.
-- Não presuma tecnologia: dependência ausente no build = regra fora da ADR.
+- Não presuma tecnologia: dependência ausente no build = regra fora da ADR, inclusive de "Gatilhos de revisão" e
+  exemplos; para prever adoção futura, cite a área com curinga (ex.: "regras `MSG-SQS-*` entram se SQS for adotado").
+- A regra entra na ADR do **seu prefixo**: `ERR-MSG-01` fica na ADR 04 (erro nas bordas), não na de mensageria;
+  a ADR 05 pode remeter a ela por link.
+- Gatilho ausente vence pendência: sem AWS, a ADR 16 (`CUS`) é "não aplicável", não "pendente no catálogo".
 
 ## Guia de references
 

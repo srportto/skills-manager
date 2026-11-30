@@ -50,6 +50,8 @@ contextualizada, com limites/escopo explícitos e forma de verificar.
 
 O reteste de A01 motivou uma regra explícita de cálculo da drenagem pós-pico em `design-system-architecture/references/capacidade-slos.md` e o correspondente item no fluxo do agent `arquiteto-sistemas`. A avaliação mede as respostas com o catálogo-fonte; não é uma verificação da instalação do plugin em workspaces limpos.
 
+**Rodada de 2026-11-29 (change `fundacao-adrs-padrao-java`):** 13 casos — A07 e os evals novos de `revisao-de-codigo-java` (REV-04 a REV-08), `adr-padroes-java` (ADR-01 a ADR-06) e `api-rest-design` (API-03), duas execuções independentes e avaliador distinto. Original: 23/26 por execução (46/52), sem zeros; REV-06, ADR-01 e ADR-03 com nota 1 por lacunas do catálogo (template do checklist de PR, gatilhos citando tecnologia ausente, código gerado) e por dois evals mal especificados. Após as correções, reteste dos três casos: 25/26 e 26/26 (51/52, 98,1%), meta atingida. Saídas e notas em [`avaliacoes/2026-11-29/`](avaliacoes/2026-11-29/), pontuação em [`pontuacao.md`](avaliacoes/2026-11-29/pontuacao.md).
+
 **Resumo histórico da amostra de 2026-10-06:** 14/20 pontos (70%); média 1,4/2 por caso e execução; zero notas 0. Foram rodados
 dois pares independentes para A01, A03, A05, A07 e A08, atendendo ao mínimo de cinco casos definido no aceite
 da fase 2. A amostra não alcança a meta de 90% nem nota 2 em todos os casos: A05, A07 e A08 receberam nota 1
