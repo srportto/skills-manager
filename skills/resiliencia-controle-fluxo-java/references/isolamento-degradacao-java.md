@@ -22,7 +22,7 @@ O [teste de proteções](../../../examples/java/reativo/src/test/java/br/com/srp
 - [FallbackDegradado](../../../examples/java/fundamentos/src/main/java/br/com/srportto/exemplos/FallbackDegradado.java):
   último valor conhecido com idade visível, frescor máximo, memória limitada e nenhuma resposta inventada.
 - [EncerramentoControlado](../../../examples/java/fundamentos/src/main/java/br/com/srportto/exemplos/EncerramentoControlado.java):
-  recusa trabalho novo, drena o que está em andamento até um prazo e relata pendências (para não
+  recusa trabalho novo, drena o que está em andamento até um prazo e relata pendências (`CON-SHD-01`; para não
   confirmar mensagens não processadas).
 
 ## Bulkhead com Semaphore × virtual threads
@@ -56,7 +56,7 @@ try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
 }
 ```
 
-Use uma instância por recurso na JVM e some as réplicas ao dimensionar (ex.: o banco suporta 20 conexões para este fluxo; com 4 réplicas, cada uma recebe 5 permissões, totalizando 20 no total). A soma das permissões nunca deve exceder o orçamento de conexões do banco.
+Use uma instância por recurso na JVM e some as réplicas ao dimensionar (`RES-BLK-01`) (ex.: o banco suporta 20 conexões para este fluxo; com 4 réplicas, cada uma recebe 5 permissões, totalizando 20 no total). A soma das permissões nunca deve exceder o orçamento de conexões do banco.
 
 ### Antes/depois: fallback
 

@@ -39,8 +39,8 @@ readiness), tempo de shutdown e limites de recursos.
 | Variante do agent | O que o pedido cobre | Leia | Asset de partida |
 |---|---|---|---|
 | `pipeline` | CI/CD, quality gates, versionamento, estratégia de deploy | [pipeline-ci](references/pipeline-ci.md) | `assets/ci.yml` |
-| `docker` | Dockerfile multi-stage, usuário não-root, HEALTHCHECK | [dockerfile-jvm](references/dockerfile-jvm.md) | `assets/Dockerfile`, `assets/.dockerignore` |
-| `k8s` | Deployment, Service, ConfigMap, Ingress | [kubernetes-manifests](references/kubernetes-manifests.md) e [probes-graceful-shutdown](references/probes-graceful-shutdown.md) | `assets/k8s-deployment.yaml`, `assets/k8s-service.yaml` |
+| `docker` | Dockerfile multi-stage, usuário não-root, HEALTHCHECK, flags e `ENTRYPOINT` da JVM | [dockerfile-jvm](references/dockerfile-jvm.md) e [runtime-jvm-container](references/runtime-jvm-container.md) | `assets/Dockerfile`, `assets/.dockerignore` |
+| `k8s` | Deployment, Service, ConfigMap, Ingress; task definition ECS/Fargate | [kubernetes-manifests](references/kubernetes-manifests.md), [probes-graceful-shutdown](references/probes-graceful-shutdown.md) e [runtime-jvm-container](references/runtime-jvm-container.md) | `assets/k8s-deployment.yaml`, `assets/k8s-service.yaml` |
 | `all` | Os três, nesta ordem | todas | todos |
 
 ## Passo a passo
@@ -76,7 +76,8 @@ O que não puder rodar (sem Docker, sem cluster) fica **pendente** na entrega, n
 - A variante `-jre` (Debian/Ubuntu) não traz `wget`/`curl`: o HEALTHCHECK quebra só em runtime. Use `-jre-alpine`.
 - Em Kubernetes o HEALTHCHECK do Docker é ignorado; valem as probes.
 - Liveness nunca depende de banco/broker/API externa; `/disponibilidade` do esqueleto é smoke test, não probe.
-- `terminationGracePeriodSeconds` precisa ser maior que `preStop` + `timeout-per-shutdown-phase`.
+- `terminationGracePeriodSeconds` precisa ser maior que `preStop` + `timeout-per-shutdown-phase` (`JVM-SHD-01`).
+- Container abaixo de 2 CPUs ou 1792 MB cai em SerialGC por ergonomia; `ENTRYPOINT` em shell form não entrega o SIGTERM à JVM.
 
 ## Guia de references
 
@@ -86,6 +87,7 @@ O que não puder rodar (sem Docker, sem cluster) fica **pendente** na entrega, n
 | [dockerfile-jvm](references/dockerfile-jvm.md) | Escrever/revisar Dockerfile multi-stage, `.dockerignore`, flags de memória |
 | [kubernetes-manifests](references/kubernetes-manifests.md) | Escrever/revisar Deployment, Service, ConfigMap, Ingress |
 | [probes-graceful-shutdown](references/probes-graceful-shutdown.md) | Memória da JVM, orçamento de shutdown, semântica das probes |
+| [runtime-jvm-container](references/runtime-jvm-container.md) | Container com pouca CPU/memória, escolha de GC, `OutOfMemoryError`/heap dump, `ENTRYPOINT` e sinal de término, orçamento da `startupProbe`, task definition ECS/Fargate |
 
 Assets prontos: `assets/ci.yml`, `assets/Dockerfile`, `assets/.dockerignore`, `assets/k8s-deployment.yaml`,
 `assets/k8s-service.yaml`. O esqueleto de `criar-aplicacao-java` carrega uma cópia do Dockerfile.
@@ -100,16 +102,21 @@ Assets prontos: `assets/ci.yml`, `assets/Dockerfile`, `assets/.dockerignore`, `a
 - Documente procedimentos de rollback.
 - Configure `terminationGracePeriodSeconds` + `server.shutdown: graceful` juntos.
 - Configure **liveness e readiness probes** separados.
-- Limite de memória do container sempre maior que o heap configurado via `MaxRAMPercentage`.
+- Limite de memória do container sempre maior que o heap configurado via `MaxRAMPercentage` (`JVM-MEM-01`).
+- Declare o GC (`-XX:+UseG1GC` por padrão) em container com menos de 2 CPUs ou 1792 MB (`JVM-GC-01`).
+- CPU efetiva coerente: `limits.cpu` ≥ 1 vCPU ou `-XX:ActiveProcessorCount` sem limite de CPU (`JVM-CPU-01`).
+- `-XX:+ExitOnOutOfMemoryError` na JVM (`JVM-OOM-01`); heap dump só em volume gravável pelo não-root (`JVM-OOM-02`).
+- `ENTRYPOINT` em exec form ou script com `exec java` (`JVM-SIG-01`).
+- Orçamento da `startupProbe` (ou `startPeriod` no ECS) ≥ subida medida com a CPU de produção (`JVM-STA-01`).
 
 ### MUST NOT DO
 - Faça deploy em produção sem aprovação explícita.
 - Armazene segredos em código ou variáveis de CI/CD.
 - Pule testes em pipeline de CI (`-DskipTests`).
-- Ignore limites de recursos em containers.
-- Use tag `latest` em produção.
+- Ignore limites de recursos em containers (`JVM-RES-01`).
+- Use tag `latest` em produção (`JVM-TAG-01`).
 - Faça deploy na sexta sem monitoramento no fim de semana.
-- **Deployment sem probe de saúde** — achado crítico.
+- **Deployment sem probe de saúde** (`JVM-PRB-03`) — achado crítico.
 
 ## Quem aplica o quê
 

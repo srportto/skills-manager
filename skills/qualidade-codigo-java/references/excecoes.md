@@ -6,10 +6,10 @@ Leia este arquivo ao escrever `try/catch`, criar excecao de dominio, relancar er
 
 - Use **unchecked exceptions** para erros de dominio (`BusinessException` - mapeada para 422 pelo
   handler central; ver `arquitetura-limpa-java`).
-- **Crie excecoes especificas do dominio** (`MarketNotFoundException`) em vez de `RuntimeException`
+- **Crie excecoes especificas do dominio** (`ERR-EXC-01`; ex.: `MarketNotFoundException`) em vez de `RuntimeException`
   generica.
-- **Evite** `catch (Exception ex)` amplo, a menos que seja para relancar/logar centralmente.
-- **Sempre preserve a causa** (`throw new ApplicationException(msg, e)`) - perder a stack trace
+- **Evite** `catch (Exception ex)` amplo (`ERR-CAT-01`), a menos que seja para relancar/logar centralmente.
+- **Sempre preserve a causa** (`ERR-CAU-01`: `throw new ApplicationException(msg, e)`) - perder a stack trace
   original torna investigacao quase impossivel.
 - **Recursos** - sempre try-with-resources; `close()` manual nao executa se o codigo anterior lancar.
 - **Mensagens de erro claras** - a mensagem deve dizer o que deu errado + identificador da

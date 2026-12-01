@@ -73,7 +73,7 @@ Parecer com baseline e resultado (planos `EXPLAIN ANALYZE` antes/depois, tempo e
 
 ## Gotchas
 
-- `CREATE INDEX CONCURRENTLY` não roda em transação, deixa índice `INVALID` se falhar e não funciona na tabela-pai particionada.
+- `CREATE INDEX CONCURRENTLY` (`DAD-IDX-01`) não roda em transação, deixa índice `INVALID` se falhar e não funciona na tabela-pai particionada.
 - MySQL não tem `CONCURRENTLY`, índice parcial nem `INCLUDE`: não aplique sintaxe de um SGBD ao outro.
 - `work_mem` é por operação e por conexão: eleve por sessão (`SET LOCAL`), não globalmente.
 - Estatísticas de `idx_scan = 0` só valem desde o último reset e por instância: confira réplicas antes de remover índice.

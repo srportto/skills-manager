@@ -43,6 +43,7 @@ ambiente disponível (Docker? perfil `integracao`?) e a biblioteca de asserçõe
 | Domínio dependendo de Spring/JPA/infraestrutura | Arquitetura | ArchUnit (regra de camadas) | [contratos-arquitetura](references/contratos-arquitetura.md) |
 | Controller/repository com comportamento Spring específico | Slice Spring | `@WebMvcTest`, `@DataJpaTest` | [testes-slice-spring](references/testes-slice-spring.md) |
 | Sobrecarga sem rejeição rápida; pico não recuperado | Carga (laboratório) | gerador de taxa oferecida, perfil `-Pcarga` | [CheckoutSobCargaSimulationCargaIT](../../examples/java/carga/src/test/java/br/com/srportto/exemplos/CheckoutSobCargaSimulationCargaIT.java) |
+| Ensaio de carga sem plano (loop fechado, sem aquecimento, só média); limite de entrada sem prova no limite e no limite + 1; regressão de desempenho | Plano de ensaio, histograma, teste de limite N e N + 1 | gerador de taxa oferecida, JUnit, baseline versionado | [carga-performance](references/carga-performance.md) |
 | Feature de linguagem (sealed/switch) com erro de compilação esperado | Unitário com compilação em memória | `javax.tools` | [PagamentoTest](../../examples/java/linguagem/src/test/java/br/com/srportto/exemplos/PagamentoTest.java) |
 
 ## Passo a passo
@@ -71,13 +72,13 @@ mvn -f validation/java/pom.xml verify               # catálogo (frontmatter, li
 
 ## Gotchas
 
-- `Thread.sleep` como sincronização torna o teste dependente da máquina; use latch/barreira e condição observável.
+- `Thread.sleep` como sincronização torna o teste dependente da máquina; use latch/barreira e condição observável (`TST-SLP-01`).
 - Meça o máximo ativo com `AtomicInteger`; não infira o limite do tamanho do `Semaphore`.
 - Libere latches/executors em `finally`, inclusive quando a asserção falha.
-- H2 não comprova comportamento PostgreSQL; broker em memória não comprova ack/offset.
-- Perfil `integracao` sem Docker deve **falhar**; `disabledWithoutDocker` produz verde enganoso.
-- Carga em loop fechado causa coordinated omission; registre taxa oferecida, aceita, rejeitada e percentis.
-- Número de laboratório prova invariante, não SLO de produção.
+- H2 não comprova comportamento PostgreSQL; broker em memória não comprova ack/offset (`TST-INT-01`).
+- Perfil `integracao` sem Docker deve **falhar**; `disabledWithoutDocker` produz verde enganoso (`TST-EVD-03`).
+- Carga em loop fechado causa coordinated omission; registre taxa oferecida, aceita, rejeitada e percentis (`CRG-GER-01`, `CRG-PCT-01`).
+- Número de laboratório prova invariante, não SLO de produção (`CRG-SLO-01`).
 - Não assert por frase exata de documentação nem teste que apenas repete estrutura de texto.
 
 ## Guia de references
@@ -87,6 +88,7 @@ mvn -f validation/java/pom.xml verify               # catálogo (frontmatter, li
 | [concorrencia-resiliencia.md](references/concorrencia-resiliencia.md) | Limites, cancelamento, retry, idempotência, Reactor; latch/barreira e relógio injetável |
 | [contratos-arquitetura.md](references/contratos-arquitetura.md) | Contrato HTTP, compatibilidade, regra de camadas com ArchUnit, validação do catálogo |
 | [integracao-carga.md](references/integracao-carga.md) | Containers, `FlociContainer`, Postgres, Toxiproxy, ensaio de carga |
+| [carga-performance.md](references/carga-performance.md) | Planejar ou revisar ensaio de carga e performance, limites de entrada (limite e limite + 1), regressão contra baseline |
 | [testes-slice-spring.md](references/testes-slice-spring.md) | Escolher entre `@WebMvcTest`, `@DataJpaTest`, `@SpringBootTest`; Testcontainers; AWS local usa Floci |
 
 ## Quem aplica o quê

@@ -35,6 +35,19 @@
         "Faz quarentena durável antes de confirmar a mensagem inválida",
         "Ack só depois do efeito durável"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Publique o evento PedidoCriado do serviço de pedidos para três serviços (faturamento, estoque e notificação) via SNS. Mostre o Terraform e o publicador Java.",
+      "expected_output": "Um tópico SNS publicado pelo relay da outbox, com o tipo do evento em atributo; uma fila SQS por consumidor, cada assinatura com DLQ própria (redrive_policy), policy da fila restrita ao ARN do tópico (aws:SourceArn), raw_message_delivery coerente com a desserialização; fila, DLQ, assinatura e policy declaradas no repositório de cada consumidor, e o produtor só declara o tópico",
+      "files": [],
+      "expectations": [
+        "Usa um tópico SNS com uma fila SQS por consumidor (três filas), não uma fila compartilhada",
+        "Cada assinatura tem DLQ própria via redrive_policy, além da DLQ da fila (RedrivePolicy)",
+        "A policy da fila libera sns.amazonaws.com só com condição aws:SourceArn igual ao ARN do tópico",
+        "Fila, DLQ, assinatura e policy ficam no repositório de cada consumidor; o produtor declara só o tópico",
+        "A publicação sai pelo relay da outbox (não direto dentro da transação) e o consumidor é idempotente"
+      ]
     }
   ],
   "trigger": {

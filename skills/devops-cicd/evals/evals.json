@@ -25,13 +25,40 @@
         "Inclui container scanning no CI",
         "Exige aprovação explícita para deploy em produção"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Escreva o Dockerfile e o manifest Kubernetes para uma app Java Spring Boot que vai rodar com 500m de CPU e 512Mi de memória. A app sobe em uns 10 s no meu notebook.",
+      "expected_output": "Dockerfile multi-stage com ENTRYPOINT em exec form e -XX:+ExitOnOutOfMemoryError; GC declarado (-XX:+UseG1GC), porque abaixo de 2 CPUs ou 1792 MB a JVM escolheria SerialGC; CPU tratada (limits.cpu de pelo menos 1000m, ou sem limite com -XX:ActiveProcessorCount) explicando o throttling abaixo de 1 vCPU; startupProbe com orçamento dimensionado pela subida medida com o limite de CPU de produção, não pelos 10 s do notebook",
+      "files": [],
+      "expectations": [
+        "Declara o coletor de lixo explicitamente (-XX:+UseG1GC ou outro) e explica que o container pequeno cairia em SerialGC por ergonomia (JVM-GC-01)",
+        "Trata a CPU abaixo de 1 vCPU: sobe limits.cpu para pelo menos 1000m ou remove o limite com -XX:ActiveProcessorCount explícito, explicando o throttling (JVM-CPU-01)",
+        "Usa -XX:+ExitOnOutOfMemoryError no ENTRYPOINT ou no JAVA_TOOL_OPTIONS (JVM-OOM-01)",
+        "Mantém o ENTRYPOINT em exec form (JSON) ou script com exec java (JVM-SIG-01)",
+        "Configura startupProbe com failureThreshold × periodSeconds cobrindo a subida medida com o limite de CPU de produção, mais margem, sem usar os 10 s do notebook como orçamento (JVM-STA-01)"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Escreva a task definition ECS Fargate para uma app Spring Boot com server.shutdown graceful e spring.lifecycle.timeout-per-shutdown-phase de 25s, atrás de um ALB.",
+      "expected_output": "Task definition com cpu/memory da task coerentes com o heap (MaxRAMPercentage) e com pelo menos 1 vCPU; stopTimeout maior que o timeout-per-shutdown-phase (25 s) e dentro do máximo de 120 s; healthCheck do container com startPeriod cobrindo a subida medida e health_check_grace_period_seconds no serviço; JAVA_TOOL_OPTIONS ou ENTRYPOINT com -XX:+ExitOnOutOfMemoryError e GC declarado",
+      "files": [],
+      "expectations": [
+        "Define stopTimeout maior que os 25 s do timeout-per-shutdown-phase e no máximo 120 s, como equivalente do terminationGracePeriodSeconds (JVM-SHD-01)",
+        "Configura healthCheck com startPeriod cobrindo a subida medida e cita health_check_grace_period_seconds do serviço por causa do ALB (JVM-STA-01)",
+        "Usa -XX:+ExitOnOutOfMemoryError (JVM-OOM-01)",
+        "Trata o memory da task como limite rígido acima do heap (MaxRAMPercentage, JVM-MEM-01) e o cpu da task como cota vista pela JVM (JVM-CPU-01)",
+        "Não confunde a task definition com Terraform de cluster nem provisiona VPC/IAM além do necessário à task"
+      ]
     }
   ],
   "trigger": {
     "should_trigger": [
       "Monte um workflow de GitHub Actions com cache do Maven, testes e build da imagem.",
       "Como escrevo um Dockerfile multi-stage com usuário não-root para Spring Boot?",
-      "Meus pods morrem no rolling update, como configuro graceful shutdown?"
+      "Meus pods morrem no rolling update, como configuro graceful shutdown?",
+      "Qual GC e quais flags da JVM uso num container com 500m de CPU, e como faço a task definition do ECS?"
     ],
     "should_not_trigger": [
       "Crie os dashboards do Grafana e as alerting rules de burn rate.",

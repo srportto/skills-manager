@@ -79,8 +79,9 @@ serviços), use `arquitetura-limpa-java` (seção DDD) — esta skill é só o *
 ## Gotchas
 
 - Misturar envelope customizado e Problem Details causa inconsistência: escolha **um**.
-- 400 é formato; 422 é regra de negócio; não use 500 para validação.
-- 429 é culpa do cliente (quota); 503 é saturação do serviço e conta no SLO.
+- 400 é sintaxe (JSON ilegível, header ausente, tipo incompatível); 422 é validação de campo e regra de negócio
+  (regra `ERR-HTTP-01`, distinção pelo corpo); não use 500 para validação.
+- 429 é culpa do cliente (quota); 503 é saturação do serviço e conta no SLO; ambos com `Retry-After` (`ERR-HTTP-03`).
 - Quota por `X-Forwarded-For` livre é burlável: identidade vem do token autenticado.
 - Aninhamento de recursos acima de 2 níveis e IDs auto-incrementais vazam volume e permitem enumeração.
 
@@ -94,7 +95,7 @@ serviços), use `arquitetura-limpa-java` (seção DDD) — esta skill é só o *
 | [references/problem-details-rfc9457.md](references/problem-details-rfc9457.md) | Payload de erro RFC 9457 e handler global |
 | [references/hateoas.md](references/hateoas.md) | Links hypermedia: quando usar e como modelar |
 | [references/openapi-31.md](references/openapi-31.md) | Contrato OpenAPI 3.1, lint, mock e geração de código |
-| [references/validacao-borda.md](references/validacao-borda.md) | Bean Validation no request, 400 vs 422 |
+| [references/validacao-borda.md](references/validacao-borda.md) | Bean Validation no request: 422 para campo inválido, 400 para sintaxe |
 | [assets/openapi-base.yaml](assets/openapi-base.yaml) | Esqueleto OpenAPI 3.1: paginação, ProblemDetail, 429/503 com `Retry-After` |
 | [assets/problem-details.json](assets/problem-details.json) | Corpo de erro RFC 9457 de exemplo |
 

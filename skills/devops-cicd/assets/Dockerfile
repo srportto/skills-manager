@@ -1,5 +1,5 @@
-# Dockerfile multi-stage Java 25 — pronto para copiar. O esqueleto de criar-aplicacao-java carrega uma cópia
-# idêntica em skills/criar-aplicacao-java/assets/esqueleto/Dockerfile (mantenha os dois iguais).
+# Dockerfile multi-stage Java 25 — pronto para copiar. Fonte: skills/devops-cicd/assets/Dockerfile; cópia idêntica
+# em skills/criar-aplicacao-java/assets/esqueleto/Dockerfile (mantenha os dois iguais, byte a byte).
 # Stage 1: build
 FROM maven:3.9-eclipse-temurin-25 AS build
 WORKDIR /app
@@ -18,5 +18,8 @@ USER app
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=3s --start-period=15s --retries=3 \
   CMD wget -qO- http://localhost:8080/actuator/health/liveness || exit 1
-# Heap como fração do limite de memória do container (evita OOMKill por heap superdimensionado).
-ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "/app/app.jar"]
+# Exec form (JSON): a JVM é o PID 1 e recebe o SIGTERM do orquestrador (JVM-SIG-01).
+# MaxRAMPercentage: heap como fração do limite de memória do container (JVM-MEM-01).
+# UseG1GC: abaixo de 2 CPUs ou 1792 MB a ergonomia escolheria SerialGC (JVM-GC-01).
+# ExitOnOutOfMemoryError: encerra no primeiro OOM para o orquestrador reiniciar, sem réplica zumbi (JVM-OOM-01).
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-XX:+UseG1GC", "-XX:+ExitOnOutOfMemoryError", "-jar", "/app/app.jar"]

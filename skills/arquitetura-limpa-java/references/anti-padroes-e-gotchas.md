@@ -8,7 +8,7 @@ Leia este arquivo ao revisar uma classe ou PR em app hexagonal e suspeitar de vi
 | 2 | Entidade JPA usada como modelo de domínio | `@Entity` + setters gerados = domínio anêmico acoplado ao schema do banco | `domain/model/` puro + `*JpaEntity` no adapter + mapper entre os dois |
 | 3 | Chamada HTTP (`RestClient`) dentro do use case | Detalhe de infraestrutura vazando para `application` | Declare uma `port/out` e implemente em `infrastructure/external/` |
 | 4 | Lógica de negócio no controller | Regra vaza para o adapter, fica não-reutilizável e só testável via HTTP | Regra no agregado (`Pedido.adicionarItem()`); controller só traduz DTO ⇄ command |
-| 5 | Entidade JPA retornada como resposta HTTP | Acopla contrato REST ao schema e expõe campo interno | DTO próprio de `infrastructure/web/` |
+| 5 | Entidade JPA retornada como resposta HTTP (`EST-DTO-02`) | Acopla contrato REST ao schema e expõe campo interno | DTO próprio de `infrastructure/web/` |
 | 6 | Domínio anotado com `@Component`/`@Service`/`@Entity` | Domínio passa a depender do container/ORM e perde o teste isolado | Domínio sem nenhuma anotação de framework |
 | 7 | Service com parâmetro `HttpServletRequest` | `application` depende de `jakarta.servlet.*` | Controller extrai o dado (`@RequestHeader`) e passa tipo simples no command |
 
@@ -35,8 +35,8 @@ public class CriarPedidoService {
 - Agent importa `jakarta.persistence` em `domain/` — a entidade JPA pertence a
   `infrastructure/persistence/`.
 - Agent injeta `JpaRepository` no use case — use a `port/out`.
-- Agent põe `@Transactional` em `domain/service` — pertence a `application/usecase`.
-- Agent confunde os dois lados: `port/in` = o que a aplicação **oferece**, `port/out` = o que ela
+- Agent põe `@Transactional` em `domain/service` — pertence a `application/usecase` (`EST-TRX-01`).
+- Agent confunde os dois lados (`EST-PRT-02`): `port/in` = o que a aplicação **oferece**, `port/out` = o que ela
   **precisa**.
 - Agent cria domínio anêmico só com getters/setters — comportamento vive nos próprios objetos.
 - Agent expõe o `SpringDataXRepository` fora de `infrastructure/persistence/` — mantenha

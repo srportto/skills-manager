@@ -80,9 +80,9 @@ Quota por **identidade autenticada** (cliente/tenant), não por IP: IP é compar
 spring:
   data:
     redis:
-      host: ${VALKEY_HOST:localhost}
-      port: ${VALKEY_PORT:6379}
-      password: ${VALKEY_PASSWORD:}
+      host: ${VALKEY_HOST}          # sem default: variável ausente derruba o startup (CFG-DEF-01)
+      port: ${VALKEY_PORT}
+      password: ${VALKEY_PASSWORD}
       timeout: 2000ms
       lettuce:
         pool:
@@ -92,6 +92,20 @@ spring:
   cache:
     type: redis
 ```
+
+Valores de desenvolvimento ficam só no perfil local (`CFG-LOC-01`):
+
+```yaml
+# application-local.yml
+spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: ""
+```
+
+Perfis e placeholders: [perfis-placeholders](../../configuracao-java/references/perfis-placeholders.md).
 
 ## Antes/depois: serialização de valores
 

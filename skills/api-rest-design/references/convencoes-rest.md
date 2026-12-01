@@ -47,7 +47,8 @@ public record ApiError(String code, String message, List<String> details) {}
 | POST — recurso criado | 201 |
 | PUT/PATCH — atualizado | 200 |
 | DELETE — deletado | 204 (sem corpo) |
-| Falha de validação (formato) | 400 |
+| Requisição ilegível: JSON malformado, header obrigatório ausente, tipo incompatível | 400 |
+| Validação de campo (`@Valid`, restrição em parâmetro) | 422 + lista `campos` |
 | Não autenticado | 401 |
 | Não autorizado | 403 |
 | Não encontrado | 404 |
@@ -102,9 +103,11 @@ ResponseEntity<ProblemDetail> saturado(AdmissaoPorPrioridade.Rejeitada rejeicao)
 }
 ```
 
-> **Validação vs regra de negócio:** 400 é **formato** errado (campo vazio, `email` mal-formado),
-> sempre via Bean Validation (`@Valid`, ver `arquitetura-limpa-java` mapa de erros). 422 é
-> **regra de negócio** violada (`BusinessException`) — formato ok, valor não faz sentido no domínio.
+> **Sintaxe × validação × regra de negócio** (regra `ERR-HTTP-01`): 400 só quando o pedido não pode ser lido
+> (JSON malformado, header ausente, tipo incompatível). Campo vazio ou `email` mal-formado num JSON bem formado é
+> **validação de campo** via Bean Validation (`@Valid`, ver `arquitetura-limpa-java` mapa de erros) → **422** com a
+> lista `campos`. **Regra de negócio** violada (`BusinessException`) também é 422, distinguida pelo corpo (código
+> de negócio, sem `campos`).
 
 ### Convenções de URL
 
@@ -149,7 +152,7 @@ public ResponseEntity<Map<String, Object>> criar(@RequestBody Map<String, Object
 ```
 
 Depois: recurso no plural em kebab-case, `201` + `Location`, falhas tratadas pelo handler global
-(400 formato, 422 regra de negócio).
+(400 sintaxe, 422 validação de campo e regra de negócio).
 
 ```java
 // CERTO: substantivo no plural, status semântico e Location do recurso criado

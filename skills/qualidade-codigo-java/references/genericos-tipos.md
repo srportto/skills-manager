@@ -22,6 +22,8 @@ public <T extends Identifiable> Map<Long, T> indexById(Collection<T> items) { ..
 
 ### Tipo de parametro: prefira interface a implementacao concreta
 
+Regra verificavel: `QCJ-TIP-01`.
+
 Assinatura de metodo deve receber (e retornar, quando fizer sentido) o tipo mais generico que
 atenda o contrato - normalmente uma interface (`List`, `Map`, `Set`) - nunca a implementacao
 concreta (`ArrayList`, `HashMap`, `HashSet`). Isso desacopla o chamador da escolha de estrutura

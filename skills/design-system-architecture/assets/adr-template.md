@@ -3,6 +3,9 @@
 Preencha apenas com informação real; dado não medido entra como **hipótese** explícita, com dono e forma de
 validar. Uma ADR por decisão relevante (tecnologia, topologia, consistência, proteção ou contrato).
 
+Padrões de engenharia que o code review vai cobrar (regras verificáveis com ID, checklist de PR) não usam este
+template: use a skill `adr-padroes-java` (`assets/adr-padrao-template.md`).
+
 ## Template
 
 ```markdown

@@ -26,6 +26,8 @@ Leia primeiro o `SKILL.md` da skill (instalação: `.claude/skills/<nome>/`; fon
 | Provedor AWS / Azure / GCP | `cloud-architect` | `references/aws.md`, `references/azure.md`, `references/gcp.md` |
 | Multi-cloud e padrões de nuvem | `cloud-architect` | `references/multi-cloud.md`, `references/padroes-cloud.md` |
 | Custo / FinOps | `cloud-architect` | `references/cost.md` |
+| Custo do repositório de um serviço | `cloud-architect` | `references/custo-por-servico.md` |
+| Entrada AWS: API Gateway → VPC link → NLB interno, SGs, health check, drenagem, stage, dono da fila SQS | `cloud-architect` | `references/rede-entrada-aws.md` |
 | Caminho do tráfego (DNS, LB, CDN) | `design-system-architecture` | `references/rede-trafego.md` |
 | Capacidade e SLO | `design-system-architecture` | `references/capacidade-slos.md` |
 | Deploy da aplicação | `devops-cicd` | `references/kubernetes-manifests.md`, `references/pipeline-ci.md` |
@@ -47,7 +49,9 @@ suas quotas, número máximo de réplicas, orçamento mensal.
   APIs gerenciadas, throughput de filas, IPs; o que acontece ao atingi-los.
 - **Isolamento:** contas/projetos por ambiente; bulkhead de infraestrutura por tenant/carga quando a criticidade
   exigir; quotas compartilhadas como ponto de falha comum.
-- **IAM least-privilege**, encryption at rest/in transit, segredos em secret manager.
+- **IAM least-privilege**, encryption at rest/in transit, segredos em secret manager. Fan-out SNS → SQS: policy da
+  fila restrita ao tópico (`aws:SourceArn`, `MSG-SNS-02`), DLQ da assinatura e KMS liberado para o SNS —
+  `mensageria-sqs-kafka/references/sns-fanout.md`.
 - **Disponibilidade e DR derivados do SLO/RTO/RPO** — multi-AZ/multi-região justificados por requisito, com custo e
   consistência de dados explícitos; DR testado.
 - **FinOps:** tags, right-sizing, reservas/spot com encerramento gracioso.

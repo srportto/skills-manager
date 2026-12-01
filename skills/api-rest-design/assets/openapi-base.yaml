@@ -49,7 +49,7 @@ paths:
             application/problem+json:
               schema: { $ref: '#/components/schemas/ProblemDetail' }
         '422':
-          description: Regra de negócio violada ou Idempotency-Key reutilizada com outro payload
+          description: Validação de campo (lista campos), regra de negócio violada ou Idempotency-Key reutilizada com outro payload
           content:
             application/problem+json:
               schema: { $ref: '#/components/schemas/ProblemDetail' }
@@ -102,7 +102,7 @@ components:
       schema: { type: integer, minimum: 0 }
   responses:
     BadRequest:
-      description: Falha de validação de formato
+      description: Requisição ilegível (JSON malformado, header obrigatório ausente, tipo incompatível)
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/ProblemDetail' }

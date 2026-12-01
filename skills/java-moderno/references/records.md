@@ -57,4 +57,4 @@ Prova executável: [PagamentoTest](../../../examples/java/linguagem/src/test/jav
 exercita as validações dos records de [Pagamento](../../../examples/java/linguagem/src/main/java/br/com/srportto/exemplos/Pagamento.java).
 
 Atenção: o record é imutável só de forma rasa. Componente mutável (`List`, `Date`) exige cópia defensiva no
-construtor compacto (`itens = List.copyOf(itens);`).
+construtor compacto (`itens = List.copyOf(itens);`) — regra `QCJ-IMU-02`.

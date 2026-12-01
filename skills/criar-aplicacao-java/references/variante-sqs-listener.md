@@ -33,7 +33,16 @@ app:
     fila-url: ${SQS_FILA_URL}            # fila JÁ criada com DLQ + RedrivePolicy
     max-mensagens-em-voo: 10             # trabalho em voo limitado
     visibility-timeout: 60s              # maior que o p99 do processamento (ou renove durante o trabalho)
-    endpoint: ${SQS_ENDPOINT:}           # local: http://localhost:4566 (Floci); vazio em AWS real
+```
+
+O endpoint do emulador vale só no perfil local; em produção não há override (o SDK usa o padrão da região) —
+`CFG-DEF-01`, `CFG-LOC-01`:
+
+```yaml
+# application-local.yml
+app:
+  sqs:
+    endpoint: http://localhost:4566      # Floci
 ```
 
 Fila e DLQ nascem juntas (Terraform/CLI/Floci). Receita e `RedrivePolicy`:

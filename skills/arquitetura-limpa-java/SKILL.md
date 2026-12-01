@@ -177,15 +177,16 @@ O `@RestController` (driving adapter) injeta a **porta** `CriarPedidoUseCase`, n
 |---|---|---|
 | `BusinessException` (definida em `domain/exception/`) | 422 | `domain` (regra pura) ou `application` (orquestração) |
 | `ApplicationException` | 500 | `application`/`infrastructure`, falha técnica inesperada |
-| `@Valid` (Bean Validation) | 422 neste monorepo | **somente** nos DTOs de `infrastructure/web/` |
+| `@Valid` / restrição em parâmetro (Bean Validation) | 422, com a lista de campos | **somente** nos DTOs e parâmetros de `infrastructure/web/` |
+| Sintaxe: JSON ilegível, header obrigatório ausente, tipo incompatível | 400 | tratado pelo Spring MVC no handler central |
 
 O tratamento centralizado é o `ApiExceptionHandler` (`@RestControllerAdvice`) em
 `infrastructure/web/` — nenhuma outra classe monta `ResponseEntity` de erro.
 
-> **Convenção deste monorepo (decisão de 2026-08-09, D3 da change `reconciliar-contrato-spec-doc`):**
-> tanto `@Valid` quanto `BusinessException` respondem **422**; a distinção formato × regra é carregada
-> pelo *shape* do corpo (`LayoutErrosApiValidationsResponse` vs `LayoutErrosApiResponse`), não pelo
-> status. Em projeto fora deste monorepo, o default de mercado para `@Valid` é 400.
+> **Regra `ERR-HTTP-01`** (definida em `revisao-de-codigo-java/references/checklist-contrato-http.md`):
+> validação de campo e regra de negócio respondem **422**; a distinção é carregada pelo corpo (lista `campos` ×
+> código de negócio), não pelo status. Sintaxe ilegível responde 400. A regra é ajustável: projeto que mantém
+> 400 para validação registra o ajuste em ADR (`adr-padroes-java`).
 
 ## Passo a passo
 

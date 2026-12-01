@@ -1,0 +1,26 @@
+# Configuração OpenSpec do próprio catálogo (skills, agents e comandos), não de um app Java alvo.
+# O modelo para projetos Java que consomem o catálogo está em skills/openspec-catalogo-java/references/config.yaml.
+schema: spec-driven
+context: |
+  Catálogo Java 25 / Spring Boot 4 empacotado como plugin do Claude Code (prefixo exj).
+  Fontes: skills/<nome>/SKILL.md, agents/<nome>.md, commands/*.md; índice em README.md;
+  anatomia e contrato em docs/catalogo/convencoes.md.
+  Idioma: português do Brasil em textos e comentários; termos técnicos consagrados em inglês.
+  Exemplos executáveis vivem em examples/java (Java 25, sem preview) e são a fonte testada dos antes/depois.
+  Prova = `mvn -f validation/java/pom.xml verify` com saída lida; skill alterada exige evals atualizados e /exj:av.
+rules:
+  proposal:
+    - "Liste as skills, agents e comandos afetados e diga o que fica fora do escopo."
+    - "Ferramentas auxiliares (Catalogo.AUXILIARES: graphify, openspec-*, python-pro, remover-imports-nao-usados, terraform-engineer) só recebem ajustes estruturais mínimos."
+  specs:
+    - "Cada requisito nomeia a skill dona da regra; nenhuma regra é copiada integralmente para outra skill."
+    - "Cenários são verificáveis por teste em validation/java ou por caso em evals/evals.json."
+  design:
+    - "SKILL.md com no máximo 500 linhas; detalhe vai para references/ (um nível, linkado com 'quando ler')."
+    - "Comandos são finos: delegam ao agent/skill e não repetem regras."
+    - "Agents seguem o contrato de docs/catalogo/convencoes.md (escopo, skills, entradas, entregas, evidências, fronteiras)."
+  tasks:
+    - "Toda tarefa que muda skill atualiza o evals/evals.json dela; a última tarefa roda /exj:av nos casos afetados."
+    - "A penúltima tarefa roda `mvn -f validation/java/pom.xml verify` e registra o resultado."
+    - "Código Java alterado (examples/java ou assets) passa por auditoria do java-revisor com veredicto APROVADO."
+    - "Commits no padrão `tipo(escopo): resumo`, em português."

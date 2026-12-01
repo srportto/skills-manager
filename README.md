@@ -125,7 +125,7 @@ No Codex, comece com `$exj` para encaminhar uma tarefa Java à skill ou ao agent
 | Investigar N+1 | `$persistencia-jpa investigue este acesso N+1` |
 | Criar pipeline, Dockerfile e Kubernetes | `$devops-cicd prepare CI, imagem e manifests` |
 | Abrir uma mudança orientada a especificação | `/opsx:propose` |
-| Gerar um ADR | `/exj:adr` |
+| Gerar um ADR de decisão ou as ADRs de padrão de engenharia do serviço | `/exj:adr` |
 | Avaliar a qualidade dos agents | `/exj:av` |
 | Validar o catálogo | `/exj:val` |
 
@@ -133,20 +133,23 @@ Um fluxo comum de entrega é: `refinamento-de-historias` → `openspec-propose` 
 
 ## Inventário
 
-**32 skills**, uma pasta por item em `skills/`: 22 para a trilha Java, 1 para fluxo spec-driven e 9 ferramentas auxiliares. Há também **11 agents** e **12 comandos**.
+**35 skills**, uma pasta por item em `skills/`: 25 para a trilha Java, 1 para fluxo spec-driven e 9 ferramentas auxiliares. Há também **11 agents** e **12 comandos**.
 
 ### Skills da trilha Java
 
 | Skill | Responsabilidade | Agents principais |
 |---|---|---|
+| `adr-padroes-java` | ADRs de padrão de engenharia por projeto, regras verificáveis com ID e checklist de PR | `arquiteto-sistemas` |
 | `api-rest-design` | Contrato REST, OpenAPI 3.1, paginação, RFC 9457, 429/503 e idempotência | `projetista-api` |
 | `arquitetura-limpa-java` | Camadas, módulos Spring, DDD e fronteiras | `java-revisor`, `java-construtor` |
 | `banco-de-dados-performance` | SQL/SGBD, índices, tuning, conexões e replicação | `especialista-banco-dados` |
 | `chaos-engineer` | Experimentos de falha, game days, abort e recuperação | `engenheiro-chaos` |
 | `cloud-architect` | Topologia, tráfego, IAM, DR e FinOps | `arquiteto-cloud` |
+| `configuracao-java` | Onde cada valor mora, perfis, propriedades validadas, segredos AWS e Actuator | `java-construtor`, `java-revisor`, `engenheiro-devops` |
 | `criar-aplicacao-java` | Esqueleto Spring Boot 4 e variantes REST, banco, SQS e Kafka | `java-construtor` |
 | `design-system-architecture` | System design, capacidade, SLO, consistência e ADR | `arquiteto-sistemas` |
 | `devops-cicd` | Pipeline, Dockerfile, Kubernetes, probes e drenagem | `engenheiro-devops` |
+| `dynamodb-java` | DynamoDB com Enhanced Client: padrões de acesso, `Query` sem `Scan`, cursor, escrita condicional, batch, PITR e TTL | `java-construtor`, `java-revisor`, `arquiteto-sistemas` |
 | `exj` | Entrada `$exj` que encaminha tarefas Java aos especialistas do catálogo | sessão principal |
 | `gerar-diagramas` | Diagramas Mermaid versionados | sessão principal |
 | `java-moderno` | Records, sealed classes, virtual threads e demais recursos Java 25 | `java-construtor`, `java-revisor` |
@@ -157,7 +160,7 @@ Um fluxo comum de entrega é: `refinamento-de-historias` → `openspec-propose` 
 | `qualidade-codigo-java` | Clean code e refactorings aplicados | `java-construtor`, `refatorador-java` |
 | `refinamento-de-historias` | História pronta para desenvolvimento, DoR e critérios de aceite | sessão principal |
 | `resiliencia-controle-fluxo-java` | Backpressure, admissão, timeout, retry, breaker, bulkhead e fallback | `arquiteto-sistemas`, `java-construtor`, `java-revisor` |
-| `revisao-de-codigo-java` | Revisão por severidade | `java-revisor`, `projetista-api` |
+| `revisao-de-codigo-java` | Revisão por severidade e registro das regras verificáveis (IDs) | `java-revisor`, `projetista-api` |
 | `seguranca-aplicacao-java` | OWASP, JWT, CORS, abuso de recursos e quotas | `engenheiro-seguranca` |
 | `spring-data-redis` | Cache protegido, limite distribuído e streams | `java-construtor` |
 | `testes-sistemas-java` | Provas de concorrência, idempotência, falha, contrato e carga | `java-construtor`, `java-revisor` |
@@ -186,7 +189,7 @@ Um fluxo comum de entrega é: `refinamento-de-historias` → `openspec-propose` 
 
 | Agent | Papel | Entrega verificável |
 |---|---|---|
-| `arquiteto-sistemas` | Decide arquitetura, capacidade, consistência e proteções | ADR, capacidade e matriz de falhas |
+| `arquiteto-sistemas` | Decide arquitetura, capacidade, consistência e proteções; gera ADRs de padrão (variante `padroes`) | ADR, capacidade, matriz de falhas; ADRs de padrão e checklist de PR |
 | `arquiteto-cloud` | Desenha topologia, limites, DR e custo | Topologia, custo e plano de recuperação |
 | `engenheiro-chaos` | Exercita sobrecarga, falhas e recuperação | Hipótese, baseline, abort e relatório |
 | `engenheiro-devops` | Entrega pipeline, imagem, manifests e probes | Pipeline e ciclo de vida verificados |
@@ -194,7 +197,7 @@ Um fluxo comum de entrega é: `refinamento-de-historias` → `openspec-propose` 
 | `especialista-banco-dados` | Otimiza SQL, conexões, locks e lag | Baseline e comparação após ajuste |
 | `especialista-monitoramento` | Instrumenta SLO, saturação, alertas e runbook | Instrumentação validada e runbook |
 | `java-construtor` | Implementa aplicações e funcionalidades Java | Código e resultados de testes |
-| `java-revisor` | Revisa invariantes e evidências | Achados e veredicto |
+| `java-revisor` | Revisa invariantes e evidências, citando o ID da regra e a ADR do projeto | Achados e veredicto |
 | `projetista-api` | Desenha contratos HTTP | Contrato e testes de contrato |
 | `refatorador-java` | Aplica refactorings sem mudar comportamento | Testes antes e depois |
 
@@ -202,7 +205,7 @@ Um fluxo comum de entrega é: `refinamento-de-historias` → `openspec-propose` 
 
 | Comando | Finalidade |
 |---|---|
-| `/exj:adr` | Registra um ADR com `arquiteto-sistemas`. |
+| `/exj:adr` | Registra um ADR de decisão ou gera as ADRs de padrão com `arquiteto-sistemas`. |
 | `/exj:av` | Executa o protocolo de avaliação do catálogo. |
 | `/exj:val` | Executa as validações Maven e separa executado de pendente. |
 | `/exj:feat` | Refina, propõe, implementa e revisa uma feature Java. |
@@ -228,13 +231,16 @@ Um fluxo comum de entrega é: `refinamento-de-historias` → `openspec-propose` 
 | Projetar API | `api-rest-design` | `testes-sistemas-java` |
 | Diagnosticar JPA | `persistencia-jpa` | `banco-de-dados-performance` |
 | Otimizar banco | `banco-de-dados-performance` | `persistencia-jpa` |
+| Persistir em DynamoDB | `dynamodb-java` | `resiliencia-controle-fluxo-java`, `testes-sistemas-java` |
 | Padronizar logs estruturados | `monitoramento-java` | `revisao-de-codigo-java` |
 | Configurar observabilidade | `monitoramento-java` | `devops-cicd` |
 | Implementar segurança ou quotas | `seguranca-aplicacao-java` | `resiliencia-controle-fluxo-java` |
 | Refinar demanda ou história | `refinamento-de-historias` | `openspec-propose`, `api-rest-design` |
 | Revisar diff ou pull request | `revisao-de-codigo-java` | `testes-sistemas-java`, `arquitetura-limpa-java` |
+| Registrar padrões cobrados em code review | `adr-padroes-java` | `revisao-de-codigo-java` |
 | Adicionar mensageria | `mensageria-sqs-kafka` | `testes-sistemas-java` |
 | Usar Redis ou Valkey | `spring-data-redis` | `resiliencia-controle-fluxo-java` |
+| Configurar perfis, propriedades e segredos | `configuracao-java` | `seguranca-aplicacao-java`, `devops-cicd` |
 | Escolher padrões de projeto | `padroes-de-projeto-java` | `qualidade-codigo-java` |
 | Migrar para recursos modernos Java | `java-moderno` | `revisao-de-codigo-java` |
 | Gerar diagrama Mermaid | `gerar-diagramas` | `design-system-architecture` |

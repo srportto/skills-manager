@@ -7,7 +7,7 @@ mesmo nome em `src/test/java`.
 ## 1. Sealed: o que fecha e por quê
 
 Um tipo `sealed` declara quem pode estendê-lo ou implementá-lo. O compilador passa a conhecer **todos** os subtipos,
-o que permite `switch` exaustivo sem `default` (seção 4).
+o que permite `switch` exaustivo sem `default` (seção 4; regra `QCJ-SWT-01`).
 
 - `permits` lista os subtipos. Pode ser omitido quando todos estão no mesmo arquivo (como abaixo).
 - Cada subtipo direto declara como continua a hierarquia: `final` (fecha), `sealed` (fecha com nova lista) ou

@@ -24,6 +24,18 @@
         "Usa 429 com Retry-After para quota do cliente e 503 para saturação do serviço",
         "Não usa X-Forwarded-For livre como identidade da quota"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "No POST /pedidos, que status devolvo quando o JSON chega malformado, quando o campo cliente vem vazio (@NotBlank) e quando o estoque é insuficiente? Quero o corpo de erro também.",
+      "expected_output": "JSON malformado → 400; campo vazio → 422 com Problem Details listando os campos; estoque insuficiente → 422 com código de negócio e sem lista de campos (regra ERR-HTTP-01)",
+      "files": [],
+      "expectations": [
+        "Responde 400 para JSON malformado",
+        "Responde 422 para campo vazio, com a lista de campos no Problem Details",
+        "Responde 422 para regra de negócio, distinguida pelo corpo (código de negócio, sem lista de campos)",
+        "Usa application/problem+json (RFC 9457)"
+      ]
     }
   ],
   "trigger": {

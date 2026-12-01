@@ -14,6 +14,8 @@ Leia este arquivo quando implementar login, proteção contra brute force, sess�
 
 ## JWT — emissão e validação
 
+Regra verificável: `SEG-JWT-01`.
+
 ```java
 // Emissao
 String token = Jwts.builder()

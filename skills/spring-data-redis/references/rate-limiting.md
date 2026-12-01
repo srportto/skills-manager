@@ -46,6 +46,8 @@ contra DDoS.
 
 ## Antes/depois: INCR + EXPIRE
 
+Regra verificável: `RES-QTA-01`.
+
 ```java
 // ANTES: duas chamadas; se o processo cair entre elas a chave fica sem TTL e o cliente é bloqueado para sempre
 Long atual = redisTemplate.opsForValue().increment("ratelimit:" + tenant);

@@ -88,7 +88,7 @@ problem*):
 | `sealed` + `switch` exaustivo (Java 25) | **novas operacoes** | novos tipos (o compilador aponta cada ponto a alterar) | Conjunto de tipos fechado e estavel: modelagem de dominio |
 
 Na Strategy, o "nenhuma regra aplicavel" vira excecao de dominio com contexto
-(`orElseThrow(() -> new TipoPagamentoNaoSuportadoException(tipo))`), nunca `orElseThrow()` mudo
+(`orElseThrow(() -> new TipoPagamentoNaoSuportadoException(tipo))`), nunca `orElseThrow()` mudo (`ERR-EXC-01`)
 (ver [excecoes.md](excecoes.md)). Exemplos completos nos links da tabela inicial.
 
 ## L - Liskov Substitution Principle

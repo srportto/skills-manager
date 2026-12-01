@@ -36,6 +36,8 @@ exigem idempotência e reconciliação.
 
 ## Orçamento de deadline por salto
 
+Regra verificável: `RES-TMO-01`.
+
 Cada salto recebe só o que **resta** do orçamento do cliente, menos uma margem; tentativas de retry contam
 dentro do mesmo orçamento. Exemplo: cliente com 2 s.
 

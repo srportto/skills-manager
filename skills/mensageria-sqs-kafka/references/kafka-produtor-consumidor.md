@@ -4,9 +4,9 @@ Leia este arquivo quando for configurar produtor (chave, `acks`, idempotência),
 
 ## Kafka produtor
 
-- **Chave define partição e ordem**: mesma chave → mesma partição → ordem garantida entre elas. Use id de negócio
+- **Chave define partição e ordem** (`MSG-KAF-03`): mesma chave → mesma partição → ordem garantida entre elas. Use id de negócio
   estável (id do pedido/agregado). Chave muito concentrada vira **hot partition**.
-- **`acks=all`** aguarda as réplicas **em sincronia (ISR)**, não "todas as réplicas". A durabilidade real depende de
+- **`acks=all`** (`MSG-KAF-02`) aguarda as réplicas **em sincronia (ISR)**, não "todas as réplicas". A durabilidade real depende de
   `min.insync.replicas` no tópico/broker: com `replication.factor=3` e `min.insync.replicas=2`, a escrita só é
   confirmada com ao menos 2 cópias; com `min.insync.replicas=1`, `acks=all` ainda pode perder dado se o líder cair.
 - **Produtor idempotente** (`enable.idempotence=true`, default nos clientes atuais com `acks=all`) evita duplicatas
@@ -25,7 +25,7 @@ spring:
         delivery.timeout.ms: 120000
 ```
 
-Publicar **depois** do commit do banco perde o evento se o processo cair entre os dois; publicar **antes** cria
+Regra `MSG-OUT-01`. Publicar **depois** do commit do banco perde o evento se o processo cair entre os dois; publicar **antes** cria
 evento de algo que pode sofrer rollback. Use **outbox** (ver `references/idempotencia-outbox-replay-java.md`).
 
 ## Kafka consumidor

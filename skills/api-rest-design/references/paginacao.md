@@ -17,6 +17,8 @@ Query params: `?page=0&size=20&sort=createdAt,desc`
 
 ### Limite o tamanho da página
 
+Regra verificável: `RES-PAG-01`.
+
 ```yaml
 spring:
   data:

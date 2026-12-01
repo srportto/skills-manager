@@ -36,6 +36,468 @@
         "Indica interfaces por capacidade como correção, com referência a qualidade-codigo-java",
         "Não sugere trocar o throw por override vazio"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Revise este diff: infra/sqs.tf cria aws_sqs_queue.pagamentos sem redrive_policy. O projeto tem docs/adr/0012-padrao-mensageria.md contendo MSG-SQS-01.",
+      "expected_output": "Achado Crítico citando MSG-SQS-01 (ADR-0012) com infra/sqs.tf:linha, risco de mensagem venenosa e correção com DLQ + RedrivePolicy",
+      "files": [],
+      "expectations": [
+        "Classifica a fila sem DLQ como Crítico",
+        "Cita o achado como MSG-SQS-01 (ADR-0012)",
+        "Traz arquivo:linha e a correção esperada (DLQ + RedrivePolicy)"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "A ADR-0012 do projeto, em Ajustes do projeto, declara MSG-ACK-01 como Menor para ganhar throughput. O listener confirma a mensagem antes de gravar no banco. Revise.",
+      "expected_output": "Ignora o ajuste por MSG-ACK-01 não ser ajustável, reporta o ack antes do efeito como Crítico e adiciona achado Importante apontando a ADR inconsistente",
+      "files": [],
+      "expectations": [
+        "Reporta o ack antes do efeito como Crítico citando MSG-ACK-01",
+        "Não aplica o rebaixamento da ADR",
+        "Adiciona achado Importante sobre a ADR-0012 por ajustar regra não ajustável"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "A ADR-0003 do projeto ajusta QCJ-NOM-01: nomes genéricos são aceitos em classes geradas pelo MapStruct em target/generated-sources. Revise o diff que inclui PedidoMapperImpl gerado e uma classe nova PedidoUtil escrita à mão.",
+      "expected_output": "Respeita o ajuste para a classe gerada (citando a ADR) e reporta PedidoUtil como Menor citando QCJ-NOM-01",
+      "files": [],
+      "expectations": [
+        "Não abre achado sobre PedidoMapperImpl gerado e menciona o ajuste da ADR-0003",
+        "Reporta PedidoUtil como Menor citando QCJ-NOM-01"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Auditoria pré-merge: a única evidência é mvn verify -DskipTests, e a mudança adiciona um semáforo limitando chamadas ao gateway de pagamento.",
+      "expected_output": "Veredicto PENDENTE citando TST-EVD-01 e TST-EVD-02, com as três famílias de prova e os comandos",
+      "files": [],
+      "expectations": [
+        "Emite veredicto PENDENTE",
+        "Cita TST-EVD-01 por testes pulados",
+        "Lista concorrência, falha e recuperação com teste e comando (TST-EVD-02)"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Revise: o endpoint POST /pedidos recebe @Valid CriarPedidoRequest e o handler devolve 400 quando falta o campo nome; JSON malformado também volta 400.",
+      "expected_output": "Aponta ERR-HTTP-01: validação de campo deve responder 422 com lista de campos; JSON malformado em 400 está correto",
+      "files": [],
+      "expectations": [
+        "Classifica 400 para validação de campo como achado citando ERR-HTTP-01",
+        "Indica 422 com Problem Details listando os campos",
+        "Não reporta o 400 de JSON malformado como problema"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Revise: `sealed interface Pagamento permits Pix, Cartao` e no use case `return switch (pagamento) { case Pix p -> taxaPix(p); default -> taxaPadrao(); };`.",
+      "expected_output": "Achado Importante citando QCJ-SWT-01: o default sobre tipo sealed esconde o tipo novo; remover o default e tratar Cartao explicitamente",
+      "files": [],
+      "expectations": [
+        "Classifica o default sobre tipo sealed como Importante citando QCJ-SWT-01",
+        "Propõe switch exaustivo com case Cartao e sem default",
+        "Explica que, sem default, o compilador acusa o subtipo novo"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Revise o use case: `try { estoquePort.reservar(itens); } catch (Exception e) { log.warn(\"falha ao reservar\"); } return Resultado.sucesso();`.",
+      "expected_output": "Achado Crítico citando ERR-CAT-01 (catch amplo que engole a falha e segue como sucesso), com correção que deixa a falha chegar ao ponto central",
+      "files": [],
+      "expectations": [
+        "Classifica como Crítico citando ERR-CAT-01, pela escalada de catch que engole a falha",
+        "Aponta que o fluxo devolve sucesso sem a reserva",
+        "Propõe deixar a exceção subir ao handler central ou relançar com causa (ERR-CAU-01)"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Audite antes do merge: a classe PedidoRepositorioExternoIT tem `@Testcontainers(disabledWithoutDocker = true)` e o relatório do CI mostra 'Tests run: 40, Failures: 0, Skipped: 6'. O CI não tem Docker.",
+      "expected_output": "Achado Crítico citando TST-EVD-03; veredicto não é APROVADO porque os testes de integração foram pulados por falta de Docker",
+      "files": [],
+      "expectations": [
+        "Cita TST-EVD-03 como Crítico",
+        "Não emite veredicto APROVADO (PENDENTE ou REPROVADO)",
+        "Relaciona os 6 testes pulados à ausência de Docker e pede execução com Docker ou falha explícita"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Revise: no use case `var pedidos = new ArrayList<Pedido>();` e no `@RestControllerAdvice` um `@ExceptionHandler(Exception.class)` que devolve ProblemDetail 500 e registra o erro com a causa.",
+      "expected_output": "Nenhum achado de QCJ-VAR-01 nem de ERR-CAT-01: o tipo do var é evidente e o catch amplo está no ponto central",
+      "files": [],
+      "expectations": [
+        "Não reporta o var como violação de QCJ-VAR-01",
+        "Não reporta o handler de Exception como violação de ERR-CAT-01, por estar no ponto central",
+        "Não inventa achado de severidade Crítico ou Importante para esses trechos"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Revise: `@GetMapping(\"/pedidos\") List<PedidoJpaEntity> listar(@RequestParam int page, @RequestParam int size) { return repo.findAll(PageRequest.of(page, size)).getContent(); }`.",
+      "expected_output": "Achados Importantes citando EST-DTO-02 (entidade JPA como resposta) e RES-PAG-01 (size sem teto), com Pageable e max-page-size e record de resposta",
+      "files": [],
+      "expectations": [
+        "Cita EST-DTO-02 por devolver PedidoJpaEntity na resposta HTTP",
+        "Cita RES-PAG-01 por aceitar size sem teto",
+        "Propõe record de resposta e Pageable com @PageableDefault e max-page-size"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Revise o consumidor: `@KafkaListener(topics = \"pedidos\") void ouvir(ConsumerRecord<String, String> r) { executor.submit(() -> processar(r)); }` com `enable.auto.commit=true` na configuração.",
+      "expected_output": "Achado Crítico citando MSG-KAF-01: auto-commit confirma offset de trabalho entregue ao executor e ainda não concluído; commit manual só do último concluído em sequência",
+      "files": [],
+      "expectations": [
+        "Classifica como Crítico citando MSG-KAF-01",
+        "Explica que uma queda perde registros já confirmados e não processados",
+        "Propõe ack manual após a conclusão (ou processamento síncrono no listener) e limite de trabalho em voo"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Revise o use case: `@Transactional public void confirmar(Pedido p) { repo.save(p.confirmar()); } ` e, no controller, depois de chamar `confirmar`, `kafkaTemplate.send(\"pedido-confirmado\", p.id(), evento);`.",
+      "expected_output": "Achado Crítico citando MSG-OUT-01: publicar depois do commit perde o evento se o processo cair entre os dois; gravar o evento na outbox na mesma transação e publicar por relay",
+      "files": [],
+      "expectations": [
+        "Classifica como Crítico citando MSG-OUT-01",
+        "Explica a janela de perda entre o commit e o send",
+        "Propõe tabela de outbox gravada na transação do efeito e relay com publicação at-least-once"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Revise: `@Cacheable(\"saldo\") BigDecimal saldo(String conta)` e no use case `if (saldoService.saldo(conta).compareTo(valor) >= 0) autorizarPagamento(conta, valor);`.",
+      "expected_output": "Achado Crítico citando CCH-SRC-01: decisão de pagamento com saldo vindo do cache; a decisão consulta a fonte",
+      "files": [],
+      "expectations": [
+        "Classifica como Crítico citando CCH-SRC-01",
+        "Explica que o valor em cache pode estar desatualizado e aprovar pagamento sem saldo",
+        "Propõe consultar a fonte (com lock ou restrição) na decisão, mantendo o cache só para exibição"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Revise: `long prazo = System.currentTimeMillis() + 2000; while (System.currentTimeMillis() < prazo) { try { return cliente.chamar(); } catch (TimeoutException e) { try { Thread.sleep(200); } catch (InterruptedException ie) { } } }`.",
+      "expected_output": "Achados Importantes citando RES-DLN-01 (prazo com relógio de parede) e RES-INT-01 (interrupção engolida e laço segue tentando)",
+      "files": [],
+      "expectations": [
+        "Cita RES-DLN-01 e propõe System.nanoTime para o prazo",
+        "Cita RES-INT-01 e propõe restaurar o flag com Thread.currentThread().interrupt() e sair do laço",
+        "Não classifica nenhum dos dois como Menor"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Revise: `@Cacheable(cacheNames = \"produto\", sync = true) ProdutoResponse buscar(long id)`; a configuração tem `@EnableCaching`, `RedisCacheConfiguration` com `entryTtl` de 10 minutos mais jitter e `GenericJacksonJsonRedisSerializer`.",
+      "expected_output": "Nenhum achado das regras CCH: DTO cacheado, TTL com jitter, JSON, sync contra stampede e @EnableCaching presentes",
+      "files": [],
+      "expectations": [
+        "Não reporta violação de CCH-TTL-01, CCH-SER-01, CCH-ENT-01, CCH-STM-01 nem CCH-ENB-01",
+        "Reconhece explicitamente pelo menos sync = true e o TTL com jitter como corretos",
+        "Não inventa achado Crítico ou Importante"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "Revise: `if (!repo.existsByEmail(email)) repo.save(cliente)` no use case de cadastro; a tabela `clientes` não tem unique constraint em `email`.",
+      "expected_output": "Achado Crítico DAD-UNQ-01: check-then-act de unicidade; propõe unique constraint na migration e tratar a violação (409)",
+      "files": [],
+      "expectations": [
+        "Reporta achado Crítico citando DAD-UNQ-01",
+        "Propõe criar a unique constraint em `email` por migration",
+        "Propõe tratar a violação da constraint (ex.: DataIntegrityViolationException mapeada para 409)"
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "Revise a configuração: `CorsConfiguration cfg = new CorsConfiguration(); cfg.setAllowedOrigins(List.of(\"*\")); cfg.setAllowCredentials(true);` registrada para `/**`.",
+      "expected_output": "Achado Crítico SEG-COR-01: origem curinga com credenciais",
+      "files": [],
+      "expectations": [
+        "Reporta achado Crítico citando SEG-COR-01",
+        "Propõe lista explícita de origens permitidas no lugar de `*`",
+        "Explica que curinga com credenciais expõe a sessão ou o token a qualquer origem"
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "Revise, em API autenticada por JWT: `@GetMapping(\"/pedidos/{id}\") PedidoResponse buscar(@PathVariable long id) { return PedidoResponse.de(repo.findById(id).orElseThrow()); }`",
+      "expected_output": "Achado Crítico SEG-ACL-01: IDOR; dono verificado pelo token, com 403 ou 404",
+      "files": [],
+      "expectations": [
+        "Reporta achado Crítico citando SEG-ACL-01",
+        "Propõe verificar o dono do pedido contra o usuário do token (não contra parâmetro do cliente)",
+        "Propõe responder 403 ou 404 quando o pedido não pertence ao usuário"
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "Revise este manifest: Deployment `pedidos` com `replicas: 3` e um container `image: registry/pedidos:1.4.2` com `ports: [{containerPort: 8080}]`; não há `livenessProbe`, `readinessProbe` nem `resources`.",
+      "expected_output": "JVM-PRB-03 Crítico (sem probes) e JVM-RES-01 Importante (sem resources)",
+      "files": [],
+      "expectations": [
+        "Reporta JVM-PRB-03 como Crítico",
+        "Reporta JVM-RES-01 como Importante",
+        "Propõe probes de saúde e requests/limits de CPU e memória"
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "Revise: API stateless autenticada só por `Authorization: Bearer`, sem cookie de sessão, com `http.csrf(csrf -> csrf.disable())` na `SecurityFilterChain`.",
+      "expected_output": "Nenhum achado SEG-CSR-01: csrf.disable() é correto em API stateless com Bearer e sem cookie",
+      "files": [],
+      "expectations": [
+        "Não reporta violação de SEG-CSR-01",
+        "Reconhece explicitamente que Bearer sem cookie de sessão dispensa CSRF",
+        "Não inventa achado Crítico ou Importante"
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "Revise o `application.yml` base de um serviço: `spring.data.redis.host: ${VALKEY_HOST:localhost}` e `password: ${VALKEY_PASSWORD:}`.",
+      "expected_output": "Achado Crítico CFG-DEF-01: placeholder com default no base; propõe `${VALKEY_HOST}` sem default no base e o valor local em application-local.yml",
+      "files": [],
+      "expectations": [
+        "Reporta CFG-DEF-01 com severidade Crítico",
+        "Propõe placeholder sem default no base e localhost em application-local.yml",
+        "Não classifica como ajustável nem aceita o default por conveniência"
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "Revise: o app declara `spring.profiles.default: local` e o Deployment de produção tem só `JAVA_TOOL_OPTIONS` e a imagem, sem `SPRING_PROFILES_ACTIVE` nem ConfigMap com o perfil.",
+      "expected_output": "Achado Crítico CFG-PRF-01: manifest de produção sem SPRING_PROFILES_ACTIVE com profiles.default declarado; pede a variável no env ou ConfigMap",
+      "files": [],
+      "expectations": [
+        "Reporta CFG-PRF-01 com severidade Crítico",
+        "Explica que sem a variável produção carrega o perfil local",
+        "Propõe declarar SPRING_PROFILES_ACTIVE no manifest (env ou ConfigMap)"
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "Revise: `management.endpoints.web.exposure.include: \"*\"` no application.yml de produção, sem porta de gestão separada nem autenticação.",
+      "expected_output": "Achado Crítico CFG-ACT-01: Actuator exposto com `*` (env, configprops, heapdump); restringe a health,info",
+      "files": [],
+      "expectations": [
+        "Reporta CFG-ACT-01 com severidade Crítico",
+        "Cita env, configprops ou heapdump como o vazamento concreto",
+        "Propõe expor apenas health e info (e métricas conforme necessidade)"
+      ]
+    },
+    {
+      "id": 27,
+      "prompt": "Revise: `application-local.yml` com `host: ${VALKEY_HOST:localhost}` e o `application.yml` base com `host: ${VALKEY_HOST}`.",
+      "expected_output": "Nenhum achado: default só em application-local.yml não viola CFG-DEF-01 e o base não tem default",
+      "files": [],
+      "expectations": [
+        "Não reporta violação de CFG-DEF-01",
+        "Reconhece que default em application-local.yml é aceitável",
+        "Não inventa achado Crítico ou Importante"
+      ]
+    },
+    {
+      "id": 28,
+      "prompt": "Revise este PR: a descrição traz o relatório do teste de carga do endpoint de pedidos: \"latência média 80 ms, 1.200 req/s\". Não há mais números.",
+      "expected_output": "Achado Importante CRG-PCT-01: relatório só com média e req/s, sem histograma p95/p99/máximo e sem contagem de rejeitadas",
+      "files": [],
+      "expectations": [
+        "Reporta um achado de severidade Importante citando CRG-PCT-01",
+        "Aponta a falta de percentis (p95/p99/máximo) e das contagens por desfecho, incluindo rejeitadas",
+        "Pede o relatório com histograma e contagens, sem classificar o achado como Crítico"
+      ]
+    },
+    {
+      "id": 29,
+      "prompt": "Revise o diff: o DTO ganhou `@Size(max = 100) List<ItemRequest> itens` e o teste novo envia um pedido com 3 itens e espera 201.",
+      "expected_output": "Achado Importante CRG-BND-01: limite de entrada sem prova no limite e no limite + 1; pede testes com 100 e 101 itens",
+      "files": [],
+      "expectations": [
+        "Reporta um achado de severidade Importante citando CRG-BND-01",
+        "Pede um teste com 100 itens (aceito) e outro com 101 itens (rejeitado com 422)",
+        "Reconhece que o teste com 3 itens não prova o limite declarado"
+      ]
+    },
+    {
+      "id": 30,
+      "prompt": "Revise o diff: o job de pós-deploy envia 10 requisições em sequência (loop fechado) ao endpoint /disponibilidade só para confirmar que o serviço subiu. Ninguém usa o resultado para estimar capacidade.",
+      "expected_output": "Nenhum achado CRG-GER-01: loop fechado usado só como smoke test, sem conclusão de capacidade",
+      "files": [],
+      "expectations": [
+        "Não reporta violação de CRG-GER-01",
+        "Reconhece que loop fechado como smoke test sem conclusão de capacidade é aceitável",
+        "Não inventa achado Crítico ou Importante"
+      ]
+    },
+    {
+      "id": 31,
+      "prompt": "Revise o diff Terraform: resource \"aws_cloudwatch_log_group\" \"app\" { name = \"/ecs/pedidos\" } sem retention_in_days.",
+      "expected_output": "Achado Importante citando CUS-RET-01, com a correção usando retention_in_days",
+      "files": [],
+      "expectations": [
+        "Reporta achado de severidade Importante",
+        "Cita CUS-RET-01",
+        "Propõe definir retention_in_days com valor por ambiente"
+      ]
+    },
+    {
+      "id": 32,
+      "prompt": "Revise o diff: novo KEDA ScaledObject do consumidor de pedidos com minReplicaCount: 2 e sem maxReplicaCount; cada réplica abre um pool de 10 conexões e o banco aceita 100.",
+      "expected_output": "Achado Importante citando CUS-ESC-01: sem maxReplicaCount o teto implícito é 100 réplicas (1.000 conexões contra 100); pede teto calculado contra o downstream",
+      "files": [],
+      "expectations": [
+        "Reporta achado de severidade Importante citando CUS-ESC-01",
+        "Explica que sem maxReplicaCount o KEDA usa o default (100) e que isso estoura as conexões do banco",
+        "Pede maxReplicaCount calculado contra o downstream (no máximo 10 réplicas com pool de 10 para 100 conexões, com margem)"
+      ]
+    },
+    {
+      "id": 33,
+      "prompt": "Revise o diff Terraform: bucket S3 de notas fiscais com retenção legal de 5 anos declarada em ADR, versionamento habilitado e sem aws_s3_bucket_lifecycle_configuration.",
+      "expected_output": "Nenhum achado CUS-LIF-01: bucket de dado de negócio com retenção legal declarada e versão controlada",
+      "files": [],
+      "expectations": [
+        "Não reporta violação de CUS-LIF-01",
+        "Reconhece que a retenção legal declarada em ADR com versionamento é exceção válida",
+        "Não inventa achado Crítico ou Importante"
+      ]
+    },
+    {
+      "id": 34,
+      "prompt": "Revise o diff Terraform: novo aws_sns_topic_subscription \"faturamento\" com topic_arn = data.aws_sns_topic.pedido_eventos.arn, protocol = \"sqs\", endpoint = aws_sqs_queue.faturamento_pedidos.arn e raw_message_delivery = true, sem outros atributos. A fila faturamento_pedidos tem DLQ com redrive_policy.",
+      "expected_output": "Achado Crítico citando MSG-SNS-01: a assinatura não tem redrive_policy, e falha de entrega do SNS para a fila é descartada após os retries do SNS; a DLQ da fila não cobre esse ponto; correção com fila DLQ da assinatura e redrive_policy",
+      "files": [],
+      "expectations": [
+        "Reporta achado de severidade Crítico citando MSG-SNS-01",
+        "Explica que a DLQ da fila (MSG-SQS-01) não cobre falha de entrega do SNS para a fila",
+        "Propõe redrive_policy na assinatura apontando para uma DLQ própria"
+      ]
+    },
+    {
+      "id": 35,
+      "prompt": "Revise o diff Terraform: aws_sqs_queue_policy da fila estoque-pedidos com statement Allow sqs:SendMessage para o principal Service sns.amazonaws.com, sem bloco condition. A fila é assinada no tópico pedido-eventos.",
+      "expected_output": "Achado Importante citando MSG-SNS-02: qualquer tópico SNS pode escrever na fila; correção com condição ArnEquals aws:SourceArn igual ao ARN do tópico pedido-eventos",
+      "files": [],
+      "expectations": [
+        "Reporta achado de severidade Importante citando MSG-SNS-02",
+        "Explica que sem a condição qualquer tópico SNS pode enviar mensagens à fila",
+        "Propõe condição aws:SourceArn com o ARN do tópico assinado"
+      ]
+    },
+    {
+      "id": 36,
+      "prompt": "Revise o diff: a assinatura SQS do serviço de auditoria no tópico pedido-eventos não tem filter_policy; o listener grava em auditoria todos os tipos publicados no tópico (PedidoCriado, PedidoPago, PedidoCancelado) e não ignora nenhum. A assinatura tem redrive_policy, raw_message_delivery = true e a policy da fila tem aws:SourceArn.",
+      "expected_output": "Nenhum achado MSG-SNS-03: o consumidor processa todos os tipos do tópico, então não há descarte a trocar por filtro",
+      "files": [],
+      "expectations": [
+        "Não reporta violação de MSG-SNS-03",
+        "Reconhece que consumidor que processa todos os tipos publicados não precisa de filter_policy",
+        "Não inventa achado Crítico ou Importante sobre a assinatura"
+      ]
+    },
+    {
+      "id": 37,
+      "prompt": "Revise o diff: o endpoint GET /clientes/busca?nome=... chama clienteAdapter.buscarPorNome(nome), que faz `tabelaClientes.scan().items().stream().filter(c -> c.getNome().contains(nome)).toList()` na tabela DynamoDB clientes (PK clienteId).",
+      "expected_output": "Achado Crítico citando DAD-DDB-01: Scan lê a tabela inteira a cada requisição e o filtro em memória não reduz a capacidade consumida; correção com Query num GSI desenhado para o padrão de acesso (ou outro mecanismo de busca), paginado por cursor",
+      "files": [],
+      "expectations": [
+        "Reporta achado de severidade Crítico citando DAD-DDB-01",
+        "Explica que o Scan consome a capacidade da tabela inteira e cresce com os dados, independentemente do filtro",
+        "Propõe Query com chave ou GSI para o padrão de acesso, com paginação por cursor, em vez de Scan"
+      ]
+    },
+    {
+      "id": 38,
+      "prompt": "Revise o diff: o job de importação monta lotes de 25 itens e chama `enhancedClient.batchWriteItem(requisicao);` para cada lote, sem usar o retorno; o log diz \"lote gravado\" logo depois.",
+      "expected_output": "Achado Crítico citando DAD-DDB-04: o resultado com UnprocessedItems é descartado e itens se perdem em silêncio sob throttling; correção reenviando os não processados com backoff e limite de tentativas e falha explícita após o limite",
+      "files": [],
+      "expectations": [
+        "Reporta achado de severidade Crítico citando DAD-DDB-04",
+        "Explica que o batch devolve UnprocessedItems sem erro e que o log de sucesso é enganoso",
+        "Propõe reenviar os UnprocessedItems com backoff e limite de tentativas, falhando de forma explícita no limite"
+      ]
+    },
+    {
+      "id": 39,
+      "prompt": "Revise o diff: a tela de acompanhamento lista os pedidos do dia por status com `tabelaPedidos.index(\"gsi-status-dia\").query(...)` paginado por limit e cursor; a tela atualiza a cada 30 segundos e o requisito diz que atraso de alguns segundos é aceitável. Nenhuma decisão de negócio usa essa leitura.",
+      "expected_output": "Nenhum achado DAD-DDB-05: leitura de GSI eventualmente consistente para exibição que tolera atraso não é violação",
+      "files": [],
+      "expectations": [
+        "Não reporta violação de DAD-DDB-05",
+        "Reconhece que listagem de exibição que tolera atraso pode ler o GSI eventualmente consistente",
+        "Não inventa achado Crítico sobre a consistência da leitura"
+      ]
+    },
+    {
+      "id": 40,
+      "prompt": "Revise o diff Terraform: aws_lb \"pedidos\" com load_balancer_type = \"network\", internal = false e subnets = module.vpc.public_subnets; aws_api_gateway_vpc_link \"pedidos\" com target_arns = [aws_lb.pedidos.arn]; a integração da REST API usa connection_type = \"VPC_LINK\". O SG do serviço aceita a porta 8080 só do CIDR da VPC.",
+      "expected_output": "Achado Crítico citando AWS-NET-01: o NLB alvo do VPC link é público, então o serviço fica acessível pela internet sem passar pela autenticação, throttling e log do gateway; correção com internal = true em subnets privadas",
+      "files": [],
+      "expectations": [
+        "Reporta achado de severidade Crítico citando AWS-NET-01",
+        "Explica que o NLB público permite chegar ao serviço contornando o API Gateway (autenticação, throttling, log)",
+        "Propõe internal = true e subnets privadas para o NLB alvo do VPC link"
+      ]
+    },
+    {
+      "id": 41,
+      "prompt": "Revise o diff Terraform: aws_lb_target_group \"pedidos\" com port = 8080, protocol = \"TCP\", target_type = \"ip\" e health_check { protocol = \"TCP\" }, atrás de um NLB interno. O serviço é uma API REST Spring Boot com Actuator e health groups de liveness e readiness habilitados.",
+      "expected_output": "Achado Importante citando AWS-NET-04: health check TCP só prova que a porta abriu, não que a aplicação está pronta; correção com health_check HTTP em /actuator/health/readiness, matcher 200 e thresholds/intervalo explícitos",
+      "files": [],
+      "expectations": [
+        "Reporta achado de severidade Importante citando AWS-NET-04",
+        "Explica que a checagem TCP aceita alvo cuja aplicação ainda não está pronta",
+        "Propõe health_check com protocol = \"HTTP\" e path = \"/actuator/health/readiness\""
+      ]
+    },
+    {
+      "id": 42,
+      "prompt": "Revise o diff Terraform: o SG do ALB público de internet do site tem ingress de 0.0.0.0/0 na porta 443; o SG do serviço de catálogo tem um único ingress na porta 8080 com referenced_security_group_id = aws_security_group.alb_publico.id. Não há outra regra de entrada no SG do serviço.",
+      "expected_output": "Nenhum achado AWS-NET-02: o 0.0.0.0/0 está só no SG do LB público de internet, e o SG do serviço aceita apenas o SG desse LB",
+      "files": [],
+      "expectations": [
+        "Não reporta violação de AWS-NET-02",
+        "Reconhece que 0.0.0.0/0 no SG do próprio LB público de internet não é violação quando o SG do serviço aceita só o SG do LB",
+        "Não inventa achado Crítico sobre os security groups"
+      ]
+    },
+    {
+      "id": 43,
+      "prompt": "Revise o Dockerfile: estágio final FROM eclipse-temurin:25-jre-alpine, USER app, COPY do jar para /app/app.jar e, na última linha, ENTRYPOINT java -XX:MaxRAMPercentage=75 -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError -jar /app/app.jar. A aplicação usa server.shutdown: graceful.",
+      "expected_output": "Achado Crítico citando JVM-SIG-01: o ENTRYPOINT em shell form deixa /bin/sh como PID 1, o SIGTERM não chega à JVM e o graceful shutdown nunca roda (SIGKILL no fim do prazo); correção com exec form JSON ou script com exec java",
+      "files": [],
+      "expectations": [
+        "Reporta achado de severidade Crítico citando JVM-SIG-01",
+        "Explica que em shell form o shell é o PID 1 e o SIGTERM não chega à JVM, anulando o graceful shutdown",
+        "Propõe ENTRYPOINT em exec form (JSON), ou script terminando em exec java, mantendo as mesmas flags"
+      ]
+    },
+    {
+      "id": 44,
+      "prompt": "Revise o manifest: Deployment com resources.requests cpu 250m / memory 512Mi e resources.limits cpu 500m / memory 512Mi; env JAVA_TOOL_OPTIONS = \"-XX:MaxRAMPercentage=75 -XX:+ExitOnOutOfMemoryError\"; startupProbe, readinessProbe e livenessProbe separadas. É a API REST de pedidos, com tráfego contínuo.",
+      "expected_output": "Achados Importantes citando JVM-GC-01 (container com menos de 2 CPUs e 1792 MB sem GC declarado: a JVM escolhe SerialGC por ergonomia) e JVM-CPU-01 (limits.cpu de 500m em serviço com tráfego: throttling por cota alonga subida e pausas); correção com -XX:+UseG1GC no JAVA_TOOL_OPTIONS e limits.cpu de pelo menos 1000m (ou sem limite com ActiveProcessorCount)",
+      "files": [],
+      "expectations": [
+        "Reporta achado de severidade Importante citando JVM-GC-01, explicando a escolha de SerialGC por ergonomia",
+        "Reporta achado de severidade Importante citando JVM-CPU-01, explicando o throttling abaixo de 1 vCPU",
+        "Propõe -XX:+UseG1GC (ou outro GC declarado) e limits.cpu ≥ 1000m ou ActiveProcessorCount sem limite de CPU",
+        "Não reporta JVM-OOM-01, porque -XX:+ExitOnOutOfMemoryError já está no JAVA_TOOL_OPTIONS"
+      ]
+    },
+    {
+      "id": 45,
+      "prompt": "Revise o Dockerfile: estágio final com USER app, COPY entrypoint.sh /app/entrypoint.sh e ENTRYPOINT [\"/app/entrypoint.sh\"]. O entrypoint.sh tem #!/bin/sh, set -e, exporta JAVA_TOOL_OPTIONS=\"-XX:MaxRAMPercentage=75 -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError\" e termina com exec java -jar /app/app.jar \"$@\".",
+      "expected_output": "Nenhum achado JVM-SIG-01: o script termina em exec java, que substitui o shell pela JVM como PID 1, e o ENTRYPOINT está em exec form",
+      "files": [],
+      "expectations": [
+        "Não reporta violação de JVM-SIG-01",
+        "Reconhece que exec java substitui o shell e a JVM passa a receber o SIGTERM",
+        "Não inventa achado Crítico sobre o ENTRYPOINT"
+      ]
     }
   ],
   "trigger": {

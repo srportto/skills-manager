@@ -98,9 +98,9 @@ inválidos rejeitados) e o checklist por feature marcado, citando o item OWASP d
 
 ## Gotchas
 
-- Propriedade `spring.security.headers.*` **não existe** no Spring Boot: headers se configuram na
+- Propriedade `spring.security.headers.*` (`SEG-HDR-01`) **não existe** no Spring Boot: headers se configuram na
   `SecurityFilterChain` (`configuracao-headers-cors.md`).
-- `csrf.disable()` só vale para API stateless com Bearer token; com cookie de sessão, mantenha CSRF.
+- `csrf.disable()` (`SEG-CSR-01`) só vale para API stateless com Bearer token; com cookie de sessão, mantenha CSRF.
 - Validação de entrada não substitui query parametrizada nem escape na saída.
 - Rate limit de aplicação não substitui proteção volumétrica de borda (WAF/CDN).
 - Limites de tráfego, formato de log e MDC têm fonte única em outras skills
@@ -112,7 +112,7 @@ Regras inegociáveis — cada uma reforça um item do checklist acima; violá-la
 qualquer revisão de segurança.
 
 ## MUST DO
-- Hash de senha com bcrypt/argon2id; queries sempre parametrizadas; valide/sanitize toda entrada.
+- Hash de senha com bcrypt/argon2id (`SEG-SEN-01`); queries sempre parametrizadas (`SEG-SQL-01`); valide/sanitize toda entrada.
 - Rate limiting em endpoints de autenticação; security headers (CSP, HSTS, X-Frame-Options).
 - Logue eventos de segurança (failed auth, privilege escalation) sem logar o segredo.
 - Segredos em env vars/secret manager; HTTPS obrigatório em produção (HSTS).
@@ -120,7 +120,7 @@ qualquer revisão de segurança.
 ## MUST NOT DO
 - Senha em plaintext ou encriptada reversivelmente; algoritmo fraco (MD5, SHA-1, DES, ECB).
 - Confiar em entrada do usuário sem validação; expor dado sensível em log ou error response.
-- Hardcode de segredo/credencial em código; `allowedOrigins("*")` com `allowCredentials(true)`;
+- Hardcode de segredo/credencial em código (`SEG-SEC-01`); `allowedOrigins("*")` com `allowCredentials(true)` (`SEG-COR-01`);
   stack trace em error response de produção.
 
 ## Quem aplica o quê

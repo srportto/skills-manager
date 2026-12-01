@@ -1,12 +1,12 @@
 ---
 name: mensageria-sqs-kafka
-description: "Referência de mensageria em apps Java/Spring Boot hexagonais — SQS (visibility timeout e renovação, DLQ com `RedrivePolicy`, mensagens em voo limitadas) e Kafka (ordenação por chave, consumer group, pause/resume, commit do concluído, retry/DLT, rebalance), idempotência transacional, outbox/inbox, replay controlado e ponto central de decisão de erro. Use em dúvida de ack/offset, DLQ, idempotência, retry de listener, backlog ou replay. Uso: agents `java-revisor`/`java-construtor` ou `/mensageria-sqs-kafka`; não carregar proativamente."
+description: "Referência de mensageria em apps Java/Spring Boot hexagonais — SQS (visibility timeout e renovação, DLQ com `RedrivePolicy`, mensagens em voo limitadas), SNS (fan-out para SQS: assinatura com DLQ, policy da fila, filtro, FIFO) e Kafka (ordenação por chave, consumer group, pause/resume, commit do concluído, retry/DLT, rebalance), idempotência transacional, outbox/inbox, replay controlado e ponto central de decisão de erro. Use em dúvida de ack/offset, DLQ, idempotência, retry de listener, backlog ou replay. Uso: agents `java-revisor`/`java-construtor` ou `/mensageria-sqs-kafka`; não carregar proativamente."
 license: MIT
 metadata:
   author: https://github.com/srportto/srportto
   version: "2.0.0"
   domain: messaging
-  triggers: DLQ, SQS, Kafka, idempotência, visibility timeout, consumer group, retry, listener, DLT, redrive, outbox, offset, ack, replay, backlog, pause, rebalance
+  triggers: DLQ, SQS, SNS, fan-out, Kafka, idempotência, visibility timeout, consumer group, retry, listener, DLT, redrive, outbox, offset, ack, replay, backlog, pause, rebalance
   role: specialist
   scope: messaging
   output-format: code
@@ -22,14 +22,15 @@ dona de ack, offset, DLQ/DLT, outbox e replay.
 
 ## Quando usar / Quando NÃO usar
 
-- **Usar:** dúvida de ack/offset, DLQ, idempotência, retry de listener, backlog, replay, outbox, escolha de broker.
+- **Usar:** dúvida de ack/offset, DLQ, idempotência, retry de listener, backlog, replay, outbox, escolha de broker,
+  publicação em SNS e fan-out SNS → SQS.
 - **NÃO usar:** gerar aplicação nova → `criar-aplicacao-java`; dúvida de camada → `arquitetura-limpa-java`;
   o que logar → `monitoramento-java/references/logs-por-camada.md`; métricas de lag/backlog → `monitoramento-java`;
   deadline/retry/breaker gerais → `resiliencia-controle-fluxo-java`.
 
 ## Entradas
 
-Broker (SQS, Kafka ou ambos); efeito do consumo (banco, HTTP, publicação); tolerância a duplicata e a perda;
+Broker (SQS, SNS → SQS, Kafka ou combinação); quem declara tópico, fila e assinatura; efeito do consumo (banco, HTTP, publicação); tolerância a duplicata e a perda;
 tempo máximo de processamento; taxa de chegada e capacidade downstream; necessidade de ordem e de replay.
 
 ## Regras duras (reprovam em revisão)
@@ -56,6 +57,10 @@ tempo máximo de processamento; taxa de chegada e capacidade downstream; necessi
 (read-process-write entre tópicos). Elas **não** tornam exatamente-uma-vez um efeito externo (banco, HTTP,
 e-mail). Para efeitos externos: idempotência persistida + outbox/inbox.
 
+**SNS → SQS (fan-out)** também é at-least-once e tem dois pontos de perda: a DLQ da fila cobre falha do consumidor;
+a **DLQ da assinatura** cobre falha de entrega do SNS para a fila. Uma fila por consumidor, policy da fila restrita
+ao tópico e infraestrutura da fila no repositório do consumidor: [sns-fanout.md](references/sns-fanout.md).
+
 ## Onde a mensageria vive na arquitetura
 
 Listener SQS e consumer Kafka são **driving adapters** em `infrastructure/messaging/`: recebem a mensagem,
@@ -81,6 +86,7 @@ flowchart LR
 | Produtor/consumidor Kafka: chave, `acks`, commit, poll, rebalance | `references/kafka-produtor-consumidor.md` |
 | Ritmo de consumo, pausa por partição, backlog | `references/controle-consumo-java.md` |
 | Duplicata, outbox/inbox, replay | `references/idempotencia-outbox-replay-java.md` |
+| Publicar em SNS, fan-out SNS → SQS, assinatura, filtro, FIFO | `references/sns-fanout.md` |
 | SQS × Kafka × RabbitMQ | `references/escolha-broker.md` |
 
 ## Passo a passo
@@ -117,13 +123,14 @@ Detalhes e provas: [idempotência, outbox e replay](references/idempotencia-outb
 | Erro | Consequência | Correção |
 |---|---|---|
 | Fila SQS sem DLQ | Mensagem venenosa reentrega para sempre | [sqs-dlq-redrive.md](references/sqs-dlq-redrive.md) |
+| Assinatura SNS → SQS sem `redrive_policy` (`MSG-SNS-01`) | Falha de entrega do SNS descartada em silêncio | DLQ da assinatura ([sns-fanout.md](references/sns-fanout.md)) |
 | Ack/commit antes do efeito durável | Perda em queda | Confirmar só após efeito ou quarentena durável |
-| Descarte genérico de mensagem "inválida" | Dado de negócio some sem rastro | Quarentena durável e então confirmar |
+| Descarte genérico de mensagem "inválida" (`MSG-DSC-01`) | Dado de negócio some sem rastro | Quarentena durável e então confirmar |
 | Receber mais mensagens do que processa | Reentregas por visibility timeout, duplicatas | Limitar em voo; deixar backlog no broker |
 | Parar o `poll()` durante processamento longo | Rebalance, reprocessamento em cascata | `pause`/`resume` + poll contínuo; `max.poll.records` menor |
-| Commit automático com processamento assíncrono | Offset confirmado de trabalho não feito | Ack manual após conclusão |
+| Commit automático com processamento assíncrono (`MSG-KAF-01`) | Offset confirmado de trabalho não feito | Ack manual após conclusão |
 | Idempotência em memória em produção | Duplica após reinício ou em várias instâncias | Restrição única no banco, na transação do efeito |
-| `acks=all` com `min.insync.replicas=1` | Perda se o líder cair | `min.insync.replicas ≥ 2` com RF 3 |
+| `acks=all` com `min.insync.replicas=1` (`MSG-KAF-02`) | Perda se o líder cair | `min.insync.replicas ≥ 2` com RF 3 |
 | Retry sem limite por partição | Partição travada por uma mensagem | Tentativas limitadas → DLT |
 | Logar payload | PII no log | Logar ids (`monitoramento-java`, logs) |
 
@@ -147,6 +154,7 @@ Detalhes e provas: [idempotência, outbox e replay](references/idempotencia-outb
 | [kafka-produtor-consumidor.md](references/kafka-produtor-consumidor.md) | Chave, `acks`, idempotência do produtor, consumer group, commit, poll, rebalance |
 | [controle-consumo-java.md](references/controle-consumo-java.md) | Dimensionar consumo, pausa-por-partição, backlog no broker |
 | [idempotencia-outbox-replay-java.md](references/idempotencia-outbox-replay-java.md) | Idempotência persistida, outbox/inbox, replay controlado |
+| [sns-fanout.md](references/sns-fanout.md) | Publicar em tópico SNS ou consumir fila assinada em tópico: DLQ da assinatura, policy da fila, `filter_policy`, `raw_message_delivery`, FIFO, dono da infraestrutura |
 | [escolha-broker.md](references/escolha-broker.md) | Escolher entre SQS, Kafka e RabbitMQ |
 
 ## Quem aplica o quê

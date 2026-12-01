@@ -92,7 +92,7 @@ Comprehensive guide for AWS services, patterns, and Well-Architected Framework i
 - Lifecycle policies for automatic tiering
 - Versioning and MFA delete for protection
 - Cross-region replication for DR
-- Best practices: Enable versioning, use lifecycle policies, block public access
+- Best practices: Enable versioning, use lifecycle policies, block public access (`AWS-S3-01`)
 
 **EBS (Elastic Block Store)**
 - Volume types: gp3 (general), io2 (IOPS), st1 (throughput), sc1 (cold)

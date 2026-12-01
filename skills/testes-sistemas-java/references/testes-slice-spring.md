@@ -34,4 +34,4 @@ class OrderServiceIT {
 }
 ```
 
-> **Mock `@MockBean` foi removido no Boot 4** — use `@MockitoBean` em vez disso.
+> **Mock `@MockBean` foi removido no Boot 4** — use `@MockitoBean` em vez disso (`TST-MCK-01`).

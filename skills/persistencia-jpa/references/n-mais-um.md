@@ -2,6 +2,8 @@ Leia este arquivo quando uma listagem dispara muitas queries, quando houver `Laz
 
 ## N+1 em detalhe
 
+Regra verificável: `DAD-NMU-01`.
+
 > O problema de performance mais comum em JPA/Hibernate.
 
 ```java

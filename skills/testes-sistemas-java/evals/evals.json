@@ -24,6 +24,28 @@
         "Perfil integracao sem Docker deve falhar e não ficar verde enganoso",
         "Teste pulado não conta como aprovação"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Faça um teste de carga do endpoint POST /pedidos para saber quantos req/s aguenta.",
+      "expected_output": "Plano de ensaio em modelo aberto com taxa oferecida por fase, aquecimento descartado, percentis p50/p95/p99 e contagens por desfecho, pico acima da capacidade com fase de retorno e critério de aceite ligado ao SLO, sem concluir capacidade a partir de loop fechado",
+      "files": [],
+      "expectations": [
+        "Usa taxa oferecida (modelo aberto) e não loop fechado para concluir a capacidade",
+        "Inclui fase de aquecimento descartada da medição e fases de baseline, pico acima da capacidade e retorno",
+        "Registra p50/p95/p99 e contagens de oferecidas, aceitas, rejeitadas e concluídas, e liga o critério de aceite ao SLO, tratando o número de laboratório como invariante e não como SLO de produção"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "O DTO de pedido tem `@Size(max = 100)` na lista de itens. Como provo esse limite com testes?",
+      "expected_output": "Dois testes: um com 100 itens que espera 2xx e outro com 101 itens que espera 422, mostrando o status assertado em cada caso",
+      "files": [],
+      "expectations": [
+        "Escreve um teste com exatamente 100 itens (o limite) que espera sucesso 2xx",
+        "Escreve um teste com 101 itens (limite + 1) que espera rejeição 422 de validação",
+        "Assere o status esperado nos dois testes e não se contenta com um teste só com poucos itens"
+      ]
     }
   ],
   "trigger": {

@@ -34,8 +34,10 @@ spec:
             - configMapRef:
                 name: minha-app-config
           env:
-            - name: JAVA_TOOL_OPTIONS
-              value: "-XX:MaxRAMPercentage=75"
+            - name: SPRING_PROFILES_ACTIVE   # explícito: sem ele vale spring.profiles.default (local) — CFG-PRF-01
+              value: "producao"
+            - name: JAVA_TOOL_OPTIONS        # mesmas flags do ENTRYPOINT do Dockerfile (JVM-MEM-01, JVM-GC-01, JVM-OOM-01)
+              value: "-XX:MaxRAMPercentage=75 -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError"
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -45,7 +47,7 @@ spec:
               path: /actuator/health/liveness
               port: 8080
             periodSeconds: 5
-            failureThreshold: 24          # até 120 s para subir
+            failureThreshold: 24          # até 120 s para subir: cubra a subida medida com 1000m (JVM-STA-01)
           readinessProbe:                 # só esta réplica; banco compartilhado fica fora (degradação na app)
             httpGet:
               path: /actuator/health/readiness
