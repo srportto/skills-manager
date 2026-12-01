@@ -31,4 +31,5 @@
   - Pendência: `docker build` do esqueleto não roda nesta máquina (sem Docker); `mvn -f examples/java/pom.xml verify` verde, mas não constrói a imagem.
 - [x] 4.5 Commits no padrão `tipo(escopo): resumo`, sem incluir o rename staged de `tangodown-out/`
   - Resultado (2026-12-01): `125924e` test(validacao), `b1badb7` feat(devops-cicd) e o commit test(evals) com este tasks.md; rename de `tangodown-out/` fora de todos (conferido com `git show --stat`).
-- [ ] 4.6 `/exj:av` nos casos novos (Sonnet 5.5 medium), saída em `docs/catalogo/avaliacoes/2026-12-01-jvm/`
+- [x] 4.6 `/exj:av` nos casos novos (Sonnet 5.5 medium), saída em `docs/catalogo/avaliacoes/2026-12-01-jvm/`
+  - Resultado (2026-12-01): 12/12 e 12/12 (24/24), sem zeros, 46/46 expectations; avaliador distinto. Achados do avaliador aplicados sem efeito na nota: sequência `docker run -d`/`stop`/`inspect`/`rm` na validação de `runtime-jvm-container.md` (as saídas OPS copiaram `--rm` com `inspect`) e `JVM-PRB-03` separado de `JVM-PRB-01/02` no filtro de `deteccao-stack.md`.

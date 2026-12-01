@@ -238,8 +238,10 @@ As mesmas regras, com outros nomes:
 ## Validação
 
 ```bash
-docker run --rm --cpus=0.5 -m 512m minha-app:test &           # simula o container pequeno
-docker exec <id> jcmd 1 VM.flags | tr ' ' '\n' | grep -E 'Use.*GC|ActiveProcessorCount|ExitOnOutOfMemory'
-docker stop <id>                                               # log de graceful shutdown, saída 143
-kubectl get pods -l app=minha-app                              # RESTARTS 0 após rollout
+docker run -d --name app-teste --cpus=0.5 -m 512m minha-app:test   # simula o container pequeno
+docker exec app-teste jcmd 1 VM.flags | tr ' ' '\n' | grep -E 'Use.*GC|ActiveProcessorCount|ExitOnOutOfMemory'
+docker stop app-teste && docker logs app-teste | grep 'Commencing graceful shutdown'
+docker inspect -f '{{.State.ExitCode}}' app-teste                   # 143 (SIGTERM tratado pela JVM)
+docker rm app-teste                                                 # sem --rm: o inspect precisa do container parado
+kubectl get pods -l app=minha-app                                   # RESTARTS 0 após rollout
 ```

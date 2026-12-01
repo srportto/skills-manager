@@ -64,7 +64,8 @@ Dentro de uma ADR aplicável, a regra entra só se a tecnologia dela existe no a
 | `OBS-MET-*`, `OBS-ALR-*`, `OBS-CRD-*` | métricas (Micrometer/Actuator) |
 | `OBS-TRC-*` | chamada ou mensagem entre serviços |
 | `JVM-*` | container |
-| `JVM-SHD-*`, `JVM-PRB-*`, `JVM-RES-*`, `JVM-TAG-*` | manifests Kubernetes (`JVM-PRB-*` também vale com health checks do Actuator) |
+| `JVM-SHD-*`, `JVM-PRB-03`, `JVM-RES-*`, `JVM-TAG-*` | manifests Kubernetes; só `Dockerfile` não basta |
+| `JVM-PRB-01`, `JVM-PRB-02` | manifests Kubernetes ou health checks do Actuator (grupos `liveness`/`readiness`) |
 | `JVM-GC-*`, `JVM-OOM-*`, `JVM-SIG-*` | `Dockerfile` ou manifest de deploy (Kubernetes ou task definition ECS) |
 | `JVM-CPU-*`, `JVM-STA-*` | manifest Kubernetes ou task definition ECS (`aws_ecs_task_definition`, `taskdef.json`); só `Dockerfile` não basta |
 | `AWS-*` | AWS |
