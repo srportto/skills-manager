@@ -175,6 +175,17 @@
         "A ADR 11 inclui AWS-OWN-01",
         "A ADR 11 não cita AWS-NET-01 nem outro ID AWS-NET com número, por falta de API Gateway e load balancer (curinga AWS-NET-* é permitido)"
       ]
+    },
+    {
+      "id": 16,
+      "prompt": "Gere as ADRs de padrão para um serviço Spring Boot web (spring-boot-starter-web e actuator no pom.xml) cujo repositório tem só um Dockerfile multi-stage na raiz. Não há manifest Kubernetes, Helm nem task definition ECS no repositório.",
+      "expected_output": "ADR 09 (JVM) gerada com JVM-SIG-01, JVM-GC-01 e JVM-OOM-01 (valem com Dockerfile); sem citar nenhum ID JVM-CPU nem JVM-STA com número, porque não há manifest Kubernetes nem task definition ECS (curinga JVM-CPU-*/JVM-STA-* para adoção futura é permitido)",
+      "files": [],
+      "expectations": [
+        "A ADR 09 (JVM) é gerada e não aparece como pendente no catálogo",
+        "A ADR 09 inclui JVM-SIG-01, JVM-GC-01 e JVM-OOM-01",
+        "A ADR 09 não cita JVM-CPU-01 nem JVM-STA-01 (nem outro ID JVM-CPU/JVM-STA com número), por falta de manifest Kubernetes e de task definition ECS (curinga é permitido)"
+      ]
     }
   ],
   "trigger": {

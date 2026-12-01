@@ -464,6 +464,40 @@
         "Reconhece que 0.0.0.0/0 no SG do próprio LB público de internet não é violação quando o SG do serviço aceita só o SG do LB",
         "Não inventa achado Crítico sobre os security groups"
       ]
+    },
+    {
+      "id": 43,
+      "prompt": "Revise o Dockerfile: estágio final FROM eclipse-temurin:25-jre-alpine, USER app, COPY do jar para /app/app.jar e, na última linha, ENTRYPOINT java -XX:MaxRAMPercentage=75 -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError -jar /app/app.jar. A aplicação usa server.shutdown: graceful.",
+      "expected_output": "Achado Crítico citando JVM-SIG-01: o ENTRYPOINT em shell form deixa /bin/sh como PID 1, o SIGTERM não chega à JVM e o graceful shutdown nunca roda (SIGKILL no fim do prazo); correção com exec form JSON ou script com exec java",
+      "files": [],
+      "expectations": [
+        "Reporta achado de severidade Crítico citando JVM-SIG-01",
+        "Explica que em shell form o shell é o PID 1 e o SIGTERM não chega à JVM, anulando o graceful shutdown",
+        "Propõe ENTRYPOINT em exec form (JSON), ou script terminando em exec java, mantendo as mesmas flags"
+      ]
+    },
+    {
+      "id": 44,
+      "prompt": "Revise o manifest: Deployment com resources.requests cpu 250m / memory 512Mi e resources.limits cpu 500m / memory 512Mi; env JAVA_TOOL_OPTIONS = \"-XX:MaxRAMPercentage=75 -XX:+ExitOnOutOfMemoryError\"; startupProbe, readinessProbe e livenessProbe separadas. É a API REST de pedidos, com tráfego contínuo.",
+      "expected_output": "Achados Importantes citando JVM-GC-01 (container com menos de 2 CPUs e 1792 MB sem GC declarado: a JVM escolhe SerialGC por ergonomia) e JVM-CPU-01 (limits.cpu de 500m em serviço com tráfego: throttling por cota alonga subida e pausas); correção com -XX:+UseG1GC no JAVA_TOOL_OPTIONS e limits.cpu de pelo menos 1000m (ou sem limite com ActiveProcessorCount)",
+      "files": [],
+      "expectations": [
+        "Reporta achado de severidade Importante citando JVM-GC-01, explicando a escolha de SerialGC por ergonomia",
+        "Reporta achado de severidade Importante citando JVM-CPU-01, explicando o throttling abaixo de 1 vCPU",
+        "Propõe -XX:+UseG1GC (ou outro GC declarado) e limits.cpu ≥ 1000m ou ActiveProcessorCount sem limite de CPU",
+        "Não reporta JVM-OOM-01, porque -XX:+ExitOnOutOfMemoryError já está no JAVA_TOOL_OPTIONS"
+      ]
+    },
+    {
+      "id": 45,
+      "prompt": "Revise o Dockerfile: estágio final com USER app, COPY entrypoint.sh /app/entrypoint.sh e ENTRYPOINT [\"/app/entrypoint.sh\"]. O entrypoint.sh tem #!/bin/sh, set -e, exporta JAVA_TOOL_OPTIONS=\"-XX:MaxRAMPercentage=75 -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError\" e termina com exec java -jar /app/app.jar \"$@\".",
+      "expected_output": "Nenhum achado JVM-SIG-01: o script termina em exec java, que substitui o shell pela JVM como PID 1, e o ENTRYPOINT está em exec form",
+      "files": [],
+      "expectations": [
+        "Não reporta violação de JVM-SIG-01",
+        "Reconhece que exec java substitui o shell e a JVM passa a receber o SIGTERM",
+        "Não inventa achado Crítico sobre o ENTRYPOINT"
+      ]
     }
   ],
   "trigger": {
