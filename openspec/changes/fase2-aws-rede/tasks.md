@@ -1,0 +1,25 @@
+## 1. Garantia mecânica (RED primeiro)
+
+- [ ] 1.1 `RegrasVerificaveisTest`: `REGISTRO_FASE2_AWS` com os 7 IDs do design D2
+- [ ] 1.2 Rodar `mvn -f validation/java/pom.xml verify` e registrar o RED esperado
+
+## 2. Conteúdo e regras
+
+- [ ] 2.1 Criar `skills/cloud-architect/references/rede-entrada-aws.md` (D1), citando os IDs e linkando `probes-graceful-shutdown.md`, `sns-fanout.md` e `AWS-TAG-01` sem repetir
+- [ ] 2.2 `cloud-architect/SKILL.md`: guia de references ("quando ler") e link na tabela de saltos
+- [ ] 2.3 `revisao-de-codigo-java/references/checklist-runtime-cloud.md`: 7 linhas (D2) e item em "Onde está o mecanismo"
+- [ ] 2.4 Rodar `mvn -f validation/java/pom.xml verify` e confirmar GREEN
+
+## 3. Roteamento e filtro
+
+- [ ] 3.1 `adr-padroes-java/references/deteccao-stack.md`: filtro de `AWS-NET-*` e `AWS-OWN-*` (D3)
+- [ ] 3.2 Agents: `arquiteto-cloud`, `java-revisor` e `engenheiro-devops` apontam a reference onde rede AWS é tratada
+
+## 4. Evals e fechamento
+
+- [ ] 4.1 `cloud-architect/evals/evals.json` (próximo id): "exponha o serviço de pedidos no ECS por API Gateway" → VPC link para NLB interno, SG do serviço só do NLB, health check na readiness, drenagem coerente, stage com throttling e access log
+- [ ] 4.2 `revisao-de-codigo-java/evals/evals.json` (ids 40–42): (a) NLB alvo do VPC link com `internal = false` → Crítico `AWS-NET-01`; (b) target group HTTP com health check TCP → Importante `AWS-NET-04`; (c) não-violação: `0.0.0.0/0` só no SG do ALB público e SG do serviço restrito → sem achado `AWS-NET-02`
+- [ ] 4.3 `adr-padroes-java/evals/evals.json` (id 15): Terraform só de SQS e DynamoDB → ADR AWS com `AWS-OWN-01`, sem ID `AWS-NET` com número; conferir que o eval 1 segue sem `AWS-NET` com número
+- [ ] 4.4 Rodar `mvn -f validation/java/pom.xml verify` e registrar o resultado aqui
+- [ ] 4.5 Commits no padrão `tipo(escopo): resumo`, sem incluir o rename staged de `tangodown-out/`
+- [ ] 4.6 `/exj:av` nos casos novos (Sonnet 5.5 medium), saída em `docs/catalogo/avaliacoes/2026-11-30-net/`
