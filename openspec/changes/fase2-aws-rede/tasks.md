@@ -26,5 +26,6 @@
   - Resultado (2026-11-30): `mvn -f validation/java/pom.xml verify` verde, 50 testes, 0 falhas, BUILD SUCCESS
   - Eval 1 de `adr-padroes-java` (sem AWS): expectativa nova para não citar `AWS-NET` nem `AWS-OWN` com número.
   - `java-revisor` e `engenheiro-devops`: a menção à reference ficou em "Foco"/"O que verificar" (prosa), não na tabela de resolução, porque `cloud-architect` não está no frontmatter `skills` desses agents; `arquiteto-cloud` ganhou a linha na tabela.
-- [ ] 4.5 Commits no padrão `tipo(escopo): resumo`, sem incluir o rename staged de `tangodown-out/`
-- [ ] 4.6 `/exj:av` nos casos novos (Sonnet 5.5 medium), saída em `docs/catalogo/avaliacoes/2026-11-30-net/`
+- [x] 4.5 Commits no padrão `tipo(escopo): resumo`, sem incluir o rename staged de `tangodown-out/`
+- [x] 4.6 `/exj:av` nos casos novos (Sonnet 5.5 medium), saída em `docs/catalogo/avaliacoes/2026-11-30-net/`
+  - Resultado (2026-11-30): 11/12 e 11/12; NET-04 com 1 (SG do serviço sem egress). Reference corrigida e NET-04 retestado: 2 e 2 → 12/12 e 12/12. Achados 2 e 3 do avaliador (prefix list do S3, serviço existente) aplicados na reference. Saídas em `docs/catalogo/avaliacoes/2026-11-30-net/`.
