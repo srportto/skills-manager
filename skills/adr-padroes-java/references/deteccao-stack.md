@@ -9,7 +9,7 @@ Leia este arquivo ao decidir quais ADRs gerar para um projeto alvo e quais regra
 | `pom.xml` / `build.gradle(.kts)` | dependências (`groupId:artifactId`), perfis (`integracao`, `carga`), plugins |
 | `src/main/resources/application*.yml` / `.properties` | broker, datasource, cache, health groups |
 | `Dockerfile`, `k8s/`, `helm/`, manifests | runtime em container, probes |
-| `infra/`, `*.tf`, `template.yaml`, CDK | recursos AWS (SQS, SNS, DynamoDB, log groups) |
+| `infra/`, `*.tf`, `template.yaml`, CDK | recursos AWS (SQS, SNS, DynamoDB, log groups, API Gateway, load balancer) |
 | `docs/adr/` | ADRs existentes (maior número, ajustes já registrados) |
 
 Não presuma tecnologia que não aparece nas fontes; na dúvida, registre a hipótese no Contexto da ADR.
@@ -66,6 +66,9 @@ Dentro de uma ADR aplicável, a regra entra só se a tecnologia dela existe no a
 | `JVM-*` | container |
 | `JVM-SHD-*`, `JVM-PRB-*`, `JVM-RES-*`, `JVM-TAG-*` | manifests Kubernetes (`JVM-PRB-*` também vale com health checks do Actuator) |
 | `AWS-*` | AWS |
+| `AWS-NET-*` | API Gateway (`aws_api_gateway_*`, `aws_apigatewayv2_*`) ou load balancer (`aws_lb`, `aws_lb_target_group`) no IaC do repositório |
+| `AWS-NET-03`, `AWS-NET-06` | API Gateway (`aws_api_gateway_*`, `aws_apigatewayv2_*`) no IaC do repositório |
+| `AWS-OWN-*` | SQS: `aws_sqs_queue` no IaC ou fila SQS consumida pela aplicação |
 | `CFG-PRF-*` | manifest de deploy ou `spring.profiles.default` |
 | `CFG-IMP-*` | `spring.config.import` remoto ou starter Spring Cloud AWS (Parameter Store/Secrets Manager) |
 | `CFG-ACT-*` | Actuator |

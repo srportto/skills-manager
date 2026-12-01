@@ -27,6 +27,7 @@ Leia primeiro o `SKILL.md` da skill (instalação: `.claude/skills/<nome>/`; fon
 | Multi-cloud e padrões de nuvem | `cloud-architect` | `references/multi-cloud.md`, `references/padroes-cloud.md` |
 | Custo / FinOps | `cloud-architect` | `references/cost.md` |
 | Custo do repositório de um serviço | `cloud-architect` | `references/custo-por-servico.md` |
+| Entrada AWS: API Gateway → VPC link → NLB interno, SGs, health check, drenagem, stage, dono da fila SQS | `cloud-architect` | `references/rede-entrada-aws.md` |
 | Caminho do tráfego (DNS, LB, CDN) | `design-system-architecture` | `references/rede-trafego.md` |
 | Capacidade e SLO | `design-system-architecture` | `references/capacidade-slos.md` |
 | Deploy da aplicação | `devops-cicd` | `references/kubernetes-manifests.md`, `references/pipeline-ci.md` |

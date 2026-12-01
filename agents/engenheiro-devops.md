@@ -65,6 +65,7 @@ e número máximo de réplicas (impacta o orçamento de conexões do banco).
   para o grupo `dependencias` com alerta. Se a degradação exige código, encaminhe ao `java-construtor` e registre
   como pendência; nunca troque por readiness. Prova: banco fora → liveness 200, readiness 200, rota dependente 503
   + `Retry-After`.
+- **Atrás de LB na AWS:** health check do target group na readiness e `deregistration_delay` coerente com o shutdown acima (`AWS-NET-04`, `AWS-NET-05`) — `cloud-architect/references/rede-entrada-aws.md`; o Terraform fica com `arquiteto-cloud`.
 - `/disponibilidade` do esqueleto é smoke test, não probe.
 
 ## Fluxo

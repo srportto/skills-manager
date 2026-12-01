@@ -155,6 +155,7 @@ Ao desenhar a topologia, registre para cada salto (DNS → CDN/WAF → LB → ga
 | Serviço | Autoscaling com teto; métricas de saturação; readiness que reflete capacidade de atender |
 | Dependências gerenciadas | Quotas do provedor (ex.: conexões RDS, TPS de API), limites por conta/região e o que acontece ao atingi-los |
 
+Mecanismo AWS (API Gateway → VPC link → NLB interno → serviço, em Terraform): [rede-entrada-aws](references/rede-entrada-aws.md).
 Detalhes conceituais: `design-system-architecture` → [rede e tráfego](../design-system-architecture/references/rede-trafego.md);
 proteções na aplicação: `resiliencia-controle-fluxo-java`. Isolamento: separe contas/projetos por ambiente e,
 quando a criticidade exigir, por tenant/carga (bulkhead de infraestrutura) — quota compartilhada é ponto de falha
@@ -179,6 +180,7 @@ comum.
 | `references/cost.md` | Reserved/spot, right-sizing, FinOps |
 | `references/custo-por-servico.md` | Revisar ou reduzir o custo AWS do repositório de um serviço (IaC e manifests): retenção de logs, lifecycle, teto de escala, endpoints, right-sizing |
 | `references/padroes-cloud.md` | Exemplos prontos: IAM least-privilege, VPC pública/privada, auto-scaling, análise de custo |
+| `references/rede-entrada-aws.md` | Expor serviço por API Gateway com VPC link para NLB interno, ou revisar esse Terraform: LB interno, security groups, timeouts, health check, drenagem, stage, dono da fila SQS (`AWS-NET-*`, `AWS-OWN-*`) |
 
 ## Quem aplica o quê
 

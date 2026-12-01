@@ -82,6 +82,9 @@ class RegrasVerificaveisTest {
     /** Fase 2 — DynamoDB (design da change fase2-dynamodb-java, D2). */
     private static final List<String> REGISTRO_FASE2_DDB = List.of(
             "DAD-DDB-01", "DAD-DDB-02", "DAD-DDB-03", "DAD-DDB-04", "DAD-DDB-05", "DAD-DDB-06", "DAD-DDB-07");
+    /** Fase 2 — AWS de rede (design da change fase2-aws-rede, D2). */
+    private static final List<String> REGISTRO_FASE2_AWS = List.of(
+            "AWS-NET-01", "AWS-NET-02", "AWS-NET-03", "AWS-NET-04", "AWS-NET-05", "AWS-NET-06", "AWS-OWN-01");
 
     /** Único lugar onde uma regra pode ser definida (design D1 da change adrs-fase1-codigo-estrutura). */
     static final String REGISTRO = "skills/revisao-de-codigo-java/references/";
@@ -180,6 +183,9 @@ class RegrasVerificaveisTest {
         }
         for (String id : REGISTRO_FASE2_DDB) {
             if (!definidos.contains(id)) erros.add("registro da fase 2 (DDB) sem definição: " + id);
+        }
+        for (String id : REGISTRO_FASE2_AWS) {
+            if (!definidos.contains(id)) erros.add("registro da fase 2 (AWS de rede) sem definição: " + id);
         }
         for (Path arquivo : arquivosVarridos()) {
             var m = ID_CITADO.matcher(Catalogo.ler(arquivo));

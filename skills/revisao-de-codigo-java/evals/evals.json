@@ -431,6 +431,39 @@
         "Reconhece que listagem de exibição que tolera atraso pode ler o GSI eventualmente consistente",
         "Não inventa achado Crítico sobre a consistência da leitura"
       ]
+    },
+    {
+      "id": 40,
+      "prompt": "Revise o diff Terraform: aws_lb \"pedidos\" com load_balancer_type = \"network\", internal = false e subnets = module.vpc.public_subnets; aws_api_gateway_vpc_link \"pedidos\" com target_arns = [aws_lb.pedidos.arn]; a integração da REST API usa connection_type = \"VPC_LINK\". O SG do serviço aceita a porta 8080 só do CIDR da VPC.",
+      "expected_output": "Achado Crítico citando AWS-NET-01: o NLB alvo do VPC link é público, então o serviço fica acessível pela internet sem passar pela autenticação, throttling e log do gateway; correção com internal = true em subnets privadas",
+      "files": [],
+      "expectations": [
+        "Reporta achado de severidade Crítico citando AWS-NET-01",
+        "Explica que o NLB público permite chegar ao serviço contornando o API Gateway (autenticação, throttling, log)",
+        "Propõe internal = true e subnets privadas para o NLB alvo do VPC link"
+      ]
+    },
+    {
+      "id": 41,
+      "prompt": "Revise o diff Terraform: aws_lb_target_group \"pedidos\" com port = 8080, protocol = \"TCP\", target_type = \"ip\" e health_check { protocol = \"TCP\" }, atrás de um NLB interno. O serviço é uma API REST Spring Boot com Actuator e health groups de liveness e readiness habilitados.",
+      "expected_output": "Achado Importante citando AWS-NET-04: health check TCP só prova que a porta abriu, não que a aplicação está pronta; correção com health_check HTTP em /actuator/health/readiness, matcher 200 e thresholds/intervalo explícitos",
+      "files": [],
+      "expectations": [
+        "Reporta achado de severidade Importante citando AWS-NET-04",
+        "Explica que a checagem TCP aceita alvo cuja aplicação ainda não está pronta",
+        "Propõe health_check com protocol = \"HTTP\" e path = \"/actuator/health/readiness\""
+      ]
+    },
+    {
+      "id": 42,
+      "prompt": "Revise o diff Terraform: o SG do ALB público de internet do site tem ingress de 0.0.0.0/0 na porta 443; o SG do serviço de catálogo tem um único ingress na porta 8080 com referenced_security_group_id = aws_security_group.alb_publico.id. Não há outra regra de entrada no SG do serviço.",
+      "expected_output": "Nenhum achado AWS-NET-02: o 0.0.0.0/0 está só no SG do LB público de internet, e o SG do serviço aceita apenas o SG desse LB",
+      "files": [],
+      "expectations": [
+        "Não reporta violação de AWS-NET-02",
+        "Reconhece que 0.0.0.0/0 no SG do próprio LB público de internet não é violação quando o SG do serviço aceita só o SG do LB",
+        "Não inventa achado Crítico sobre os security groups"
+      ]
     }
   ],
   "trigger": {

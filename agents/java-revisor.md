@@ -86,6 +86,7 @@ ADR do projeto que a contenha, cita também a ADR: `🚨 Crítico · MSG-SQS-01 
 - **Resiliência e efeitos** (tabela 8.1 em `revisao-de-codigo-java/references/checklist-testes-resiliencia.md`): fila/espera sem limite, retry amplificado,
   idempotência ausente em efeito repetível, fallback que inventa sucesso, permissão liberada antes do fim do
   trabalho assíncrono, liveness acoplada a dependência, `traceId` como label de métrica.
+- **Rede de entrada AWS** (`AWS-NET-*`, `AWS-OWN-*`, tabela em `revisao-de-codigo-java/references/checklist-runtime-cloud.md`): mecanismo em `cloud-architect/references/rede-entrada-aws.md`.
 - **Invariantes provados** (`TST-EVD-01`, `TST-EVD-02`): para cada risco relevante, existe teste que falharia sem a proteção? Teste que só
   percorre o caminho feliz não prova limite. Heurísticas de estilo (Object Calisthenics, biblioteca de asserção,
   número de atributos) são **Menor**, nunca bug automático.

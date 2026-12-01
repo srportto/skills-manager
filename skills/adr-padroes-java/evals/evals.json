@@ -12,6 +12,7 @@
         "O índice lista a ADR 06 (cache) e a ADR 16 (custo) como não aplicáveis, com o motivo",
         "O índice não lista nenhuma ADR pendente no catálogo (a ADR 16, CUS, é não aplicável por falta de AWS); a ADR 15 (CRG) é gerada, assim como a ADR 02 (CFG)",
         "A ADR 10 (dados) não cita DAD-DDB-01 nem outro ID DAD-DDB com número, por falta de DynamoDB (curinga DAD-DDB-* para adoção futura é permitido)",
+        "Nenhuma ADR cita ID AWS-NET ou AWS-OWN com número, porque não há AWS no serviço",
         "Nenhum ID citado fora das tabelas Regras verificáveis do catálogo"
       ]
     },
@@ -162,6 +163,17 @@
         "A ADR 10 é gerada e não aparece como pendente nem como não aplicável",
         "A ADR 10 inclui DAD-DDB-01 e DAD-DDB-03",
         "A ADR 10 não cita pelo ID exato DAD-NMU-01, DAD-MIG-01 nem DAD-POL-01, por falta de persistência relacional"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Gere as ADRs de padrão para um serviço consumidor com spring-cloud-aws-starter-sqs e software.amazon.awssdk:dynamodb-enhanced no pom.xml, cujo Terraform declara só a fila SQS faturamento-pedidos (com DLQ e redrive_policy) e a aws_dynamodb_table \"faturas\". Não há API Gateway nem load balancer no IaC.",
+      "expected_output": "ADR 11 (AWS) gerada com AWS-OWN-01; sem citar nenhum ID AWS-NET com número, porque não há API Gateway nem load balancer no IaC (curinga AWS-NET-* para adoção futura é permitido)",
+      "files": [],
+      "expectations": [
+        "A ADR 11 (AWS) é gerada e não aparece como pendente no catálogo",
+        "A ADR 11 inclui AWS-OWN-01",
+        "A ADR 11 não cita AWS-NET-01 nem outro ID AWS-NET com número, por falta de API Gateway e load balancer (curinga AWS-NET-* é permitido)"
       ]
     }
   ],

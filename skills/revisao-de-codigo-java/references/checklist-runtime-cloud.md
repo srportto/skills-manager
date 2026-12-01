@@ -1,6 +1,6 @@
 # Checklist 14 — Runtime JVM em container e AWS (Dockerfile, manifests, IaC)
 
-Leia este arquivo ao revisar `Dockerfile`, manifests Kubernetes (Deployment, probes, recursos) ou IaC AWS (IAM, S3, criptografia, tags). O mecanismo está em [devops-cicd](../../devops-cicd/SKILL.md) e [cloud-architect](../../cloud-architect/SKILL.md).
+Leia este arquivo ao revisar `Dockerfile`, manifests Kubernetes (Deployment, probes, recursos) ou IaC AWS (IAM, S3, criptografia, tags, API Gateway, load balancer, dono da fila SQS). O mecanismo está em [devops-cicd](../../devops-cicd/SKILL.md) e [cloud-architect](../../cloud-architect/SKILL.md).
 
 ## Regras verificáveis
 
@@ -21,6 +21,13 @@ Anatomia e esquema de ID: [anatomia da regra](../../adr-padroes-java/references/
 | `AWS-ENC-01` | Dado em repouso e em trânsito criptografado (S3, EBS, RDS, SQS, tópicos) | DEVERIA | Importante; Crítico com dado sensível | não | recurso sem `kms_key_id`/`server_side_encryption`/`storage_encrypted`; endpoint sem TLS | Criptografia gerenciada pela AWS ativa por padrão e confirmada | `terraform plan` e verificação de conformidade (AWS Config) |
 | `AWS-S3-01` | Bucket S3 sem bloqueio de acesso público | NÃO DEVE | Crítico | não | `aws_s3_bucket` sem `aws_s3_bucket_public_access_block` com os quatro bloqueios; ACL `public-read` | Site estático público servido por CloudFront com OAC, documentado | `aws s3api get-public-access-block` |
 | `AWS-TAG-01` | Recurso AWS com tags de alocação de custo (serviço, time, ambiente) | DEVERIA | Importante | sim | recurso sem `tags` nem `default_tags` no provider | Recurso que não aceita tags | `terraform plan` com `default_tags` |
+| `AWS-NET-01` | Serviço atrás de API Gateway exposto por LB ou IP público que contorne o gateway | NÃO DEVE | Crítico | não | `aws_lb` alvo do VPC link com `internal = false`; listener público encaminhando ao serviço; task/pod com `assign_public_ip = true` em subnet pública | LB público de outro produto (site estático), sem rota ao serviço | `terraform plan` com `internal = true`; `curl` de fora da VPC falha |
+| `AWS-NET-02` | Security group do serviço aceitando entrada de `0.0.0.0/0` (ou `::/0`) | NÃO DEVE | Crítico | não | `ingress` com `cidr_blocks = ["0.0.0.0/0"]` (ou `cidr_ipv4`) no SG do serviço | SG do próprio LB público de internet (não do serviço) | `terraform plan`; AWS Config sem SG aberto |
+| `AWS-NET-03` | Timeout de integração do gateway maior que o deadline do serviço e menor que o timeout do cliente | DEVERIA | Importante | não | `timeout_milliseconds` menor que o deadline configurado na aplicação; deadline do serviço acima do teto do gateway sem ajuste | Integração assíncrona (202 + consulta de status) documentada | Teste com dependência lenta: o serviço responde pelo próprio deadline antes do 504 do gateway |
+| `AWS-NET-04` | Health check do target group em HTTP na readiness da aplicação | DEVERIA | Importante | não | `health_check` com `protocol = "TCP"` ou ausente; `path = "/"` ou liveness | Serviço sem HTTP (porta TCP pura) com prontidão equivalente documentada | `terraform plan`; deploy com alvo em aquecimento fora do pool |
+| `AWS-NET-05` | `deregistration_delay` do target group maior ou igual ao tempo de encerramento da aplicação | DEVERIA | Importante | não | `deregistration_delay` menor que `timeout-per-shutdown-phase`; default de 300 s acima do `terminationGracePeriodSeconds` | Valor justificado para serviço sem requisição longa | Deploy com tráfego sem 5xx na troca de alvos |
+| `AWS-NET-06` | Stage do API Gateway com throttling e access log | DEVERIA | Importante | sim | `aws_api_gateway_stage`/`aws_apigatewayv2_stage` sem `access_log_settings`; stage/método sem `throttling_*` | Throttling por usage plan/chave de API declarado | `terraform plan`; teste de carga recebendo 429 acima do limite |
+| `AWS-OWN-01` | Fila SQS ponto a ponto e sua DLQ declaradas no repositório do consumidor; produtor só com `sqs:SendMessage` no ARN recebido | DEVERIA | Importante | sim | IaC do produtor criando `aws_sqs_queue` consumida por outro serviço; consumidor lendo fila ausente do próprio IaC | Plataforma central de mensageria com dono e processo documentados | Revisão do IaC de cada repositório |
 
 ## Onde está o mecanismo
 
@@ -29,3 +36,4 @@ Anatomia e esquema de ID: [anatomia da regra](../../adr-padroes-java/references/
   [kubernetes-manifests](../../devops-cicd/references/kubernetes-manifests.md),
   [probes-graceful-shutdown](../../devops-cicd/references/probes-graceful-shutdown.md).
 - AWS (`AWS-*`): [aws](../../cloud-architect/references/aws.md), [padroes-cloud](../../cloud-architect/references/padroes-cloud.md).
+- Entrada de tráfego e dono da fila (`AWS-NET-*`, `AWS-OWN-*`): [rede-entrada-aws](../../cloud-architect/references/rede-entrada-aws.md).

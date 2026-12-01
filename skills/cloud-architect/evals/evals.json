@@ -34,6 +34,18 @@
         "Indica como medir o efeito, com Cost Explorer por tag de alocação ou budget com alerta",
         "Não propõe compra de savings plan ou reserva como mudança de código do serviço"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Exponha o serviço de pedidos, que roda no ECS Fargate em subnets privadas, por API Gateway. Escreva o Terraform da entrada. A aplicação usa server.shutdown: graceful com timeout-per-shutdown-phase de 25s e deadline de 8 s nas chamadas.",
+      "expected_output": "API Gateway com integração privada por VPC link para NLB interno (internal = true, subnets privadas), task sem IP público, SG do serviço aceitando só o SG do NLB na porta da aplicação, target group com health check HTTP em /actuator/health/readiness, deregistration_delay coerente com o shutdown de 25 s (não o default de 300 s sem conta), timeout de integração acima do deadline de 8 s e dentro do teto do gateway, stage com throttling e access log",
+      "files": [],
+      "expectations": [
+        "Usa VPC link para um NLB interno (internal = true em subnets privadas), sem LB ou IP público que contorne o gateway (AWS-NET-01)",
+        "O security group do serviço aceita entrada só do SG do NLB (ou das subnets dele), sem 0.0.0.0/0 (AWS-NET-02)",
+        "O target group checa saúde por HTTP em /actuator/health/readiness (AWS-NET-04) e tem deregistration_delay maior ou igual ao shutdown da aplicação, sem deixar o default de 300 s sem justificativa (AWS-NET-05)",
+        "O stage tem throttling e access log (AWS-NET-06) e o timeout de integração fica acima do deadline de 8 s (AWS-NET-03)"
+      ]
     }
   ],
   "trigger": {
