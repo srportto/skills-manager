@@ -85,6 +85,9 @@ class RegrasVerificaveisTest {
     /** Fase 2 — AWS de rede (design da change fase2-aws-rede, D2). */
     private static final List<String> REGISTRO_FASE2_AWS = List.of(
             "AWS-NET-01", "AWS-NET-02", "AWS-NET-03", "AWS-NET-04", "AWS-NET-05", "AWS-NET-06", "AWS-OWN-01");
+    /** Fase 2 — runtime JVM em container (design da change fase2-runtime-jvm, D2). */
+    private static final List<String> REGISTRO_FASE2_JVM = List.of(
+            "JVM-GC-01", "JVM-CPU-01", "JVM-OOM-01", "JVM-OOM-02", "JVM-SIG-01", "JVM-STA-01");
 
     /** Único lugar onde uma regra pode ser definida (design D1 da change adrs-fase1-codigo-estrutura). */
     static final String REGISTRO = "skills/revisao-de-codigo-java/references/";
@@ -186,6 +189,9 @@ class RegrasVerificaveisTest {
         }
         for (String id : REGISTRO_FASE2_AWS) {
             if (!definidos.contains(id)) erros.add("registro da fase 2 (AWS de rede) sem definição: " + id);
+        }
+        for (String id : REGISTRO_FASE2_JVM) {
+            if (!definidos.contains(id)) erros.add("registro da fase 2 (JVM de runtime) sem definição: " + id);
         }
         for (Path arquivo : arquivosVarridos()) {
             var m = ID_CITADO.matcher(Catalogo.ler(arquivo));
