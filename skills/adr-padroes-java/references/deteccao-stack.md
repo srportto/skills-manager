@@ -8,7 +8,7 @@ Leia este arquivo ao decidir quais ADRs gerar para um projeto alvo e quais regra
 |---|---|
 | `pom.xml` / `build.gradle(.kts)` | dependências (`groupId:artifactId`), perfis (`integracao`, `carga`), plugins |
 | `src/main/resources/application*.yml` / `.properties` | broker, datasource, cache, health groups |
-| `Dockerfile`, `k8s/`, `helm/`, manifests | runtime em container, probes |
+| `Dockerfile`, `k8s/`, `helm/`, manifests, task definition ECS | runtime em container, probes, flags da JVM |
 | `infra/`, `*.tf`, `template.yaml`, CDK | recursos AWS (SQS, SNS, DynamoDB, log groups, API Gateway, load balancer) |
 | `docs/adr/` | ADRs existentes (maior número, ajustes já registrados) |
 
@@ -25,7 +25,7 @@ Não presuma tecnologia que não aparece nas fontes; na dúvida, registre a hip�
 | 06 `CCH` | cache | `spring-boot-starter-data-redis`, `spring-boot-starter-cache`, Caffeine |
 | 07 `RES` | dependência remota, fila ou executor | cliente HTTP, `resilience4j`, `@Async`, broker |
 | 08 `CON` | concorrência explícita | `ExecutorService`, `@Async`, `CompletableFuture`, virtual threads habilitadas |
-| 09 `JVM` | container | `Dockerfile`, manifests Kubernetes |
+| 09 `JVM` | container | `Dockerfile`, manifests Kubernetes, task definition ECS |
 | 10 `DAD` | persistência | `spring-boot-starter-data-jpa`, `jdbc`, driver PostgreSQL/MySQL, `software.amazon.awssdk:dynamodb`/`dynamodb-enhanced`, `aws_dynamodb_table` no IaC |
 | 11 `AWS`, 16 `CUS` | AWS | SDK AWS, Spring Cloud AWS, IaC AWS |
 | 15 `CRG` | serviço exposto | web ou consumidor de mensageria |
@@ -65,6 +65,8 @@ Dentro de uma ADR aplicável, a regra entra só se a tecnologia dela existe no a
 | `OBS-TRC-*` | chamada ou mensagem entre serviços |
 | `JVM-*` | container |
 | `JVM-SHD-*`, `JVM-PRB-*`, `JVM-RES-*`, `JVM-TAG-*` | manifests Kubernetes (`JVM-PRB-*` também vale com health checks do Actuator) |
+| `JVM-GC-*`, `JVM-OOM-*`, `JVM-SIG-*` | `Dockerfile` ou manifest de deploy (Kubernetes ou task definition ECS) |
+| `JVM-CPU-*`, `JVM-STA-*` | manifest Kubernetes ou task definition ECS (`aws_ecs_task_definition`, `taskdef.json`); só `Dockerfile` não basta |
 | `AWS-*` | AWS |
 | `AWS-NET-*` | API Gateway (`aws_api_gateway_*`, `aws_apigatewayv2_*`) ou load balancer (`aws_lb`, `aws_lb_target_group`) no IaC do repositório |
 | `AWS-NET-03`, `AWS-NET-06` | API Gateway (`aws_api_gateway_*`, `aws_apigatewayv2_*`) no IaC do repositório |

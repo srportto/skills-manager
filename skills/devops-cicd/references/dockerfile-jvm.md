@@ -25,7 +25,8 @@ COPY --from=build /app/target/*.jar /app/app.jar
 USER app
 HEALTHCHECK --interval=30s --timeout=3s --start-period=15s --retries=3 \
   CMD wget -qO- http://localhost:8080/actuator/health/liveness || exit 1
-ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+# Exec form: a JVM é o PID 1 e recebe o SIGTERM (JVM-SIG-01); flags explicadas abaixo.
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-XX:+UseG1GC", "-XX:+ExitOnOutOfMemoryError", "-jar", "/app/app.jar"]
 ```
 
 ## `.dockerignore` (sempre!)
@@ -60,16 +61,19 @@ curl http://localhost:8080/disponibilidade             # smoke test funcional do
 # ANTES — heap padrão da JVM pode ignorar o limite do container
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]
 
-# DEPOIS — heap dimensionado como fração do limite (resto fica para metaspace, threads e overhead)
-ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "/app/app.jar"]
+# DEPOIS — heap dimensionado como fração do limite (resto fica para metaspace, threads e overhead),
+# GC declarado e saída no primeiro OutOfMemoryError
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-XX:+UseG1GC", "-XX:+ExitOnOutOfMemoryError", "-jar", "/app/app.jar"]
 ```
 
-No Kubernetes o mesmo valor pode vir por `JAVA_TOOL_OPTIONS` (ver [kubernetes-manifests](kubernetes-manifests.md));
-os dois são idênticos de propósito.
+No Kubernetes os mesmos valores podem vir por `JAVA_TOOL_OPTIONS` (ver [kubernetes-manifests](kubernetes-manifests.md));
+os dois são idênticos de propósito. Por que declarar o GC (`JVM-GC-01`), sair no OOM (`JVM-OOM-01`), onde gravar heap
+dump (`JVM-OOM-02`) e por que exec form (`JVM-SIG-01`): [runtime-jvm-container](runtime-jvm-container.md).
 
 ## Arquivos prontos e fonte única
 
-- [Dockerfile](../assets/Dockerfile) — versão com `EXPOSE` e `MaxRAMPercentage`. O esqueleto de
+- [Dockerfile](../assets/Dockerfile) — versão com `EXPOSE`, `MaxRAMPercentage`, `UseG1GC` e
+  `ExitOnOutOfMemoryError`. O esqueleto de
   `criar-aplicacao-java` carrega uma **cópia idêntica** em
   [esqueleto/Dockerfile](../../criar-aplicacao-java/assets/esqueleto/Dockerfile) (buildada como prova por
   `mvn -f examples/java/pom.xml verify`); altere os dois juntos.

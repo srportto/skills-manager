@@ -59,8 +59,8 @@ spec:
               memory: "768Mi"
               cpu: "1000m"
           env:
-            - name: JAVA_TOOL_OPTIONS
-              value: "-XX:MaxRAMPercentage=75"
+            - name: JAVA_TOOL_OPTIONS    # heap, GC e saída no OOM: runtime-jvm-container.md
+              value: "-XX:MaxRAMPercentage=75 -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError"
 ---
 apiVersion: v1
 kind: Service
@@ -133,4 +133,5 @@ terminationGracePeriodSeconds: 40
 
 Manifests completos e validados (YAML parseável): [k8s-deployment.yaml](../assets/k8s-deployment.yaml) e
 [k8s-service.yaml](../assets/k8s-service.yaml). O Deployment pronto acrescenta `securityContext` não-root
-(`runAsNonRoot`, sem escalonamento de privilégio), `requests`/`limits` e `JAVA_TOOL_OPTIONS`.
+(`runAsNonRoot`, sem escalonamento de privilégio), `requests`/`limits` e `JAVA_TOOL_OPTIONS`. GC, CPU efetiva,
+`OutOfMemoryError` e orçamento da `startupProbe`: [runtime-jvm-container](runtime-jvm-container.md).
