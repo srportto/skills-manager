@@ -86,8 +86,16 @@ resource "aws_vpc_security_group_ingress_rule" "servico_pedidos" {
 
 Porta de management separada (`management.server.port`): libere também essa porta, só do SG do NLB, para o health check.
 
+Saída: o Terraform remove o egress allow-all padrão ao criar o `aws_security_group`. Sem regra de egress, a task não
+puxa a imagem do ECR, não envia logs e não chega ao banco: o serviço não sobe e o `terraform validate` não acusa.
+Declare o egress do SG do serviço para o que ele usa (VPC endpoints de ECR/S3/CloudWatch Logs, NAT, banco e demais
+dependências) e o do SG do NLB só para o SG do serviço, na porta da aplicação e na de health check. As camadas
+da imagem do ECR vêm do S3: com endpoint de S3 do tipo gateway, o egress usa a prefix list do S3 (`prefix_list_id`),
+não CIDR. Serviço que já existe: ajuste o SG e o `aws_ecs_service` dele (ou faça `import`), não declare recursos novos.
+
 - **Não é violação:** `0.0.0.0/0` no SG do próprio LB público de internet (não no SG do serviço), com o SG do serviço aceitando só desse LB.
-- **Prova:** `terraform plan`; AWS Config (regra de SG aberto) sem achado no SG do serviço.
+- **Prova:** `terraform plan`; AWS Config (regra de SG aberto) sem achado no SG do serviço; em homologação, task
+  `RUNNING` e alvo `healthy` no target group.
 
 ## Timeouts por salto
 
